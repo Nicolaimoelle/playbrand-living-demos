@@ -251,7 +251,7 @@ function triggerRegionDrop(count) {
 }
 
 function getBowAnchor() { return [W * 0.5, H - 146]; }
-function getBatteryAnchor() { return [W * 0.5, H - 134]; }
+function getBatteryAnchor() { return [W * 0.5, H - 116]; }
 
 function fireCupidArrow(tx, ty) {
   const [bx, by] = getBowAnchor();
@@ -260,9 +260,14 @@ function fireCupidArrow(tx, ty) {
 
 function launchNyRocket(tx, ty) {
   const [bx, by] = getBatteryAnchor();
-  const sx = bx + (Math.random() - 0.5) * 34;
-  const sy = by - 26;
-  nyRockets.push({ sx, sy, x: sx, y: sy, tx, ty, t: 0, dur: 28, trail: [] });
+  const sx = bx + (Math.random() - 0.5) * 26;
+  const sy = by - 34;
+  // Bright muzzle flash & upward sparks right out of the mortar tubes!
+  ripples.push({ x: sx, y: sy, r: 4, maxR: 28, a: 1, col: "255,232,175" });
+  for (let i = 0; i < 10; i++) {
+    sparks.push({ x: sx, y: sy, px: sx, py: sy, vx: (Math.random()-0.5)*2.4, vy: -2.2 - Math.random()*2.8, life: 0.9, col: "#FFF2C2" });
+  }
+  nyRockets.push({ sx, sy, x: sx, y: sy, tx, ty, t: 0, dur: 46, trail: [] });
 }
 
 function explodeToMap(x, y, isVal) {
@@ -551,10 +556,13 @@ function loop() {
       if (rk.trail.length > 14) rk.trail.shift();
       for (let j = 1; j < rk.trail.length; j++) {
         const a = j / rk.trail.length;
-        ctx.strokeStyle = `rgba(255,232,175,${(a*0.92).toFixed(2)})`;
-        ctx.lineWidth = 1.6 + a * 2.2;
+        ctx.strokeStyle = `rgba(255,232,175,${(a*0.95).toFixed(2)})`;
+        ctx.lineWidth = 1.8 + a * 2.8;
         ctx.beginPath(); ctx.moveTo(rk.trail[j-1].x, rk.trail[j-1].y); ctx.lineTo(rk.trail[j].x, rk.trail[j].y); ctx.stroke();
       }
+      // Bright glowing rocket nose streaking upward
+      ctx.fillStyle = "#FFF8DC";
+      ctx.beginPath(); ctx.arc(rk.x, rk.y, 4.2, 0, Math.PI * 2); ctx.fill();
       if (p >= 1) { explodeToMap(rk.tx, rk.ty, false); nyRockets.splice(i, 1); }
     }
     ctx.restore();
@@ -562,7 +570,7 @@ function loop() {
     // Real New Year Firework Cake Battery & Rockets at bottom center of Great Britain
     if (batteryImg.complete && batteryImg.naturalWidth) {
       const [bx, by] = getBatteryAnchor();
-      const bw = 112, bh = bw * (batteryImg.naturalHeight / batteryImg.naturalWidth);
+      const bw = 72, bh = bw * (batteryImg.naturalHeight / batteryImg.naturalWidth);
       ctx.save(); ctx.shadowColor = "rgba(0,0,0,0.85)"; ctx.shadowBlur = 22;
       ctx.drawImage(batteryImg, bx - bw/2, by - bh/2, bw, bh); ctx.restore();
     }
