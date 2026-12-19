@@ -296,7 +296,7 @@ function draw() {
   // 4. Composite Real HD Fluted Danish Borosilicate Glass RIGHT OVER the Liquid (`screen` blend!)
   if (glassImg.complete && glassImg.naturalWidth) {
     ctx.save();
-    ctx.globalCompositeOperation = "screen";
+    
     ctx.globalAlpha = 0.94 * vesselIn;
     ctx.drawImage(glassImg, cx - gW/2, gTop, gW, gH);
     ctx.restore();
