@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Play Brand × Nature's Root — Living Webshop Demos & Feedback</title>
+<style>
+  :root {
+    --bg: #05120C; --raised: #0B2217; --elev: #123322;
+    --lime: #E3F6A4; --gold: #E4C98A; --ivory: #F4F7F4;
+    --muted: #9CB6A5; --line: rgba(227,246,164,0.16);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ivory); font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif; }
+  .wrap { max-width: 520px; margin: 0 auto; padding: 20px 16px 56px; }
+  .kicker { font-size: 10px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); margin: 0; }
+  h1 { font-family: Georgia, serif; font-size: 26px; font-weight: 500; margin: 6px 0 8px; line-height: 1.2; }
+  .lead { font-size: 13px; line-height: 1.5; color: var(--muted); margin: 0 0 18px; }
+  .card {
+    background: linear-gradient(180deg, #0E291C 0%, #091C13 100%);
+    border: 1px solid var(--line); border-radius: 20px; padding: 16px; margin-bottom: 14px;
+  }
+  .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  .card h2 { font-size: 16px; font-weight: 600; margin: 4px 0 4px; color: var(--ivory); }
+  .card p { font-size: 12.5px; line-height: 1.45; color: var(--muted); margin: 0; }
+  .actions { display: flex; gap: 8px; margin-top: 12px; }
+  .open-btn {
+    flex: 1; display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
+    border-radius: 12px; background: var(--lime); color: #05120C; font-size: 13px; font-weight: 700;
+    text-decoration: none;
+  }
+  .copy-btn {
+    min-height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg);
+    color: var(--ivory); font-size: 12px; font-weight: 600; padding: 0 13px; cursor: pointer;
+  }
+  .verdicts { display: flex; gap: 6px; margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.07); }
+  .vbtn {
+    flex: 1; min-height: 36px; border-radius: 10px; border: 1px solid var(--line);
+    background: var(--bg); color: var(--muted); font-size: 11.5px; font-weight: 600; cursor: pointer;
+  }
+  .vbtn.on { border-color: var(--lime); background: var(--elev); color: var(--lime); }
+  .box {
+    margin-top: 20px; border-radius: 22px; border: 1px solid rgba(228,201,138,0.4);
+    background: linear-gradient(180deg, #123322 0%, #081A11 100%); padding: 16px;
+  }
+  textarea {
+    width: 100%; margin-top: 10px; border-radius: 12px; border: 1px solid var(--line);
+    background: var(--bg); color: var(--ivory); padding: 10px 12px; font-size: 12.5px; font-family: inherit;
+  }
+  .share-btn {
+    margin-top: 10px; width: 100%; min-height: 46px; border-radius: 12px; border: 0;
+    background: var(--lime); color: #05120C; font-size: 13.5px; font-weight: 700; cursor: pointer;
+  }
+  .toast {
+    position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
+    background: var(--elev); border: 1px solid var(--lime); color: var(--lime);
+    padding: 9px 16px; border-radius: 999px; font-size: 12px; font-weight: 600; display: none; z-index: 99;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="kicker">Play Brand · Living Webshop Engine</p>
+  <h1>Try Our Living Webshop Demos</h1>
+  <p class="lead">
+    Tap any demo below to try it live on your phone or desktop using real Nature's Root products — then tap a quick verdict and send your honest feedback back to Nicolai.
+  </p>
+
+  <div id="cards"></div>
+
+  <section class="box">
+    <p class="kicker">Send Feedback to Nicolai</p>
+    <h2 style="font-size:17px;margin:4px 0 4px;font-weight:600">What felt coolest — or needs work?</h2>
+    <p style="font-size:12px;color:var(--muted);margin:0">Your ratings above are included automatically. No login or account needed.</p>
+    <textarea id="note" rows="3" placeholder="Honest thoughts: which one would make you stay on a webshop longer?"></textarea>
+    <button class="share-btn" id="shareBtn">Share Feedback (WhatsApp / Copy)</button>
+  </section>
+</div>
+<div id="toast" class="toast"></div>
+
+<script>
+const DEMOS = [
+  { id: "orbit", num: "01", title: "30° Product Orbit + 8 Spatial Builds", file: "orbit.html", desc: "60fps tilted 3D product orbit with Centre Theme Hub, Helix Ribbon, 2.5D Parallax, Constellation Swirl, Scratch-Clear, 3D Coverflow, Gift-Box Halo & Magnetic Pairing." },
+  { id: "stream", num: "02", title: "Living Side-Stream Product Cascade", file: "stream.html", desc: "20 background-removed Nature's Root products flowing continuously down the right or left edge. Hover to enlarge 1.6× and tap to inspect pack sizes." },
+  { id: "gb", num: "03", title: "Great Britain Map: Santa + Valentine's Bow", file: "gb.html", desc: "Real Great Britain & Northern Ireland map with Santa + 4 galloping reindeer showering products by region, plus Valentine's pull-back Cupid bow." },
+  { id: "fireworks", num: "04", title: "New Year: Living Pouch Fireworks", file: "fireworks.html", desc: "A living Nature's Root pouch with eyes, hands & feet launches firework rockets that explode into real floating products across the page." },
+];
+const ratings = {};
+
+function toast(m) {
+  const t = document.getElementById("toast");
+  t.textContent = m; t.style.display = "block";
+  clearTimeout(window._t); window._t = setTimeout(() => t.style.display = "none", 2200);
+}
+
+function render() {
+  document.getElementById("cards").innerHTML = DEMOS.map(d => `
+    <article class="card">
+      <p class="kicker">Demo ${d.num}</p>
+      <h2>${d.title}</h2>
+      <p>${d.desc}</p>
+      <div class="actions">
+        <a class="open-btn" href="./${d.file}">Try Live Demo →</a>
+        <button class="copy-btn" data-copy="${d.file}">Copy Link</button>
+      </div>
+      <div class="verdicts">
+        ${[["love","Love it"],["polish","Needs polish"],["skip","Not useful"]].map(([k,lbl]) =>
+          `<button class="vbtn ${ratings[d.id]===k?'on':''}" data-id="${d.id}" data-v="${k}">${lbl}</button>`
+        ).join("")}
+      </div>
+    </article>`).join("");
+
+  document.querySelectorAll("[data-copy]").forEach(b => b.onclick = async () => {
+    const u = new URL(b.dataset.copy, window.location.href).toString();
+    try { await navigator.clipboard.writeText(u); toast("Direct link copied!"); }
+    catch { toast(u); }
+  });
+  document.querySelectorAll(".vbtn").forEach(b => b.onclick = () => {
+    const { id, v } = b.dataset;
+    ratings[id] = ratings[id] === v ? null : v;
+    render();
+  });
+}
+render();
+
+document.getElementById("shareBtn").onclick = async () => {
+  const labels = { love: "Love it", polish: "Needs polish", skip: "Not useful" };
+  const lines = ["Play Brand Living Webshop Feedback:"];
+  DEMOS.forEach(d => {
+    if (ratings[d.id]) lines.push(`- ${d.title}: ${labels[ratings[d.id]]}`);
+  });
+  const note = document.getElementById("note").value.trim();
+  if (note) lines.push("", "Note: " + note);
+  const text = lines.join("\n");
+  if (navigator.share) {
+    try { await navigator.share({ title: "Play Brand Demo Feedback", text }); toast("Feedback shared!"); return; } catch {}
+  }
+  try { await navigator.clipboard.writeText(text); toast("Feedback copied — paste in WhatsApp or Messages!"); }
+  catch { alert(text); }
+};
+</script>
+</body>
+</html>
