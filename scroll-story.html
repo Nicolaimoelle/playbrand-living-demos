@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Nature's Root — Scroll-Driven 3D Ritual Assembly</title>
+<style>
+  :root {
+    --bg: #05110C; --raised: #0A1D15; --gold: #E4C98A; --lime: #E3F6A4;
+    --ivory: #F5F7F5; --muted: #9AB4A4; --line: rgba(228,201,138,0.24);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ivory); font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif; -webkit-font-smoothing: antialiased; }
+
+  /* Sticky Top Bar */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 40;
+    background: rgba(5,17,12,0.78); backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(228,201,138,0.16);
+    padding: 11px 18px; display: flex; align-items: center; justify-content: space-between;
+  }
+  .brand { font-family: Georgia, serif; font-size: 17px; font-weight: 600; color: var(--ivory); text-decoration: none; }
+  .pct { font-size: 11px; font-weight: 700; color: var(--gold); font-variant-numeric: tabular-nums; border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; }
+
+  /* 460vh Scroll Runway with 100vh Sticky Cinema Stage */
+  .runway { position: relative; height: 460vh; }
+  .sticky-stage {
+    position: sticky; top: 0; height: 100vh; width: 100%; overflow: hidden;
+    background: radial-gradient(circle at 50% 56%, #133122 0%, #071710 56%, #030A07 100%);
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  canvas#story { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 5; }
+
+  /* Editorial Narrative Overlay (updates smoothly with scroll!) */
+  .story-copy {
+    position: relative; z-index: 20; padding: 66px 20px 0; max-width: 520px; margin: 0 auto; text-align: center;
+    pointer-events: none;
+  }
+  .step-k { font-size: 10px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); margin: 0; }
+  .step-h { font-family: Georgia, serif; font-size: 26px; line-height: 1.18; font-weight: 500; margin: 6px 0 6px; color: var(--ivory); }
+  @media (min-width: 760px) { .step-h { font-size: 36px; } }
+  .step-p { font-size: 13px; line-height: 1.5; color: var(--muted); margin: 0 auto; max-width: 40ch; }
+
+  /* Right Vertical 5-Step Progress Rail */
+  .rail {
+    position: fixed; right: 12px; top: 50%; transform: translateY(-50%); z-index: 35;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .dot {
+    width: 10px; height: 10px; border-radius: 50%; border: 1px solid rgba(228,201,138,0.55);
+    background: rgba(5,17,12,0.7); cursor: pointer; padding: 0; transition: all .22s ease;
+  }
+  .dot.on { background: var(--gold); transform: scale(1.35); box-shadow: 0 0 12px rgba(228,201,138,0.7); }
+
+  /* Bottom Scroll Cue -> Transforms into 1-Tap Bundle Bar at 85%+ scroll */
+  .bottom-ui {
+    position: relative; z-index: 25; padding: 0 16px 20px; max-width: 460px; width: 100%; margin: 0 auto;
+  }
+  .scroll-cue {
+    text-align: center; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--gold);
+    opacity: 0.9; transition: opacity .3s ease;
+  }
+  .finale-bar {
+    display: none; background: rgba(6,20,14,0.92); backdrop-filter: blur(14px);
+    border: 1px solid rgba(228,201,138,0.45); border-radius: 18px; padding: 12px 14px;
+    box-shadow: 0 18px 44px rgba(0,0,0,0.6);
+  }
+  .finale-bar.show { display: block; }
+  .cta {
+    margin-top: 10px; width: 100%; min-height: 44px; border: 0; border-radius: 12px;
+    background: linear-gradient(135deg, #E8D29B 0%, #C5A059 100%); color: #05110C;
+    font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+  .toast {
+    position: fixed; top: 66px; left: 50%; transform: translateX(-50%); z-index: 60;
+    background: #122E21; border: 1px solid var(--lime); color: var(--lime);
+    padding: 8px 16px; border-radius: 999px; font-size: 12px; font-weight: 600; display: none;
+  }
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="./">Nature's Root</a>
+  <span id="pctLbl" class="pct">Scroll · 0%</span>
+</header>
+
+<div class="rail" aria-label="Jump to scroll step">
+  <button class="dot on" data-p="0.02" title="01 Vessel"></button>
+  <button class="dot" data-p="0.30" title="02 Organic Cacao"></button>
+  <button class="dot" data-p="0.54" title="03 GoMush Lion's Mane & Matcha"></button>
+  <button class="dot" data-p="0.76" title="04 Raw Cacao Nibs"></button>
+  <button class="dot" data-p="0.98" title="05 Served Ritual"></button>
+</div>
+
+<section class="runway" id="runway">
+  <div class="sticky-stage">
+    <div class="story-copy">
+      <p id="stepK" class="step-k">01 · The Vessel</p>
+      <h1 id="stepH" class="step-h">Scroll to craft your morning ritual.</h1>
+      <p id="stepP" class="step-p">Every pixel of scroll builds the drink step by step — scroll down to pour, scroll up to rewind.</p>
+    </div>
+
+    <canvas id="story"></canvas>
+
+    <div class="bottom-ui">
+      <div id="scrollCue" class="scroll-cue">↓ Scroll down to pour ↓</div>
+      <div id="finaleBar" class="finale-bar">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
+          <div>
+            <div style="font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#E4C98A">Crafted Ritual · £1.89 / cup</div>
+            <div style="font-size:12.5px;color:#F5F7F5;margin-top:2px">Save £813/year vs £4.60 café drinks</div>
+          </div>
+          <span style="font-size:13px;font-weight:700;color:#E3F6A4">£65.98</span>
+        </div>
+        <button id="addRitual" class="cta">Add Complete 3-Pouch Ritual — £65.98</button>
+      </div>
+    </div>
+  </div>
+</section>
+<div id="toast" class="toast"></div>
+
+<script>
+const glassImg = new Image(); glassImg.src = "./assets/fluted-glass.webp";
+const cacaoImg = new Image(); cacaoImg.src = "./assets/nr/organic-cacao-powder.webp";
+const lionsImg = new Image(); lionsImg.src = "./assets/nr/gomush-lions-mane-mushroom-extract-powder.webp";
+const matchaImg = new Image(); matchaImg.src = "./assets/nr/organic-matcha-green-tea-powder.webp";
+const nibsImg = new Image(); nibsImg.src = "./assets/nr/organic-cacao-nibs.webp";
+
+const STEPS = [
+  { max: 0.20, k: "01 · The Vessel", h: "Scroll to craft your morning ritual.", p: "Every pixel of scroll pours and layers real Nature's Root ingredients — scroll back up anytime to rewind." },
+  { max: 0.44, k: "02 · Peruvian Cacao", h: "Stone-ground Organic Cacao pours in.", p: "Rich, fat-reduced Soil Association organic cacao creates a deep velvety chocolate base (£0.28 / cup)." },
+  { max: 0.66, k: "03 · Focus & Clean Energy", h: "GoMush® Lion's Mane & Ceremonial Matcha.", p: "2,000mg dual-extract mushroom powder meets stone-ground matcha for calm, sustained mental clarity." },
+  { max: 0.85, k: "04 · Finishing Texture", h: "Raw Cacao Nibs & golden micro-crema.", p: "Crunchy raw Peruvian nibs settle onto warm rising crema as aromatic steam curls upward." },
+  { max: 1.01, k: "05 · Ready to Serve", h: "Served on slate. £1.89 per cup at home.", p: "Three full pouches craft 30+ café-grade morning rituals — saving over £800 a year." },
+];
+
+const canvas = document.getElementById("story");
+const ctx = canvas.getContext("2d");
+let W = window.innerWidth, H = window.innerHeight, DPR = Math.min(2, window.devicePixelRatio || 1);
+
+function resize() {
+  W = window.innerWidth; H = window.innerHeight;
+  canvas.width = Math.round(W * DPR);
+  canvas.height = Math.round(H * DPR);
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+}
+resize();
+window.addEventListener("resize", resize);
+
+let targetP = 0, curP = 0;
+function readScroll() {
+  const maxScroll = Math.max(1, document.getElementById("runway").offsetHeight - window.innerHeight);
+  targetP = Math.max(0, Math.min(1, window.scrollY / maxScroll));
+}
+window.addEventListener("scroll", readScroll, { passive: true });
+readScroll();
+
+// Click right progress dots to glide smoothly to any stage
+document.querySelectorAll(".dot").forEach(btn => btn.onclick = () => {
+  const maxScroll = Math.max(1, document.getElementById("runway").offsetHeight - window.innerHeight);
+  window.scrollTo({ top: Number(btn.dataset.p) * maxScroll, behavior: "smooth" });
+});
+
+document.getElementById("addRitual").onclick = () => {
+  const t = document.getElementById("toast");
+  t.textContent = "Added 3-Pouch Morning Ritual (£65.98) — Nature's Root";
+  t.style.display = "block";
+  clearTimeout(window._tt); window._tt = setTimeout(() => t.style.display = "none", 2400);
+};
+
+function clamp01(v) { return Math.max(0, Math.min(1, v)); }
+function smooth(a, b, x) { const t = clamp01((x - a) / (b - a)); return t * t * (3 - 2 * t); }
+
+let tick = 0;
+function draw() {
+  tick++;
+  // Silky inertial scrub toward exact scroll position (forward AND backward!)
+  curP += (targetP - curP) * 0.14;
+
+  // Update narrative copy & dots
+  const stepIdx = STEPS.findIndex(s => curP <= s.max);
+  const st = STEPS[Math.max(0, stepIdx)];
+  document.getElementById("pctLbl").textContent = `Scroll · ${Math.round(curP * 100)}%`;
+  document.getElementById("stepK").textContent = st.k;
+  document.getElementById("stepH").textContent = st.h;
+  document.getElementById("stepP").textContent = st.p;
+  document.querySelectorAll(".dot").forEach((d, idx) => d.classList.toggle("on", idx === Math.max(0, stepIdx)));
+  const isFinale = curP > 0.84;
+  document.getElementById("scrollCue").style.opacity = curP > 0.12 ? "0" : "0.9";
+  document.getElementById("finaleBar").classList.toggle("show", isFinale);
+
+  ctx.clearRect(0, 0, W, H);
+
+  // Stage progress curves (strictly tied to curP 0..1!)
+  const vesselIn = smooth(0.0, 0.14, curP);
+  const cacaoIn = smooth(0.18, 0.30, curP) * (1 - smooth(0.38, 0.46, curP));
+  const cacaoFill = smooth(0.22, 0.42, curP);
+  const lionsIn = smooth(0.42, 0.52, curP) * (1 - smooth(0.60, 0.68, curP));
+  const cremaFill = smooth(0.46, 0.66, curP);
+  const nibsIn = smooth(0.64, 0.72, curP) * (1 - smooth(0.80, 0.87, curP));
+  const nibsSettled = smooth(0.68, 0.84, curP);
+  const finale = smooth(0.84, 0.96, curP);
+
+  // Center coordinates for fluted glass
+  const cx = W * 0.5;
+  const baseY = H * 0.62 - (1 - vesselIn) * 60 + finale * 18;
+  const gW = Math.min(186, W * 0.44) * (1 - finale * 0.12);
+  const gH = gW * 1.24;
+  const gTop = baseY - gH * 0.52;
+  const gBot = baseY + gH * 0.48;
+
+  // 1. Sculptural Dark-Slate Serving Plinth (rises smoothly for finale!)
+  const trayW = gW * (1.2 + finale * 1.15);
+  ctx.save();
+  const fg = ctx.createRadialGradient(cx, gBot + 16, 10, cx, gBot + 16, trayW * 0.75);
+  fg.addColorStop(0, "rgba(228,201,138,0.22)"); fg.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.fillStyle = fg;
+  ctx.beginPath(); ctx.ellipse(cx, gBot + 14, trayW * 0.72, 24, 0, 0, Math.PI*2); ctx.fill();
+
+  // Thin brushed-slate tray edge
+  ctx.fillStyle = "rgba(12, 30, 22, 0.92)";
+  ctx.strokeStyle = "rgba(228,201,138,0.42)"; ctx.lineWidth = 1.3;
+  ctx.beginPath(); ctx.ellipse(cx, gBot + 8, trayW * 0.55, 16, 0, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+  ctx.restore();
+
+  // 2. Flanking Real Nature's Root Pouches on the Slate Tray at Finale (84% -> 100%)
+  if (finale > 0.02) {
+    const spread = Math.min(148, W * 0.34) * finale;
+    const psz = Math.min(108, W * 0.24) * finale;
+    ctx.save(); ctx.globalAlpha = finale;
+    if (cacaoImg.complete) ctx.drawImage(cacaoImg, cx - spread - psz/2, gBot - psz + 4, psz, psz);
+    if (lionsImg.complete) ctx.drawImage(lionsImg, cx + spread - psz/2, gBot - psz + 6, psz, psz);
+    if (matchaImg.complete) ctx.drawImage(matchaImg, cx + spread * 0.54 - psz*0.42, gBot - psz*0.86 + 6, psz*0.84, psz*0.84);
+    ctx.restore();
+  }
+
+  // 3. Layered Living Liquid INSIDE the Fluted Borosilicate Glass
+  const innerL = cx - gW * 0.38, innerR = cx + gW * 0.38;
+  const innerBot = gBot - gH * 0.07;
+  const maxLiqH = gH * 0.74;
+  const totalFill = cacaoFill * 0.52 + cremaFill * 0.34;
+
+  if (totalFill > 0.01) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.roundRect(innerL, gTop + gH * 0.1, innerR - innerL, innerBot - (gTop + gH * 0.1), [4, 4, 24, 24]);
+    ctx.clip();
+
+    // Layer A: Deep Velvety Organic Cacao Base
+    const cacaoH = maxLiqH * (cacaoFill * 0.56);
+    const cacaoTop = innerBot - cacaoH;
+    const cg = ctx.createLinearGradient(0, cacaoTop, 0, innerBot);
+    cg.addColorStop(0, "#6E3B23"); cg.addColorStop(1, "#381B0F");
+    ctx.fillStyle = cg;
+    ctx.beginPath();
+    ctx.moveTo(innerL - 4, innerBot + 10);
+    for (let x = innerL; x <= innerR + 4; x += 6) {
+      const wv = Math.sin(x * 0.05 + tick * 0.06 + curP * 14) * (2.5 + cacaoIn * 4);
+      ctx.lineTo(x, cacaoTop + wv);
+    }
+    ctx.lineTo(innerR + 4, innerBot + 10); ctx.closePath(); ctx.fill();
+
+    // Layer B: Ceremonial Matcha + Golden Lion's Mane Crema Layer
+    if (cremaFill > 0.01) {
+      const cremaH = maxLiqH * (cremaFill * 0.34);
+      const cremaTop = cacaoTop - cremaH + 6;
+      const mg = ctx.createLinearGradient(0, cremaTop, 0, cacaoTop + 16);
+      mg.addColorStop(0, "#E4C98A");
+      mg.addColorStop(0.45, "#92B46A");
+      mg.addColorStop(1, "rgba(110,59,35,0.2)");
+      ctx.fillStyle = mg;
+      ctx.beginPath();
+      ctx.moveTo(innerL - 4, cacaoTop + 18);
+      for (let x = innerL; x <= innerR + 4; x += 6) {
+        const wv = Math.sin(x * 0.06 - tick * 0.07 + curP * 18) * (2 + lionsIn * 4);
+        ctx.lineTo(x, cremaTop + wv);
+      }
+      ctx.lineTo(innerR + 4, cacaoTop + 18); ctx.closePath(); ctx.fill();
+
+      // Layer C: Raw Crunchy Peruvian Cacao Nibs floating on top of golden crema!
+      if (nibsSettled > 0.02) {
+        ctx.fillStyle = "#3E2012";
+        for (let k = 0; k < 14; k++) {
+          const nx = innerL + 14 + ((k * 37) % Math.max(20, (innerR - innerL - 28)));
+          const ny = cremaTop + 4 + Math.sin(k * 2.1 + tick * 0.05) * 2;
+          ctx.globalAlpha = nibsSettled;
+          ctx.beginPath(); ctx.ellipse(nx, ny, 3.8, 2.2, k * 0.7, 0, Math.PI*2); ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+      }
+    }
+    ctx.restore();
+  }
+
+  // 4. Composite Real HD Fluted Danish Borosilicate Glass RIGHT OVER the Liquid (`screen` blend!)
+  if (glassImg.complete && glassImg.naturalWidth) {
+    ctx.save();
+    ctx.globalCompositeOperation = "screen";
+    ctx.globalAlpha = 0.94 * vesselIn;
+    ctx.drawImage(glassImg, cx - gW/2, gTop, gW, gH);
+    ctx.restore();
+  }
+
+  // 5. Rising Warm Translucent Steam at Steps 04–05
+  if (nibsSettled > 0.05) {
+    ctx.save();
+    for (let i = 0; i < 6; i++) {
+      const ph = ((tick * 0.008 + i * 0.17) % 1);
+      const sx = cx + Math.sin(ph * 5 + i) * 24;
+      const sy = gTop - 10 - ph * 68;
+      const al = Math.sin(ph * Math.PI) * 0.16 * nibsSettled;
+      const sg = ctx.createRadialGradient(sx, sy, 2, sx, sy, 18 + ph * 14);
+      sg.addColorStop(0, `rgba(228,201,138,${al.toFixed(3)})`);
+      sg.addColorStop(1, "rgba(228,201,138,0)");
+      ctx.fillStyle = sg;
+      ctx.beginPath(); ctx.arc(sx, sy, 18 + ph * 14, 0, Math.PI*2); ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  // 6. Scroll-Scrubbed Pouring Pouches & Falling Ingredient Streams!
+  // Stage 2: Organic Cacao Pouch pouring from left
+  if (cacaoIn > 0.02 && cacaoImg.complete) {
+    ctx.save();
+    ctx.globalAlpha = cacaoIn;
+    const px = cx - 96 + cacaoIn * 44;
+    const py = gTop - 42;
+    ctx.translate(px, py);
+    ctx.rotate(0.76 * cacaoIn);
+    ctx.shadowColor = "rgba(0,0,0,0.6)"; ctx.shadowBlur = 16;
+    ctx.drawImage(cacaoImg, -46, -46, 92, 92);
+    ctx.restore();
+    // Cascading cacao powder stream driven by scroll!
+    ctx.save(); ctx.globalAlpha = cacaoIn * 0.9; ctx.fillStyle = "#8C5236";
+    for (let i = 0; i < 16; i++) {
+      const pt = ((tick * 0.04 + i / 16) % 1);
+      const x = cx - 10 + Math.sin(i * 2.3) * 7;
+      const y = gTop - 12 + pt * (gH * 0.55);
+      ctx.beginPath(); ctx.arc(x, y, 2.2 + (i % 3), 0, Math.PI*2); ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  // Stage 3: GoMush Lion's Mane + Matcha pouring from right
+  if (lionsIn > 0.02) {
+    ctx.save();
+    ctx.globalAlpha = lionsIn;
+    if (lionsImg.complete) {
+      ctx.save();
+      ctx.translate(cx + 102 - lionsIn * 44, gTop - 46);
+      ctx.rotate(-0.68 * lionsIn);
+      ctx.drawImage(lionsImg, -42, -42, 84, 84);
+      ctx.restore();
+    }
+    if (matchaImg.complete) {
+      ctx.save();
+      ctx.translate(cx - 104 + lionsIn * 36, gTop - 32);
+      ctx.rotate(0.55 * lionsIn);
+      ctx.drawImage(matchaImg, -38, -38, 76, 76);
+      ctx.restore();
+    }
+    // Golden Lion's Mane & Ceremonial Matcha streams
+    for (let i = 0; i < 18; i++) {
+      const pt = ((tick * 0.045 + i / 18) % 1);
+      ctx.fillStyle = i % 2 ? "#E4C98A" : "#8EC86B";
+      const x = cx + (i % 2 ? 12 : -12) + Math.sin(i * 3) * 6;
+      const y = gTop - 10 + pt * (gH * 0.42);
+      ctx.beginPath(); ctx.arc(x, y, 2.2 + (i % 2), 0, Math.PI*2); ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  // Stage 4: Raw Cacao Nibs sprinkling overhead
+  if (nibsIn > 0.02 && nibsImg.complete) {
+    ctx.save();
+    ctx.globalAlpha = nibsIn;
+    ctx.translate(cx + 28, gTop - 56);
+    ctx.rotate(-0.65 * nibsIn);
+    ctx.drawImage(nibsImg, -42, -42, 84, 84);
+    ctx.restore();
+    ctx.save(); ctx.globalAlpha = nibsIn; ctx.fillStyle = "#4A2715";
+    for (let i = 0; i < 12; i++) {
+      const pt = ((tick * 0.038 + i / 12) % 1);
+      const x = cx + Math.sin(i * 4.1) * 24;
+      const y = gTop - 22 + pt * (gH * 0.3);
+      ctx.beginPath(); ctx.ellipse(x, y, 3.6, 2.2, i, 0, Math.PI*2); ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+</script>
+</body>
+</html>
