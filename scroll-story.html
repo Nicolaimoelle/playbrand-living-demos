@@ -54,8 +54,10 @@
   }
   /* Spoon clipped cleanly at liquid surface inside glass so bowl appears truly submerged! */
   .spoon-clip {
-    position: absolute; left: 50%; top: 0; width: 240px; height: 56%;
+    position: absolute; left: 50%; top: 0; width: 240px; height: 54%;
     transform: translateX(-50%); z-index: 13; overflow: hidden; pointer-events: none;
+    -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
   }
   .spoon {
     position: absolute; left: 50%; bottom: -44px; width: 64px; height: auto;
