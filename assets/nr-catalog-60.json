@@ -1,0 +1,602 @@
+[
+  {
+    "id": "gomush-chaga-mushroom-coffee-pods",
+    "name": "GoMush Chaga Mushroom Coffee Pods",
+    "category": "Mushrooms",
+    "price": 18.99,
+    "img": "assets/nr/gomush-chaga-mushroom-coffee-pods.webp",
+    "note": "Dual-extracted organic fruiting body blend for calm focus and daily resilience.",
+    "origin": "Certified Organic \u00b7 UK Packed",
+    "url": "https://naturesroot.co.uk/products/gomush-chaga-mushroom-coffee-pods"
+  },
+  {
+    "id": "gomush-chaga-mushroom-extract-powder",
+    "name": "GoMush Chaga Mushroom Extract Powder",
+    "category": "Mushrooms",
+    "price": 21.99,
+    "img": "assets/nr/gomush-chaga-mushroom-extract-powder.webp",
+    "note": "Dual-extracted organic fruiting body blend for calm focus and daily resilience.",
+    "origin": "Certified Organic \u00b7 UK Packed",
+    "url": "https://naturesroot.co.uk/products/gomush-chaga-mushroom-extract-powder"
+  },
+  {
+    "id": "gomush-cinnamon-matcha-latte-mix",
+    "name": "GoMush Cinnamon Matcha Latte Mix",
+    "category": "Matcha & Cacao",
+    "price": 14.99,
+    "img": "assets/nr/gomush-cinnamon-matcha-latte-mix.webp",
+    "note": "Stone-ground ceremonial botanicals harvested in small single-origin lots.",
+    "origin": "Certified Organic \u00b7 UK Packed",
+    "url": "https://naturesroot.co.uk/products/gomush-cinnamon-matcha-latte-mix"
+  },
+  {
+    "id": "gomush-cordyceps-mushroom-coffee-pods",
+    "name": "GoMush Cordyceps Mushroom Coffee Pods",
+    "category": "Mushrooms",
+    "price": 19.49,
+    "img": "assets/nr/gomush-cordyceps-mushroom-coffee-pods.webp",
+    "note": "Dual-extracted organic fruiting body blend for calm focus and daily resilience.",
+    "origin": "Certified Organic \u00b7 UK Packed",
+    "url": "https://naturesroot.co.uk/products/gomush-cordyceps-mushroom-coffee-pods"
+  },
+  {
+    "id": "gomush-cordyceps-mushroom-extract-powder",
+    "name": "GoMush Cordyceps Mushroom Extract Powder",
+    "category": "Mushrooms",
+    "price": 18.99,
+    "img": "assets/nr/gomush-cordyceps-mushroom-extract-powder.webp",
+    "note": "Dual-extracted organic fruiting body blend for calm focus and daily resilience.",
+    "origin": "Certified Organic \u00b7 UK Packed",
+    "url": "https://naturesroot.co.uk/products/gomush-cordyceps-mushroom-extract-powder"
+  },
+  {
+    "id": "gomush-lavender-matcha-latte-mix",
+    "name": "GoMush Lavender Matcha Latte Mix",
+    "category": "Matcha & Cacao",
+    "price": 16.49,
+    "img": "assets/nr/gomush-lavender-matcha-latte-mix.webp",
+    "note": "Stone-ground ceremonial botanicals harvested in small single-origin lots.",
+    "origin": "Certified Organic \u00b7 UK Packed",
+    "url": "https://naturesroot.co.uk/products/gomush-lavender-matcha-latte-mix"
+  },
+  {
+    "id": "gomush-lions-mane-mushroom-coffee-pods",
+    "name": "GoMush Lion\u2019s Mane Mushroom Coffee Pods",
+    "category": "Mushrooms",
+    "price": 24.99,
+    "img": "assets/nr/gomush-lions-mane-mushroom-coffee-pods.webp",
+    "note": "Dual-extracted organic fruiting body blend for calm focus and daily resilience.",
+    "origin": "Certified Organic \u00b7 UK Packed",
+    "url": "https://naturesroot.co.uk/products/gomush-lions-mane-mushroom-coffee-pods"
+  },
+  {
+    "id": "gomush-lions-mane-mushroom-extract-powder",
+    "name": "GoMush Lion\u2019s Mane Mushroom Extract Powder",
+    "category": "Mushrooms",
+    "price": 19.49,
+    "img": "assets/nr/gomush-lions-mane-mushroom-extract-powder.webp",
+    "note": "Dual-extracted organic fruiting body blend for calm focus and daily resilience.",
+    "origin": "Certified Organic \u00b7 UK Packed",
+    "url": "https://naturesroot.co.uk/products/gomush-lions-mane-mushroom-extract-powder"
+  },
+  {
+    "id": "gomush-reishi-mushroom-coffee-pods",
+    "name": "GoMush Reishi Mushroom Coffee Pods",
+    "category": "Mushrooms",
+    "price": 18.99,
+    "img": "assets/nr/gomush-reishi-mushroom-coffee-pods.webp",
+    "note": "Dual-extracted organic fruiting body blend for calm focus and daily resilience.",
+    "origin": "Certified Organic \u00b7 UK Packed",
+    "url": "https://naturesroot.co.uk/products/gomush-reishi-mushroom-coffee-pods"
+  },
+  {
+    "id": "gomush-reishi-mushroom-extract-powder",
+    "name": "GoMush Reishi Mushroom Extract Powder",
+    "category": "Mushrooms",
+    "price": 21.99,
+    "img": "assets/nr/gomush-reishi-mushroom-extract-powder.webp",
+    "note": "Dual-extracted organic fruiting body blend for calm focus and daily resilience.",
+    "origin": "Certified Organic \u00b7 UK Packed",
+    "url": "https://naturesroot.co.uk/products/gomush-reishi-mushroom-extract-powder"
+  },
+  {
+    "id": "gomush-turkey-tail-mushroom-coffee-pods",
+    "name": "GoMush Turkey Tail Mushroom Coffee Pods",
+    "category": "Mushrooms",
+    "price": 24.99,
+    "img": "assets/nr/gomush-turkey-tail-mushroom-coffee-pods.webp",
+    "note": "Dual-extracted organic fruiting body blend for calm focus and daily resilience.",
+    "origin": "Certified Organic \u00b7 UK Packed",
+    "url": "https://naturesroot.co.uk/products/gomush-turkey-tail-mushroom-coffee-pods"
+  },
+  {
+    "id": "gomush-turkey-tail-mushroom-extract-powder",
+    "name": "GoMush Turkey Tail Mushroom Extract Powder",
+    "category": "Mushrooms",
+    "price": 19.49,
+    "img": "assets/nr/gomush-turkey-tail-mushroom-extract-powder.webp",
+    "note": "Dual-extracted organic fruiting body blend for calm focus and daily resilience.",
+    "origin": "Certified Organic \u00b7 UK Packed",
+    "url": "https://naturesroot.co.uk/products/gomush-turkey-tail-mushroom-extract-powder"
+  },
+  {
+    "id": "lavender-powder",
+    "name": "Lavender Powder",
+    "category": "Adaptogens",
+    "price": 13.99,
+    "img": "assets/nr/lavender-powder.webp",
+    "note": "Traditional root and resin extracts dried gently to preserve active compounds.",
+    "origin": "Certified Organic \u00b7 UK Packed",
+    "url": "https://naturesroot.co.uk/products/lavender-powder"
+  },
+  {
+    "id": "marine-collagen-powder",
+    "name": "Marine Collagen Powder",
+    "category": "Proteins & Pantry",
+    "price": 14.49,
+    "img": "assets/nr/marine-collagen-powder.webp",
+    "note": "Clean, single-ingredient organic pantry staples milled for daily rituals.",
+    "origin": "Certified Organic \u00b7 UK Packed",
+    "url": "https://naturesroot.co.uk/products/marine-collagen-powder"
+  },
+  {
+    "id": "organic-acai-powder",
+    "name": "Organic A\u00e7a\u00ed Powder",
+    "category": "Superfoods",
+    "price": 11.99,
+    "img": "assets/nr/organic-acai-powder.webp",
+    "note": "Cold-processed whole-plant powders rich in natural antioxidants and fibre.",
+    "origin": "Certified Organic \u00b7 UK Packed",
+    "url": "https://naturesroot.co.uk/products/organic-acai-powder"
+  },
+  {
+    "id": "organic-almond-flour",
+    "name": "Organic Almond Flour",
+    "category": "Proteins & Pantry",
+    "price": 16.99,
+    "img": "assets/nr/organic-almond-flour.webp",
+    "note": "Clean, single-ingredient organic pantry staples milled for daily rituals.",
+    "origin": "Certified Organic \u00b7 UK Packed",
+    "url": "https://naturesroot.co.uk/products/organic-almond-flour"
+  },
+  {
+    "id": "organic-ashwagandha-powder",
+    "name": "Organic Ashwagandha Powder",
+    "category": "Adaptogens",
+    "price": 13.99,
+    "img": "assets/nr/organic-ashwagandha-powder.webp",
+    "note": "Traditional root and resin extracts dried gently to preserve active compounds.",
+    "origin": "Certified Organic \u00b7 UK Packed",
+    "url": "https://naturesroot.co.uk/products/organic-ashwagandha-powder"
+  },
+  {
+    "id": "organic-banana-powder",
+    "name": "Organic Banana Powder",
+    "category": "Superfoods",
+    "price": 14.99,
+    "img": "assets/nr/organic-banana-powder.webp",
+    "note": "Cold-processed whole-plant powders rich in natural antioxidants and fibre.",
+    "origin": "Certified Organic \u00b7 UK Packed",
+    "url": "https://naturesroot.co.uk/products/organic-banana-powder"
+  },
+  {
+    "id": "organic-barley-grass-powder",
+    "name": "Organic Barley Grass Powder",
+    "category": "Superfoods",
+    "price": 11.99,
+    "img": "assets/nr/organic-barley-grass-powder.webp",
+    "note": "Cold-processed whole-plant powders rich in natural antioxidants and fibre.",
+    "origin": "Certified Organic \u00b7 UK Packed",
+    "url": "https://naturesroot.co.uk/products/organic-barley-grass-powder"
+  },
+  {
+    "id": "organic-beetroot-powder",
+    "name": "Organic Beetroot Powder",
+    "category": "Superfoods",
+    "price": 15.49,
+    "img": "assets/nr/organic-beetroot-powder.webp",
+    "note": "Cold-processed whole-plant powders rich in natural antioxidants and fibre.",
+    "origin": "Certified Organic \u00b7 UK Packed",
+    "url": "https://naturesroot.co.uk/products/organic-beetroot-powder"
+  },
+  {
+    "id": "organic-brown-flaxseeds-linseeds",
+    "name": "Organic Brown Flaxseeds Linseeds",
+    "category": "Proteins & Pantry",
+    "price": 11.99,
+    "img": "assets/nr/organic-brown-flaxseeds-linseeds.webp",
+    "note": "Clean, single-ingredient organic pantry staples milled for daily rituals.",
+    "origin": "Certified Organic \u00b7 UK Packed",
+    "url": "https://naturesroot.co.uk/products/organic-brown-flaxseeds-linseeds"
+  },
+  {
+    "id": "organic-cacao-nibs",
+    "name": "Organic Cacao Nibs",
+    "category": "Matcha & Cacao",
+    "price": 16.49,
+    "img": "assets/nr/organic-cacao-nibs.webp",
+    "note": "Stone-ground ceremonial botanicals harvested in small single-origin lots.",
+    "origin": "Certified Organic \u00b7 UK Packed",
+    "url": "https://naturesroot.co.uk/products/organic-cacao-nibs"
+  },
+  {
+    "id": "organic-cacao-powder",
+    "name": "Organic Cacao Powder",
+    "category": "Matcha & Cacao",
+    "price": 12.99,
+    "img": "assets/nr/organic-cacao-powder.webp",
+    "note": "Stone-ground ceremonial botanicals harvested in small single-origin lots.",
+    "origin": "Certified Organic \u00b7 UK Packed",
+    "url": "https://naturesroot.co.uk/products/organic-cacao-powder"
+  },
+  {
+    "id": "organic-carob-powder",
+    "name": "Organic Carob Powder",
+    "category": "Matcha & Cacao",
+    "price": 11.49,
+    "img": "assets/nr/organic-carob-powder.webp",
+    "note": "Stone-ground ceremonial botanicals harvested in small single-origin lots.",
+    "origin": "Certified Organic \u00b7 UK Packed",
+    "url": "https://naturesroot.co.uk/products/organic-carob-powder"
+  },
+  {
+    "id": "organic-chia-seeds",
+    "name": "Organic Chia Seeds",
+    "category": "Proteins & Pantry",
+    "price": 11.99,
+    "img": "assets/nr/organic-chia-seeds.webp",
+    "note": "Clean, single-ingredient organic pantry staples milled for daily rituals.",
+    "origin": "Certified Organic \u00b7 UK Packed",
+    "url": "https://naturesroot.co.uk/products/organic-chia-seeds"
+  },
+  {
+    "id": "organic-chlorella-powder",
+    "name": "Organic Chlorella Powder",
+    "category": "Superfoods",
+    "price": 14.99,
+    "img": "assets/nr/organic-chlorella-powder.webp",
+    "note": "Cold-processed whole-plant powders rich in natural antioxidants and fibre.",
+    "origin": "Certified Organic \u00b7 UK Packed",
+    "url": "https://naturesroot.co.uk/products/organic-chlorella-powder"
+  },
+  {
+    "id": "organic-cinnamon-powder",
+    "name": "Organic Cinnamon Powder",
+    "category": "Matcha & Cacao",
+    "price": 14.99,
+    "img": "assets/nr/organic-cinnamon-powder.webp",
+    "note": "Stone-ground ceremonial botanicals harvested in small single-origin lots.",
+    "origin": "Certified Organic \u00b7 UK Packed",
+    "url": "https://naturesroot.co.uk/products/organic-cinnamon-powder"
+  },
+  {
+    "id": "organic-coconut-desiccated",
+    "name": "Organic Coconut Desiccated",
+    "category": "Proteins & Pantry",
+    "price": 16.99,
+    "img": "assets/nr/organic-coconut-desiccated.webp",
+    "note": "Clean, single-ingredient organic pantry staples milled for daily rituals.",
+    "origin": "Certified Organic \u00b7 UK Packed",
+    "url": "https://naturesroot.co.uk/products/organic-coconut-desiccated"
+  },
+  {
+    "id": "organic-coconut-flour",
+    "name": "Organic Coconut Flour",
+    "category": "Proteins & Pantry",
+    "price": 11.99,
+    "img": "assets/nr/organic-coconut-flour.webp",
+    "note": "Clean, single-ingredient organic pantry staples milled for daily rituals.",
+    "origin": "Certified Organic \u00b7 UK Packed",
+    "url": "https://naturesroot.co.uk/products/organic-coconut-flour"
+  },
+  {
+    "id": "organic-deshelled-hemp-seeds",
+    "name": "Organic Deshelled Hemp Seeds",
+    "category": "Proteins & Pantry",
+    "price": 14.49,
+    "img": "assets/nr/organic-deshelled-hemp-seeds.webp",
+    "note": "Clean, single-ingredient organic pantry staples milled for daily rituals.",
+    "origin": "Certified Organic \u00b7 UK Packed",
+    "url": "https://naturesroot.co.uk/products/organic-deshelled-hemp-seeds"
+  },
+  {
+    "id": "organic-goji-berries",
+    "name": "Organic Goji Berries",
+    "category": "Superfoods",
+    "price": 11.99,
+    "img": "assets/nr/organic-goji-berries.webp",
+    "note": "Cold-processed whole-plant powders rich in natural antioxidants and fibre.",
+    "origin": "Certified Organic \u00b7 UK Packed",
+    "url": "https://naturesroot.co.uk/products/organic-goji-berries"
+  },
+  {
+    "id": "organic-hemp-protein-powder",
+    "name": "Organic Hemp Protein Powder",
+    "category": "Proteins & Pantry",
+    "price": 16.99,
+    "img": "assets/nr/organic-hemp-protein-powder.webp",
+    "note": "Clean, single-ingredient organic pantry staples milled for daily rituals.",
+    "origin": "Certified Organic \u00b7 UK Packed",
+    "url": "https://naturesroot.co.uk/products/organic-hemp-protein-powder"
+  },
+  {
+    "id": "organic-hibiscus-powder",
+    "name": "Organic Hibiscus Powder",
+    "category": "Adaptogens",
+    "price": 13.99,
+    "img": "assets/nr/organic-hibiscus-powder.webp",
+    "note": "Traditional root and resin extracts dried gently to preserve active compounds.",
+    "origin": "Certified Organic \u00b7 UK Packed",
+    "url": "https://naturesroot.co.uk/products/organic-hibiscus-powder"
+  },
+  {
+    "id": "organic-kale-powder",
+    "name": "Organic Kale Powder",
+    "category": "Superfoods",
+    "price": 14.99,
+    "img": "assets/nr/organic-kale-powder.webp",
+    "note": "Cold-processed whole-plant powders rich in natural antioxidants and fibre.",
+    "origin": "Certified Organic \u00b7 UK Packed",
+    "url": "https://naturesroot.co.uk/products/organic-kale-powder"
+  },
+  {
+    "id": "organic-lions-mane-mushroom-powder",
+    "name": "Organic Lion\u2019s Mane Mushroom Powder",
+    "category": "Mushrooms",
+    "price": 24.99,
+    "img": "assets/nr/organic-lions-mane-mushroom-powder.webp",
+    "note": "Dual-extracted organic fruiting body blend for calm focus and daily resilience.",
+    "origin": "Certified Organic \u00b7 UK Packed",
+    "url": "https://naturesroot.co.uk/products/organic-lions-mane-mushroom-powder"
+  },
+  {
+    "id": "organic-lucuma-powder",
+    "name": "Organic Lucuma Powder",
+    "category": "Matcha & Cacao",
+    "price": 11.49,
+    "img": "assets/nr/organic-lucuma-powder.webp",
+    "note": "Stone-ground ceremonial botanicals harvested in small single-origin lots.",
+    "origin": "Certified Organic \u00b7 UK Packed",
+    "url": "https://naturesroot.co.uk/products/organic-lucuma-powder"
+  },
+  {
+    "id": "organic-maca-powder",
+    "name": "Organic Maca Powder",
+    "category": "Adaptogens",
+    "price": 13.99,
+    "img": "assets/nr/organic-maca-powder.webp",
+    "note": "Traditional root and resin extracts dried gently to preserve active compounds.",
+    "origin": "Certified Organic \u00b7 UK Packed",
+    "url": "https://naturesroot.co.uk/products/organic-maca-powder"
+  },
+  {
+    "id": "organic-maqui-berry-powder",
+    "name": "Organic Maqui Berry Powder",
+    "category": "Superfoods",
+    "price": 14.99,
+    "img": "assets/nr/organic-maqui-berry-powder.webp",
+    "note": "Cold-processed whole-plant powders rich in natural antioxidants and fibre.",
+    "origin": "Certified Organic \u00b7 UK Packed",
+    "url": "https://naturesroot.co.uk/products/organic-maqui-berry-powder"
+  },
+  {
+    "id": "organic-matcha-green-tea-powder",
+    "name": "Organic Matcha Green Tea Powder",
+    "category": "Matcha & Cacao",
+    "price": 18.99,
+    "img": "assets/nr/organic-matcha-green-tea-powder.webp",
+    "note": "Stone-ground ceremonial botanicals harvested in small single-origin lots.",
+    "origin": "Certified Organic \u00b7 UK Packed",
+    "url": "https://naturesroot.co.uk/products/organic-matcha-green-tea-powder"
+  },
+  {
+    "id": "organic-moringa-powder",
+    "name": "Organic Moringa Powder",
+    "category": "Superfoods",
+    "price": 15.49,
+    "img": "assets/nr/organic-moringa-powder.webp",
+    "note": "Cold-processed whole-plant powders rich in natural antioxidants and fibre.",
+    "origin": "Certified Organic \u00b7 UK Packed",
+    "url": "https://naturesroot.co.uk/products/organic-moringa-powder"
+  },
+  {
+    "id": "organic-pea-protein-powder",
+    "name": "Organic Pea Protein Powder",
+    "category": "Proteins & Pantry",
+    "price": 11.99,
+    "img": "assets/nr/organic-pea-protein-powder.webp",
+    "note": "Clean, single-ingredient organic pantry staples milled for daily rituals.",
+    "origin": "Certified Organic \u00b7 UK Packed",
+    "url": "https://naturesroot.co.uk/products/organic-pea-protein-powder"
+  },
+  {
+    "id": "organic-psyllium-husk-powder",
+    "name": "Organic Psyllium Husk Powder",
+    "category": "Proteins & Pantry",
+    "price": 14.49,
+    "img": "assets/nr/organic-psyllium-husk-powder.webp",
+    "note": "Clean, single-ingredient organic pantry staples milled for daily rituals.",
+    "origin": "Certified Organic \u00b7 UK Packed",
+    "url": "https://naturesroot.co.uk/products/organic-psyllium-husk-powder"
+  },
+  {
+    "id": "organic-quinoa-grains",
+    "name": "Organic Quinoa Grains",
+    "category": "Proteins & Pantry",
+    "price": 9.99,
+    "img": "assets/nr/organic-quinoa-grains.webp",
+    "note": "Clean, single-ingredient organic pantry staples milled for daily rituals.",
+    "origin": "Certified Organic \u00b7 UK Packed",
+    "url": "https://naturesroot.co.uk/products/organic-quinoa-grains"
+  },
+  {
+    "id": "organic-raw-coconut-palm-sugar",
+    "name": "Organic Raw Coconut Palm Sugar",
+    "category": "Proteins & Pantry",
+    "price": 16.99,
+    "img": "assets/nr/organic-raw-coconut-palm-sugar.webp",
+    "note": "Clean, single-ingredient organic pantry staples milled for daily rituals.",
+    "origin": "Certified Organic \u00b7 UK Packed",
+    "url": "https://naturesroot.co.uk/products/organic-raw-coconut-palm-sugar"
+  },
+  {
+    "id": "organic-rice-protein-powder",
+    "name": "Organic Rice Protein Powder",
+    "category": "Proteins & Pantry",
+    "price": 11.99,
+    "img": "assets/nr/organic-rice-protein-powder.webp",
+    "note": "Clean, single-ingredient organic pantry staples milled for daily rituals.",
+    "origin": "Certified Organic \u00b7 UK Packed",
+    "url": "https://naturesroot.co.uk/products/organic-rice-protein-powder"
+  },
+  {
+    "id": "organic-soy-protein-powder",
+    "name": "Organic Soy Protein Powder",
+    "category": "Proteins & Pantry",
+    "price": 14.49,
+    "img": "assets/nr/organic-soy-protein-powder.webp",
+    "note": "Clean, single-ingredient organic pantry staples milled for daily rituals.",
+    "origin": "Certified Organic \u00b7 UK Packed",
+    "url": "https://naturesroot.co.uk/products/organic-soy-protein-powder"
+  },
+  {
+    "id": "organic-spinach-powder",
+    "name": "Organic Spinach Powder",
+    "category": "Superfoods",
+    "price": 11.99,
+    "img": "assets/nr/organic-spinach-powder.webp",
+    "note": "Cold-processed whole-plant powders rich in natural antioxidants and fibre.",
+    "origin": "Certified Organic \u00b7 UK Packed",
+    "url": "https://naturesroot.co.uk/products/organic-spinach-powder"
+  },
+  {
+    "id": "organic-spirulina-powder",
+    "name": "Organic Spirulina Powder",
+    "category": "Superfoods",
+    "price": 15.49,
+    "img": "assets/nr/organic-spirulina-powder.webp",
+    "note": "Cold-processed whole-plant powders rich in natural antioxidants and fibre.",
+    "origin": "Certified Organic \u00b7 UK Packed",
+    "url": "https://naturesroot.co.uk/products/organic-spirulina-powder"
+  },
+  {
+    "id": "organic-tulsi-powder",
+    "name": "Organic Tulsi Powder",
+    "category": "Adaptogens",
+    "price": 13.99,
+    "img": "assets/nr/organic-tulsi-powder.webp",
+    "note": "Traditional root and resin extracts dried gently to preserve active compounds.",
+    "origin": "Certified Organic \u00b7 UK Packed",
+    "url": "https://naturesroot.co.uk/products/organic-tulsi-powder"
+  },
+  {
+    "id": "organic-turmeric-powder",
+    "name": "Organic Turmeric Powder",
+    "category": "Adaptogens",
+    "price": 29.99,
+    "img": "assets/nr/organic-turmeric-powder.webp",
+    "note": "Traditional root and resin extracts dried gently to preserve active compounds.",
+    "origin": "Certified Organic \u00b7 UK Packed",
+    "url": "https://naturesroot.co.uk/products/organic-turmeric-powder"
+  },
+  {
+    "id": "organic-wheatgrass-powder",
+    "name": "Organic Wheatgrass Powder",
+    "category": "Superfoods",
+    "price": 11.99,
+    "img": "assets/nr/organic-wheatgrass-powder.webp",
+    "note": "Cold-processed whole-plant powders rich in natural antioxidants and fibre.",
+    "origin": "Certified Organic \u00b7 UK Packed",
+    "url": "https://naturesroot.co.uk/products/organic-wheatgrass-powder"
+  },
+  {
+    "id": "premium-elderberry-powder",
+    "name": "Premium Elderberry Powder",
+    "category": "Superfoods",
+    "price": 15.49,
+    "img": "assets/nr/premium-elderberry-powder.webp",
+    "note": "Cold-processed whole-plant powders rich in natural antioxidants and fibre.",
+    "origin": "Certified Organic \u00b7 UK Packed",
+    "url": "https://naturesroot.co.uk/products/premium-elderberry-powder"
+  },
+  {
+    "id": "premium-ginger-powder",
+    "name": "Premium Ginger Powder",
+    "category": "Adaptogens",
+    "price": 13.99,
+    "img": "assets/nr/premium-ginger-powder.webp",
+    "note": "Traditional root and resin extracts dried gently to preserve active compounds.",
+    "origin": "Certified Organic \u00b7 UK Packed",
+    "url": "https://naturesroot.co.uk/products/premium-ginger-powder"
+  },
+  {
+    "id": "premium-raspberry-powder",
+    "name": "Premium Raspberry Powder",
+    "category": "Superfoods",
+    "price": 14.99,
+    "img": "assets/nr/premium-raspberry-powder.webp",
+    "note": "Cold-processed whole-plant powders rich in natural antioxidants and fibre.",
+    "origin": "Certified Organic \u00b7 UK Packed",
+    "url": "https://naturesroot.co.uk/products/premium-raspberry-powder"
+  },
+  {
+    "id": "premium-shilajit-resin",
+    "name": "Premium Shilajit Resin",
+    "category": "Adaptogens",
+    "price": 34.99,
+    "img": "assets/nr/premium-shilajit-resin.webp",
+    "note": "Traditional root and resin extracts dried gently to preserve active compounds.",
+    "origin": "Certified Organic \u00b7 UK Packed",
+    "url": "https://naturesroot.co.uk/products/premium-shilajit-resin"
+  },
+  {
+    "id": "premium-stevia-powder",
+    "name": "Premium Stevia Powder",
+    "category": "Proteins & Pantry",
+    "price": 16.99,
+    "img": "assets/nr/premium-stevia-powder.webp",
+    "note": "Clean, single-ingredient organic pantry staples milled for daily rituals.",
+    "origin": "Certified Organic \u00b7 UK Packed",
+    "url": "https://naturesroot.co.uk/products/premium-stevia-powder"
+  },
+  {
+    "id": "premium-tomato-powder",
+    "name": "Premium Tomato Powder",
+    "category": "Superfoods",
+    "price": 12.49,
+    "img": "assets/nr/premium-tomato-powder.webp",
+    "note": "Cold-processed whole-plant powders rich in natural antioxidants and fibre.",
+    "origin": "Certified Organic \u00b7 UK Packed",
+    "url": "https://naturesroot.co.uk/products/premium-tomato-powder"
+  },
+  {
+    "id": "rhodiola-rosea-powder",
+    "name": "Rhodiola Rosea Powder",
+    "category": "Adaptogens",
+    "price": 29.99,
+    "img": "assets/nr/rhodiola-rosea-powder.webp",
+    "note": "Traditional root and resin extracts dried gently to preserve active compounds.",
+    "origin": "Certified Organic \u00b7 UK Packed",
+    "url": "https://naturesroot.co.uk/products/rhodiola-rosea-powder"
+  },
+  {
+    "id": "sea-buckthorn-powder",
+    "name": "Sea Buckthorn Powder",
+    "category": "Superfoods",
+    "price": 11.99,
+    "img": "assets/nr/sea-buckthorn-powder.webp",
+    "note": "Cold-processed whole-plant powders rich in natural antioxidants and fibre.",
+    "origin": "Certified Organic \u00b7 UK Packed",
+    "url": "https://naturesroot.co.uk/products/sea-buckthorn-powder"
+  },
+  {
+    "id": "tongkat-ali-powder-energy-stamina",
+    "name": "Tongkat Ali Powder Energy Stamina",
+    "category": "Adaptogens",
+    "price": 15.99,
+    "img": "assets/nr/tongkat-ali-powder-energy-stamina.webp",
+    "note": "Traditional root and resin extracts dried gently to preserve active compounds.",
+    "origin": "Certified Organic \u00b7 UK Packed",
+    "url": "https://naturesroot.co.uk/products/tongkat-ali-powder-energy-stamina"
+  }
+]
