@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Play Brand · Håndværker Showcase (Før/Efter Slider &amp; 3D Projektkort)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F5F2EC;
+      --bg-raised: #FFFFFF;
+      --surface: #EAE4DA;
+      --ink: #1B1917;
+      --ink-muted: #5A544E;
+      --ink-soft: #857D75;
+      --brass: #A27F52;
+      --line: rgba(27, 25, 23, 0.10);
+      --line-strong: rgba(27, 25, 23, 0.22);
+      --btn-bg: #1B1917;
+      --btn-fg: #F5F2EC;
+      --font-serif: "Newsreader", Georgia, serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    body[data-theme="obsidian"] {
+      --bg: #101110;
+      --bg-raised: #191B19;
+      --surface: #232623;
+      --ink: #F3EFE8;
+      --ink-muted: #A9A49D;
+      --ink-soft: #7A7670;
+      --brass: #CFA974;
+      --line: rgba(243, 239, 232, 0.11);
+      --line-strong: rgba(243, 239, 232, 0.22);
+      --btn-bg: #F3EFE8;
+      --btn-fg: #101110;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      transition: background 280ms ease, color 280ms ease;
+    }
+
+    .trust-bar {
+      background: #1B1917;
+      color: #F3EFE8;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      text-align: center;
+      padding: 8px 14px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px clamp(14px, 4vw, 48px);
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: baseline; gap: 10px; text-decoration: none; color: var(--ink); }
+    .brand-name { font-family: var(--font-serif); font-size: 21px; font-weight: 500; }
+    .brand-tag { font-size: 10.5px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--brass); display: none; }
+    @media (min-width: 720px) { .brand-tag { display: inline; } }
+
+    .controls { display: flex; align-items: center; gap: 8px; }
+    .theme-dots {
+      display: inline-flex;
+      gap: 5px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
+    .t-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(128,128,128,0.35);
+      cursor: pointer;
+      padding: 0;
+    }
+    .t-dot[aria-pressed="true"] {
+      transform: scale(1.18);
+      box-shadow: 0 0 0 2px var(--bg-raised), 0 0 0 3.5px var(--brass);
+    }
+    .nav-pill {
+      border: 1px solid var(--line-strong);
+      background: var(--bg-raised);
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 999px;
+      text-decoration: none;
+    }
+
+    .shell {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px clamp(14px, 4vw, 48px) 64px;
+    }
+
+    .hero-split {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: center;
+      padding-bottom: 48px;
+      border-bottom: 1px solid var(--line);
+    }
+    @media (min-width: 960px) {
+      .hero-split { grid-template-columns: minmax(0, 1.32fr) minmax(320px, 0.68fr); gap: 44px; }
+    }
+
+    /* ============================================================
+       SILKY BRUSHED-BRASS FØR / EFTER CRAFT SLIDER
+       ============================================================ */
+    .ba-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      box-shadow: 0 26px 64px rgba(0, 0, 0, 0.12);
+      touch-action: none;
+      user-select: none;
+      cursor: ew-resize;
+      background: #1B1917;
+    }
+    .ba-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+    .ba-after-clip {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      will-change: clip-path;
+      clip-path: inset(0 0 0 48%);
+    }
+
+    /* Brushed Brass Divider Line & Tactile Knob */
+    .ba-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 48%;
+      width: 2px;
+      margin-left: -1px;
+      background: linear-gradient(to bottom, rgba(207,169,116,0.3), #CFA974 20%, #F3DEC0 50%, #CFA974 80%, rgba(207,169,116,0.3));
+      z-index: 12;
+      pointer-events: none;
+      box-shadow: 0 0 18px rgba(0, 0, 0, 0.45);
+    }
+    .ba-knob {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 44px;
+      height: 44px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: linear-gradient(145deg, #E2C69B, #9E7B4F);
+      color: #1B1917;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: -1px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .ba-tag {
+      position: absolute;
+      top: 16px;
+      z-index: 10;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(20, 19, 17, 0.62);
+      backdrop-filter: blur(10px);
+      color: #F5F2EC;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      pointer-events: none;
+    }
+    .ba-tag.before { left: 16px; }
+    .ba-tag.after { right: 16px; }
+    .ba-hint {
+      position: absolute;
+      left: 50%;
+      bottom: 14px;
+      transform: translateX(-50%);
+      z-index: 10;
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(20, 19, 17, 0.62);
+      backdrop-filter: blur(10px);
+      color: rgba(245, 242, 236, 0.9);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    /* Right Panel: Trade Story + 30-Second Estimator */
+    .eyebrow { font-size: 10.5px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--brass); margin-bottom: 8px; }
+    .hero-copy h1 { font-family: var(--font-serif); font-size: clamp(28px, 3.4vw, 42px); font-weight: 400; line-height: 1.08; margin-bottom: 14px; }
+    .hero-copy p { font-size: 14.5px; line-height: 1.6; color: var(--ink-muted); margin-bottom: 20px; }
+
+    .est-box {
+      background: var(--bg-raised);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .est-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .est-btn {
+      border: 1px solid var(--line-strong);
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .est-btn[aria-pressed="true"] { background: var(--btn-bg); color: var(--btn-fg); border-color: var(--btn-bg); }
+    .est-price { font-family: var(--font-serif); font-size: 26px; font-weight: 500; }
+    .est-sub { font-size: 12px; color: var(--ink-soft); }
+    .btn-primary {
+      width: 100%;
+      border: 0;
+      background: var(--btn-bg);
+      color: var(--btn-fg);
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 13px 20px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    /* ============================================================
+       3D SPECULAR-TILT ARCHITECTURAL PORTFOLIO CARDS
+       ============================================================ */
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin: 44px 0 20px;
+    }
+    .sec-head h2 { font-family: var(--font-serif); font-size: 28px; font-weight: 400; }
+    .sec-head span { font-size: 12px; color: var(--ink-soft); }
+
+    .tilt-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 22px;
+      perspective: 1100px;
+    }
+    .tilt-card {
+      position: relative;
+      background: var(--bg-raised);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      transition: transform 240ms cubic-bezier(.22,1,.36,1), box-shadow 240ms ease;
+      cursor: pointer;
+    }
+    .tilt-card:hover { box-shadow: 0 24px 54px rgba(0, 0, 0, 0.12); }
+    .tilt-sheen {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 220ms ease;
+      z-index: 6;
+    }
+    .tilt-card:hover .tilt-sheen { opacity: 1; }
+    .tilt-img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
+    .tilt-body { padding: 18px 20px 20px; }
+    .tilt-cat { font-size: 10px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--brass); margin-bottom: 5px; }
+    .tilt-title { font-family: var(--font-serif); font-size: 21px; font-weight: 400; margin-bottom: 6px; }
+    .tilt-desc { font-size: 13px; line-height: 1.55; color: var(--ink-muted); }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translate(-50%, 16px);
+      background: var(--btn-bg);
+      color: var(--btn-fg);
+      font-size: 12.5px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 220ms ease, transform 220ms ease;
+      z-index: 90;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    footer {
+      margin-top: 48px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 11.5px;
+      color: var(--ink-soft);
+    }
+    footer a { color: var(--ink-muted); text-decoration: none; margin-left: 14px; }
+  </style>
+</head>
+<body data-theme="alabaster">
+  <div class="trust-bar">
+    Medlem af Byg Garanti · Dansk Håndværk i Vestjylland · Fast pris &amp; aftalt tidsplan
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-name">Vestjysk Snedker &amp; Tømrer</span>
+      <span class="brand-tag">Tier 2/3 Håndværker Showcase · Play Brand</span>
+    </a>
+    <div class="controls">
+      <div class="theme-dots" role="group" aria-label="Tema">
+        <button class="t-dot" data-theme-set="alabaster" aria-pressed="true" aria-label="Lys" style="background:#F5F2EC"></button>
+        <button class="t-dot" data-theme-set="obsidian" aria-pressed="false" aria-label="Mørk" style="background:#141514"></button>
+      </div>
+      <a class="nav-pill" href="studio-3d-stage.html">True 3D Stage</a>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero-split">
+      <div class="ba-stage" id="baStage" aria-label="Før og efter renovering slider">
+        <img class="ba-img" src="assets/craft/kitchen-before.webp" alt="Før renovering" />
+        <div class="ba-after-clip" id="baClip">
+          <img class="ba-img" src="assets/craft/kitchen-after.webp" alt="Efter renovering i røget eg og travertin" />
+        </div>
+        <div class="ba-line" id="baLine"><div class="ba-knob">&#8596;</div></div>
+        <span class="ba-tag before">Før</span>
+        <span class="ba-tag after">Efter</span>
+        <span class="ba-hint">Træk i messing-linjen for at sammenligne</span>
+      </div>
+
+      <aside class="hero-copy">
+        <div class="eyebrow">Tømrer · Snedker · Totalentreprise</div>
+        <h1>Se forskellen på rigtigt dansk håndværk — før du ringer.</h1>
+        <p>Træk hen over billedet for at se vores totalrenovering af køkken-alrum i Holstebro fra råt 80’er-rum til specialbygget røget eg og nye plankegulve.</p>
+
+        <div class="est-box">
+          <div style="font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-soft)">30-Sekunders Vejledende Pris</div>
+          <div class="est-pills" role="group" aria-label="Vælg opgave">
+            <button class="est-btn" data-est="kokken" aria-pressed="true">Køkken &amp; Gulv</button>
+            <button class="est-btn" data-est="terrasse" aria-pressed="false">Træterrasse</button>
+            <button class="est-btn" data-est="bad" aria-pressed="false">Badeværelse</button>
+            <button class="est-btn" data-est="tag" aria-pressed="false">Nyt Tag / Vinduer</button>
+          </div>
+          <div>
+            <div class="est-price" id="estPrice">Fra 85.000 – 165.000 kr.</div>
+            <div class="est-sub" id="estSub">Inkl. opmåling, materialer &amp; Byg Garanti · Typisk 2–3 uger</div>
+          </div>
+          <button class="btn-primary" id="bookBtn" type="button">Book gratis opmåling på 2 min.</button>
+        </div>
+      </aside>
+    </section>
+
+    <div class="sec-head">
+      <h2>Udvalgte Projekter i Midt- &amp; Vestjylland</h2>
+      <span>3D-kort med lyseffekt</span>
+    </div>
+    <section class="tilt-grid">
+      <article class="tilt-card" data-tilt>
+        <div class="tilt-sheen"></div>
+        <img class="tilt-img" src="assets/craft/kitchen-after.webp" alt="Snedkerkøkken i røget eg" />
+        <div class="tilt-body">
+          <div class="tilt-cat">Tømrer &amp; Snedker · Holstebro</div>
+          <h3 class="tilt-title">Køkken-alrum i røget eg</h3>
+          <p class="tilt-desc">Specialtilpassede fronter, nye massive egetræsgulve og akustiklofter udført på 16 hverdage.</p>
+        </div>
+      </article>
+
+      <article class="tilt-card" data-tilt>
+        <div class="tilt-sheen"></div>
+        <img class="tilt-img" src="assets/craft/terrace.webp" alt="Arkitekttegnet træterrasse i termotræ" />
+        <div class="tilt-body">
+          <div class="tilt-cat">Uderum · Mejdal &amp; Struer</div>
+          <h3 class="tilt-title">Træterrasse i varmebehandlet fyr</h3>
+          <p class="tilt-desc">Skjult montering, integrerede plantekasser og niveau-trapper tilpasset husets murværk.</p>
+        </div>
+      </article>
+
+      <article class="tilt-card" data-tilt>
+        <div class="tilt-sheen"></div>
+        <img class="tilt-img" src="assets/craft/bath.webp" alt="Badeværelse i microcement og eg" />
+        <div class="tilt-body">
+          <div class="tilt-cat">VVS &amp; Totalentreprise · Herning</div>
+          <h3 class="tilt-title">Badeværelse i microcement &amp; messing</h3>
+          <p class="tilt-desc">Fuld koordinering af VVS, elektriker og snedker med skjult armatur og spejlbelysning.</p>
+        </div>
+      </article>
+    </section>
+
+    <footer>
+      <span>Play Brand Living Craft Module (`public/living-craft.js`) — bygget til danske håndværkere &amp; servicefag.</span>
+      <div>
+        <a href="babyriget-giftbox.html">Gift Box Composer</a>
+        <a href="studio-3d-stage.html">True 3D Stage</a>
+        <a href="orbit.html?v=4">30° Orbit</a>
+      </div>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    (function () {
+      const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const stage = document.getElementById("baStage");
+      const clip = document.getElementById("baClip");
+      const line = document.getElementById("baLine");
+      const toast = document.getElementById("toast");
+
+      // Silky damped Før/Efter slider
+      let targetPct = 48;
+      let curPct = 48;
+      let dragging = false;
+
+      function setFromClientX(cx) {
+        const r = stage.getBoundingClientRect();
+        targetPct = Math.max(4, Math.min(96, ((cx - r.left) / r.width) * 100));
+      }
+
+      stage.addEventListener("pointerdown", (e) => {
+        dragging = true;
+        stage.setPointerCapture(e.pointerId);
+        setFromClientX(e.clientX);
+      });
+      stage.addEventListener("pointermove", (e) => { if (dragging) setFromClientX(e.clientX); });
+      stage.addEventListener("pointerup", () => { dragging = false; });
+      stage.addEventListener("pointercancel", () => { dragging = false; });
+
+      function tick() {
+        if (!document.hidden) {
+          curPct += (targetPct - curPct) * (reduced ? 0.5 : 0.18);
+          clip.style.clipPath = "inset(0 0 0 " + curPct.toFixed(2) + "%)";
+          line.style.left = curPct.toFixed(2) + "%";
+        }
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+
+      // 3D Specular-Tilt Portfolio Cards
+      if (!reduced) {
+        document.querySelectorAll("[data-tilt]").forEach((card) => {
+          const sheen = card.querySelector(".tilt-sheen");
+          card.addEventListener("pointermove", (e) => {
+            const r = card.getBoundingClientRect();
+            const nx = (e.clientX - r.left) / r.width - 0.5;
+            const ny = (e.clientY - r.top) / r.height - 0.5;
+            card.style.transform = "rotateX(" + (-ny * 8).toFixed(2) + "deg) rotateY(" + (nx * 10).toFixed(2) + "deg) translateY(-4px)";
+            if (sheen) {
+              const px = ((e.clientX - r.left) / r.width) * 100;
+              const py = ((e.clientY - r.top) / r.height) * 100;
+              sheen.style.background = "radial-gradient(circle at " + px.toFixed(0) + "% " + py.toFixed(0) + "%, rgba(255,255,255,0.22), transparent 58%)";
+            }
+          });
+          card.addEventListener("pointerleave", () => {
+            card.style.transform = "";
+          });
+        });
+      }
+
+      // 30-second Danish trade price estimator
+      const EST = {
+        kokken: ["Fra 85.000 – 165.000 kr.", "Inkl. opmåling, materialer & Byg Garanti · Typisk 2–3 uger"],
+        terrasse: ["Fra 42.000 – 95.000 kr.", "Inkl. punktfundament, termotræ & skjulte skruer · 4–7 dage"],
+        bad: ["Fra 110.000 – 210.000 kr.", "Totalentreprise inkl. VVS, el & microcement · 3–4 uger"],
+        tag: ["Fra 145.000 – 295.000 kr.", "Inkl. stillads, undertag & energirigtige vinduer · 2–4 uger"]
+      };
+      document.querySelectorAll(".est-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          document.querySelectorAll(".est-btn").forEach((x) => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+          const [p, s] = EST[b.dataset.est];
+          document.getElementById("estPrice").textContent = p;
+          document.getElementById("estSub").textContent = s;
+        });
+      });
+
+      document.getElementById("bookBtn").addEventListener("click", () => {
+        toast.textContent = "Forespørgsel sendt — mester ringer tilbage inden for 24 timer (Demo)";
+        toast.classList.add("show");
+        clearTimeout(tick._t);
+        tick._t = setTimeout(() => toast.classList.remove("show"), 2600);
+      });
+
+      document.querySelectorAll(".t-dot").forEach((d) => {
+        d.addEventListener("click", () => {
+          document.body.dataset.theme = d.dataset.themeSet;
+          document.querySelectorAll(".t-dot").forEach((x) => x.setAttribute("aria-pressed", x === d ? "true" : "false"));
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
