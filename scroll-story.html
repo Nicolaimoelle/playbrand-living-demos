@@ -7,12 +7,11 @@
 <style>
   :root {
     --bg: #05100B; --gold: #E4C98A; --lime: #E3F6A4;
-    --ivory: #F5F7F5; --muted: #9CB4A6; --line: rgba(228,201,138,0.22);
+    --ivory: #F5F7F5; --muted: #9CB4A6;
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--ivory); font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif; -webkit-font-smoothing: antialiased; }
 
-  /* Minimalist Top Bar + 2px Hairline Gold Scroll Filament (Zero right-side clutter!) */
   .nav {
     position: fixed; top: 0; left: 0; right: 0; z-index: 40;
     background: rgba(5,16,11,0.72); backdrop-filter: blur(14px);
@@ -23,14 +22,13 @@
   .back { font-size: 11.5px; font-weight: 600; color: var(--gold); text-decoration: none; }
   .filament { position: fixed; top: 0; left: 0; height: 2px; width: 0%; z-index: 50; background: linear-gradient(90deg, #C5A059, #E3F6A4); pointer-events: none; }
 
-  /* Smooth 440vh Scroll Runway with Full-Bleed Sticky Cinema Viewport */
-  .runway { position: relative; height: 440vh; }
+  /* Generous 620vh runway for buttery slow-motion scroll scrubbing */
+  .runway { position: relative; height: 620vh; }
   .sticky {
     position: sticky; top: 0; height: 100vh; width: 100%; overflow: hidden;
     background: #05100B; display: flex; align-items: center; justify-content: center;
   }
 
-  /* Pixel-locked 4-Frame Photorealistic Studio Stack */
   .cinema-wrap {
     position: relative; width: 100%; height: 100%; max-width: 560px;
     display: flex; align-items: center; justify-content: center;
@@ -41,7 +39,6 @@
     object-fit: cover; object-position: center 54%;
     will-change: opacity; pointer-events: none;
   }
-  /* Subtle studio vignette blending photo seamlessly into #05100B edges on wide screens */
   .vignette {
     position: absolute; inset: 0; z-index: 8; pointer-events: none;
     background:
@@ -49,24 +46,32 @@
       radial-gradient(ellipse at 50% 54%, rgba(5,16,11,0) 52%, rgba(5,16,11,0.88) 100%);
   }
 
-  /* Floating Real Nature's Root Cutout Callouts (Smoothly glided in per chapter) */
-  .pouch {
-    position: absolute; z-index: 12; width: 96px; height: 96px; object-fit: contain;
-    filter: drop-shadow(0 20px 26px rgba(0,0,0,0.75));
-    will-change: transform, opacity; pointer-events: none;
+  /* Physically Animated Pouring Pouches & Brushed-Gold Stirring Spoon */
+  .prop {
+    position: absolute; z-index: 14; pointer-events: none;
+    will-change: transform, opacity;
+    filter: drop-shadow(0 20px 26px rgba(0,0,0,0.72));
+  }
+  /* Spoon clipped cleanly at liquid surface inside glass so bowl appears truly submerged! */
+  .spoon-clip {
+    position: absolute; left: 50%; top: 0; width: 240px; height: 56%;
+    transform: translateX(-50%); z-index: 13; overflow: hidden; pointer-events: none;
+  }
+  .spoon {
+    position: absolute; left: 50%; bottom: -44px; width: 64px; height: auto;
+    transform-origin: 50% 82%; will-change: transform, opacity;
+    filter: drop-shadow(0 12px 18px rgba(0,0,0,0.65));
   }
 
-  /* Calm Editorial Typography */
   .copy {
     position: absolute; top: 64px; left: 0; right: 0; z-index: 20;
     text-align: center; padding: 0 22px; pointer-events: none;
   }
   .k { font-size: 10px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); margin: 0; }
-  .h { font-family: Georgia, serif; font-size: 27px; line-height: 1.16; font-weight: 500; margin: 7px 0 6px; color: var(--ivory); }
-  @media (min-width: 760px) { .h { font-size: 36px; } }
+  .h { font-family: Georgia, serif; font-size: 26px; line-height: 1.16; font-weight: 500; margin: 7px 0 6px; color: var(--ivory); }
+  @media (min-width: 760px) { .h { font-size: 35px; } }
   .p { font-size: 13px; line-height: 1.5; color: var(--muted); margin: 0 auto; max-width: 38ch; }
 
-  /* Bottom Minimalist Cue -> Seamless Finale Bar */
   .foot {
     position: absolute; bottom: 20px; left: 0; right: 0; z-index: 25;
     padding: 0 18px; max-width: 440px; margin: 0 auto;
@@ -102,22 +107,29 @@
 <section class="runway" id="runway">
   <div class="sticky">
     <div id="cinemaWrap" class="cinema-wrap">
-      <img id="f1" class="frame" src="./assets/ritual-f1.webp" alt="Empty fluted Danish glass on slate" style="opacity:1" />
-      <img id="f2" class="frame" src="./assets/ritual-f2.webp" alt="Organic Cacao pouring and swirling into milk" style="opacity:0" />
-      <img id="f3" class="frame" src="./assets/ritual-f3.webp" alt="Cacao, Lion's Mane and Matcha swirling together" style="opacity:0" />
-      <img id="f4" class="frame" src="./assets/ritual-f4.webp" alt="Finished velvety blended superfood latte with raw cacao nibs" style="opacity:0" />
+      <img id="fr0" class="frame" src="./assets/ritual-f1.webp" alt="Ritual frame 1" style="opacity:1" /><img id="fr1" class="frame" src="./assets/ritual-f-milk.webp" alt="Ritual frame 2" style="opacity:0" /><img id="fr2" class="frame" src="./assets/ritual-f2.webp" alt="Ritual frame 3" style="opacity:0" /><img id="fr3" class="frame" src="./assets/ritual-f-matcha.webp" alt="Ritual frame 4" style="opacity:0" /><img id="fr4" class="frame" src="./assets/ritual-f3.webp" alt="Ritual frame 5" style="opacity:0" /><img id="fr5" class="frame" src="./assets/ritual-f-crema.webp" alt="Ritual frame 6" style="opacity:0" /><img id="fr6" class="frame" src="./assets/ritual-f4.webp" alt="Ritual frame 7" style="opacity:0" />
       <div class="vignette"></div>
 
-      <!-- Real Nature's Root Cutouts gliding gently in peripheral focus -->
-      <img id="pCacao" class="pouch" src="./assets/nr/organic-cacao-powder.webp" alt="Organic Cacao Powder" style="left:10px;bottom:146px;opacity:0" />
-      <img id="pLions" class="pouch" src="./assets/nr/gomush-lions-mane-mushroom-extract-powder.webp" alt="GoMush Lion's Mane" style="right:10px;bottom:146px;opacity:0" />
-      <img id="pMatcha" class="pouch" src="./assets/nr/organic-matcha-green-tea-powder.webp" alt="Organic Matcha" style="left:16px;bottom:138px;opacity:0" />
+      <!-- Brushed-Gold Danish Bar Spoon (physically descends, swirls 2.5 circles inside glass, lifts out!) -->
+      <div class="spoon-clip">
+        <img id="spoon" class="spoon" src="./assets/brass-spoon.webp" alt="Brushed-gold stirring spoon" style="opacity:0" />
+      </div>
+
+      <!-- Real Nature's Root Pouches physically tilting & pouring above the glass rim -->
+      <img id="pourCacao" class="prop" src="./assets/nr/organic-cacao-powder.webp" alt="Organic Cacao Powder" style="width:118px;left:50%;top:19%;opacity:0" />
+      <img id="pourMatcha" class="prop" src="./assets/nr/organic-matcha-green-tea-powder.webp" alt="Organic Matcha" style="width:104px;left:50%;top:20%;opacity:0" />
+      <img id="pourLions" class="prop" src="./assets/nr/gomush-lions-mane-mushroom-extract-powder.webp" alt="GoMush Lion's Mane" style="width:102px;left:50%;top:20%;opacity:0" />
+      <img id="pourNibs" class="prop" src="./assets/nr/organic-cacao-nibs.webp" alt="Organic Cacao Nibs" style="width:108px;left:50%;top:19%;opacity:0" />
+
+      <!-- Flanking Hero Pouches at Served Finale -->
+      <img id="finCacao" class="prop" src="./assets/nr/organic-cacao-powder.webp" alt="" style="width:94px;left:12px;bottom:144px;opacity:0" />
+      <img id="finLions" class="prop" src="./assets/nr/gomush-lions-mane-mushroom-extract-powder.webp" alt="" style="width:94px;right:12px;bottom:144px;opacity:0" />
     </div>
 
     <div class="copy">
-      <p id="sk" class="k">01 · Pure Vessel</p>
+      <p id="sk" class="k">01 · Warm Oat Milk</p>
       <h1 id="sh" class="h">Scroll to craft the ritual.</h1>
-      <p id="sp" class="p">Watch real Peruvian cacao, Lion's Mane, and ceremonial matcha blend smoothly as you scroll.</p>
+      <p id="sp" class="p">Pour real Nature's Root superfoods and stir them together smoothly with your scroll.</p>
     </div>
 
     <div class="foot">
@@ -138,20 +150,23 @@
 <div id="toast" class="toast"></div>
 
 <script>
-const f2 = document.getElementById("f2");
-const f3 = document.getElementById("f3");
-const f4 = document.getElementById("f4");
+const fr = [0,1,2,3,4,5,6].map(i => document.getElementById("fr" + i));
 const wrap = document.getElementById("cinemaWrap");
-const pCacao = document.getElementById("pCacao");
-const pLions = document.getElementById("pLions");
-const pMatcha = document.getElementById("pMatcha");
+const spoon = document.getElementById("spoon");
+const pourCacao = document.getElementById("pourCacao");
+const pourMatcha = document.getElementById("pourMatcha");
+const pourLions = document.getElementById("pourLions");
+const pourNibs = document.getElementById("pourNibs");
+const finCacao = document.getElementById("finCacao");
+const finLions = document.getElementById("finLions");
 const filament = document.getElementById("filament");
 
 const COPY = [
-  { max: 0.22, k: "01 · Pure Vessel", h: "Scroll to craft the ritual.", p: "Watch real Peruvian cacao, Lion's Mane, and ceremonial matcha blend smoothly as you scroll." },
-  { max: 0.52, k: "02 · Organic Cacao", h: "Stone-ground cacao cascades in.", p: "Fat-reduced Soil Association organic cacao swirls naturally into warm oat milk (£0.28 / cup)." },
-  { max: 0.80, k: "03 · Swirling Blend", h: "Lion's Mane & matcha vortex together.", p: "2,000mg dual-extract mushroom powder and ceremonial matcha emulsify into one velvety ritual." },
-  { max: 1.01, k: "04 · Ready to Serve", h: "Blended velvet. £1.89 per cup.", p: "Topped with raw Peruvian cacao nibs and rising steam — three pouches save over £800 a year." },
+  { max: 0.16, k: "01 · Warm Oat Milk", h: "Scroll to craft the ritual.", p: "Warm silky oat milk pours into the fluted borosilicate glass." },
+  { max: 0.34, k: "02 · Organic Cacao", h: "Peruvian cacao cascades in.", p: "Stone-ground Soil Association organic cacao swirls into warm milk (£0.28 / cup)." },
+  { max: 0.50, k: "03 · Focus & Clean Energy", h: "Lion's Mane & Ceremonial Matcha.", p: "2,000mg dual-extract mushroom powder and stone-ground matcha dust the surface." },
+  { max: 0.78, k: "04 · Slow Stir", h: "Swirled into velvety harmony.", p: "Keep scrolling to stir — cacao, mushroom extract, and matcha blend into one cohesive drink." },
+  { max: 1.01, k: "05 · Ready to Serve", h: "Blended velvet. £1.89 per cup.", p: "Finished with raw Peruvian cacao nibs and rising steam — saving over £800 a year." },
 ];
 
 let targetP = 0, curP = 0;
@@ -172,35 +187,65 @@ document.getElementById("addBtn").onclick = () => {
   clearTimeout(window._tt); window._tt = setTimeout(() => t.style.display = "none", 2400);
 };
 
+// Smooth continuous frame-blending across 7 locked photographs
+const STOPS = [0.00, 0.14, 0.28, 0.44, 0.60, 0.76, 0.90];
 let lastIdx = -1;
+
 function tick() {
-  // Ultra-silky continuous damping — zero stepping, zero snapping
   curP += (targetP - curP) * 0.085;
   filament.style.width = (curP * 100).toFixed(2) + "%";
 
-  // Seamless cinema optical cross-dissolve across all 4 locked photorealistic frames
-  f2.style.opacity = smooth(0.14, 0.40, curP).toFixed(3);
-  f3.style.opacity = smooth(0.44, 0.70, curP).toFixed(3);
-  f4.style.opacity = smooth(0.72, 0.94, curP).toFixed(3);
+  // 1. Progressive 7-frame studio sequence blend (zero jumpiness!)
+  for (let i = 1; i < fr.length; i++) {
+    fr[i].style.opacity = smooth(STOPS[i - 1], STOPS[i], curP).toFixed(3);
+  }
 
-  // Subtle Porsche-style camera push-in (1.00 -> 1.06)
-  const sc = 1.0 + curP * 0.06;
-  wrap.style.transform = `scale(${sc.toFixed(4)})`;
+  // Gentle Porsche-style cinema push-in
+  wrap.style.transform = `scale(${(1 + curP * 0.055).toFixed(4)})`;
 
-  // Peripheral Nature's Root cutouts gliding in softly with scroll
-  const cOp = smooth(0.18, 0.30, curP) * (1 - smooth(0.48, 0.58, curP)) + smooth(0.84, 0.95, curP);
-  pCacao.style.opacity = Math.min(1, cOp).toFixed(3);
-  pCacao.style.transform = `translate3d(${((1 - Math.min(1, cOp)) * -24).toFixed(1)}px, ${((1 - Math.min(1, cOp)) * 16).toFixed(1)}px, 0)`;
+  // 2. Organic Cacao pouch physically glides in, tilts 48 deg to pour, and glides out (16% -> 36%)
+  const cIn = smooth(0.15, 0.24, curP);
+  const cOut = 1 - smooth(0.30, 0.38, curP);
+  const cVis = cIn * cOut;
+  pourCacao.style.opacity = cVis.toFixed(3);
+  pourCacao.style.transform = `translate3d(${(-135 + cIn * 52).toFixed(1)}px, ${(12 - cVis * 12).toFixed(1)}px, 0) rotate(${(cIn * 48).toFixed(1)}deg)`;
 
-  const lOp = smooth(0.46, 0.58, curP) * (1 - smooth(0.74, 0.82, curP)) + smooth(0.84, 0.95, curP);
-  pLions.style.opacity = Math.min(1, lOp).toFixed(3);
-  pLions.style.transform = `translate3d(${((1 - Math.min(1, lOp)) * 24).toFixed(1)}px, ${((1 - Math.min(1, lOp)) * 16).toFixed(1)}px, 0)`;
+  // 3. Matcha & GoMush Lion's Mane physically tilt in from opposite sides (34% -> 52%)
+  const mIn = smooth(0.34, 0.42, curP);
+  const mOut = 1 - smooth(0.47, 0.54, curP);
+  const mVis = mIn * mOut;
+  pourMatcha.style.opacity = mVis.toFixed(3);
+  pourMatcha.style.transform = `translate3d(${(-140 + mIn * 46).toFixed(1)}px, 6px, 0) rotate(${(mIn * 44).toFixed(1)}deg)`;
+  pourLions.style.opacity = mVis.toFixed(3);
+  pourLions.style.transform = `translate3d(${(40 - mIn * 46).toFixed(1)}px, 6px, 0) rotate(${(-mIn * 42).toFixed(1)}deg)`;
 
-  const mOp = smooth(0.48, 0.60, curP) * (1 - smooth(0.74, 0.82, curP));
-  pMatcha.style.opacity = mOp.toFixed(3);
-  pMatcha.style.transform = `translate3d(${((1 - mOp) * -20).toFixed(1)}px, ${((1 - mOp) * 14).toFixed(1)}px, 0)`;
+  // 4. BRUSHED-GOLD STIRRING SPOON: descends -> stirs 2.5 full 3D ellipses -> lifts smoothly out (50% -> 82%)!
+  const spEnter = smooth(0.50, 0.57, curP);
+  const spExit = smooth(0.75, 0.82, curP);
+  const spVis = spEnter * (1 - spExit);
+  const stirProgress = clamp01((curP - 0.55) / 0.22); // 0..1 across stirring zone
+  const stirAngle = stirProgress * Math.PI * 5; // 2.5 full circular stirs!
+  const sx = Math.sin(stirAngle) * 32 * spVis;
+  const sy = (1 - spEnter) * -170 + spExit * -170 + Math.cos(stirAngle) * 6 * spVis;
+  const srot = -Math.sin(stirAngle) * 14 * spVis;
+  spoon.style.opacity = spVis.toFixed(3);
+  spoon.style.transform = `translate3d(calc(-50% + ${sx.toFixed(1)}px), ${sy.toFixed(1)}px, 0) rotate(${srot.toFixed(1)}deg)`;
 
-  // Narrative copy cross-update
+  // 5. Raw Cacao Nibs pouch sweeps over rim (78% -> 90%)
+  const nIn = smooth(0.78, 0.84, curP);
+  const nOut = 1 - smooth(0.87, 0.93, curP);
+  const nVis = nIn * nOut;
+  pourNibs.style.opacity = nVis.toFixed(3);
+  pourNibs.style.transform = `translate3d(${(32 - nIn * 42).toFixed(1)}px, 4px, 0) rotate(${(-nIn * 44).toFixed(1)}deg)`;
+
+  // 6. Finale pouches settle beside the served glass
+  const fin = smooth(0.86, 0.96, curP);
+  finCacao.style.opacity = fin.toFixed(3);
+  finCacao.style.transform = `translate3d(${((1 - fin) * -22).toFixed(1)}px, 0, 0)`;
+  finLions.style.opacity = fin.toFixed(3);
+  finLions.style.transform = `translate3d(${((1 - fin) * 22).toFixed(1)}px, 0, 0)`;
+
+  // Copy & Finale CTA
   const idx = COPY.findIndex(c => curP <= c.max);
   if (idx !== lastIdx && idx >= 0) {
     lastIdx = idx;
@@ -208,8 +253,8 @@ function tick() {
     document.getElementById("sh").textContent = COPY[idx].h;
     document.getElementById("sp").textContent = COPY[idx].p;
   }
-  document.getElementById("cue").style.opacity = curP > 0.08 ? "0" : "0.85";
-  document.getElementById("finale").classList.toggle("show", curP > 0.84);
+  document.getElementById("cue").style.opacity = curP > 0.06 ? "0" : "0.85";
+  document.getElementById("finale").classList.toggle("show", curP > 0.86);
 
   requestAnimationFrame(tick);
 }
