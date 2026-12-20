@@ -12,14 +12,59 @@
       --bg: #F5F3EE;
       --bg-raised: #FFFFFF;
       --surface-soft: #ECE8DF;
+      --stage-bg: radial-gradient(ellipse 68% 58% at 50% 48%, #FFFFFF 0%, #F1EFE8 58%, #E7E3D9 100%);
+      --spot-glow: radial-gradient(ellipse 46% 32% at 50% 66%, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0) 75%);
       --ink: #0F1F18;
       --ink-muted: #52635A;
       --ink-soft: #7E8C84;
       --brass: #9E7B4F;
       --line: rgba(15, 31, 24, 0.10);
       --line-strong: rgba(15, 31, 24, 0.22);
+      --pill-bg: rgba(255, 255, 255, 0.84);
+      --topbar-bg: rgba(245, 243, 238, 0.88);
+      --shadow-col: rgba(15, 31, 24, 0.26);
+      --btn-bg: #0F1F18;
+      --btn-fg: #F5F3EE;
       --font-serif: "Newsreader", Georgia, serif;
       --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body[data-theme="obsidian"] {
+      --bg: #0E1210;
+      --bg-raised: #161C19;
+      --surface-soft: #1E2622;
+      --stage-bg: radial-gradient(ellipse 64% 54% at 50% 46%, #232D27 0%, #141A17 58%, #0B0E0C 100%);
+      --spot-glow: radial-gradient(ellipse 44% 30% at 50% 66%, rgba(201,168,118,0.18) 0%, rgba(201,168,118,0) 75%);
+      --ink: #F3F0E8;
+      --ink-muted: #A7B3AC;
+      --ink-soft: #78867E;
+      --brass: #C9A876;
+      --line: rgba(243, 240, 232, 0.10);
+      --line-strong: rgba(243, 240, 232, 0.22);
+      --pill-bg: rgba(22, 28, 25, 0.84);
+      --topbar-bg: rgba(14, 18, 16, 0.88);
+      --shadow-col: rgba(0, 0, 0, 0.56);
+      --btn-bg: #F3F0E8;
+      --btn-fg: #0E1210;
+    }
+
+    body[data-theme="sage"] {
+      --bg: #E7ECE7;
+      --bg-raised: #F4F7F4;
+      --surface-soft: #DBE3DC;
+      --stage-bg: radial-gradient(ellipse 68% 58% at 50% 48%, #FAFBF9 0%, #E5EBE5 58%, #D6E0D7 100%);
+      --spot-glow: radial-gradient(ellipse 46% 32% at 50% 66%, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0) 75%);
+      --ink: #11261C;
+      --ink-muted: #455D51;
+      --ink-soft: #6C8276;
+      --brass: #8E6E44;
+      --line: rgba(17, 38, 28, 0.10);
+      --line-strong: rgba(17, 38, 28, 0.22);
+      --pill-bg: rgba(244, 247, 244, 0.86);
+      --topbar-bg: rgba(231, 236, 231, 0.88);
+      --shadow-col: rgba(17, 38, 28, 0.24);
+      --btn-bg: #11261C;
+      --btn-fg: #F4F7F4;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -30,6 +75,7 @@
       font-family: var(--font-sans);
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
+      transition: background 320ms ease, color 320ms ease;
     }
 
     /* Top Architectural Navigation */
@@ -40,9 +86,9 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 14px clamp(16px, 4vw, 48px);
-      background: rgba(245, 243, 238, 0.86);
+      gap: 10px;
+      padding: 12px clamp(14px, 4vw, 48px);
+      background: var(--topbar-bg);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--line);
@@ -54,12 +100,14 @@
       gap: 12px;
       text-decoration: none;
       color: var(--ink);
+      min-width: 0;
     }
     .brand-name {
       font-family: var(--font-serif);
-      font-size: 20px;
+      font-size: clamp(17px, 2.2vw, 20px);
       font-weight: 500;
       letter-spacing: -0.01em;
+      white-space: nowrap;
     }
     .brand-tag {
       font-size: 11px;
@@ -68,12 +116,37 @@
       color: var(--ink-soft);
       display: none;
     }
-    @media (min-width: 720px) { .brand-tag { display: inline; } }
+    @media (min-width: 840px) { .brand-tag { display: inline; } }
 
     .topbar-right {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* 3-Dot Architectural Brand Surface Switcher */
+    .theme-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+    }
+    .t-dot {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(128,128,128,0.35);
+      cursor: pointer;
+      padding: 0;
+      transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+    .t-dot[aria-pressed="true"] {
+      transform: scale(1.18);
+      box-shadow: 0 0 0 2px var(--bg-raised), 0 0 0 3.5px var(--brass);
     }
 
     .mode-switch {
@@ -81,54 +154,63 @@
       background: var(--surface-soft);
       border: 1px solid var(--line);
       border-radius: 999px;
-      padding: 3px;
+      padding: 2px;
     }
     .mode-btn {
       border: 0;
       background: transparent;
       color: var(--ink-muted);
       font-family: var(--font-sans);
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 500;
-      padding: 5px 12px;
+      padding: 5px 10px;
       border-radius: 999px;
       cursor: pointer;
+      white-space: nowrap;
       transition: background 220ms ease, color 220ms ease;
     }
     .mode-btn[aria-pressed="true"] {
       background: var(--bg-raised);
       color: var(--ink);
-      box-shadow: 0 1px 4px rgba(15, 31, 24, 0.08);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
     }
 
     .bag-btn {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       border: 1px solid var(--line-strong);
       background: var(--bg-raised);
       color: var(--ink);
       font-family: var(--font-sans);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 500;
-      padding: 6px 14px;
+      padding: 6px 12px;
       border-radius: 999px;
+      white-space: nowrap;
       cursor: pointer;
-      transition: transform 180ms ease, border-color 180ms ease;
+      transition: border-color 180ms ease;
     }
     .bag-btn:hover { border-color: var(--ink); }
 
-    /* Category Dial Strip */
+    /* Category Dial + Quick-Search Bar */
+    .sub-bar {
+      max-width: 1380px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px clamp(14px, 4vw, 48px) 4px;
+    }
     .cat-bar {
       display: flex;
       align-items: center;
-      justify-content: flex-start;
-      gap: 6px;
-      padding: 14px clamp(16px, 4vw, 48px) 6px;
+      gap: 5px;
       overflow-x: auto;
       scrollbar-width: none;
+      flex: 1;
     }
-    @media (min-width: 720px) { .cat-bar { justify-content: center; } }
     .cat-bar::-webkit-scrollbar { display: none; }
     .cat-pill {
       flex: 0 0 auto;
@@ -136,43 +218,64 @@
       background: transparent;
       color: var(--ink-muted);
       font-family: var(--font-sans);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 500;
-      padding: 7px 14px;
+      padding: 6px 12px;
       border-radius: 999px;
       cursor: pointer;
-      transition: all 220ms cubic-bezier(.22,1,.36,1);
+      transition: all 200ms cubic-bezier(.22,1,.36,1);
       white-space: nowrap;
     }
-    .cat-pill:hover { color: var(--ink); background: rgba(15,31,24,0.04); }
+    .cat-pill:hover { color: var(--ink); background: var(--line); }
     .cat-pill[aria-pressed="true"] {
       color: var(--ink);
       background: var(--bg-raised);
       border-color: var(--line-strong);
-      box-shadow: 0 2px 8px rgba(15, 31, 24, 0.05);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
     }
     .cat-count {
-      font-size: 10.5px;
+      font-size: 10px;
       color: var(--ink-soft);
       margin-left: 4px;
     }
+
+    .search-box {
+      position: relative;
+      flex-shrink: 0;
+      display: none;
+    }
+    @media (min-width: 720px) { .search-box { display: block; } }
+    .search-input {
+      width: 184px;
+      border: 1px solid var(--line);
+      background: var(--bg-raised);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      outline: none;
+      transition: border-color 180ms ease, width 220ms ease;
+    }
+    .search-input:focus { border-color: var(--brass); width: 224px; }
+    .search-input::placeholder { color: var(--ink-soft); }
 
     /* Main Architectural Split Layout */
     .hero-shell {
       max-width: 1380px;
       margin: 0 auto;
-      padding: 8px clamp(16px, 4vw, 48px) 48px;
+      padding: 6px clamp(14px, 4vw, 48px) 36px;
       display: grid;
       grid-template-columns: 1fr;
-      gap: 24px;
+      gap: 16px;
       align-items: center;
     }
     @media (min-width: 980px) {
       .hero-shell {
-        grid-template-columns: minmax(0, 1.38fr) minmax(340px, 0.62fr);
+        grid-template-columns: minmax(0, 1.38fr) minmax(350px, 0.62fr);
         gap: 44px;
-        min-height: calc(100vh - 130px);
-        padding-top: 12px;
+        min-height: calc(100vh - 126px);
+        padding-top: 10px;
       }
     }
 
@@ -180,52 +283,79 @@
     .stage-wrap {
       position: relative;
       width: 100%;
-      aspect-ratio: 4 / 3.45;
-      max-height: 620px;
-      border-radius: 28px;
-      background: radial-gradient(ellipse 68% 58% at 50% 48%, #FFFFFF 0%, #F1EFE8 58%, #E7E3D9 100%);
+      aspect-ratio: 4 / 3.35;
+      max-height: 610px;
+      border-radius: 26px;
+      background: var(--stage-bg);
       border: 1px solid var(--line);
       overflow: hidden;
       touch-action: none;
       user-select: none;
       -webkit-user-select: none;
       cursor: grab;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.85), 0 24px 60px rgba(15, 31, 24, 0.06);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), 0 24px 60px rgba(0, 0, 0, 0.08);
     }
     .stage-wrap:active { cursor: grabbing; }
     @media (max-width: 640px) {
+      /* Tuned so full title + pack sizes + GBP price + Add to bag fit cleanly above the fold on 390x780 */
       .stage-wrap {
-        aspect-ratio: 1 / 1.04;
-        border-radius: 22px;
+        aspect-ratio: 4 / 3.2;
+        border-radius: 20px;
       }
     }
 
-    /* Architectural 30° Brass Orbital Ring & Studio Floor */
+    /* Overhead Softbox Floor Glow */
+    .stage-spot {
+      position: absolute;
+      inset: 0;
+      background: var(--spot-glow);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Architectural 30° Brass Orbital Ring & Detent Needle */
     .stage-floor {
       position: absolute;
       left: 50%;
-      top: 58%;
+      top: 59%;
       width: 82%;
       height: 41%;
       transform: translate(-50%, -50%);
       border-radius: 50%;
-      border: 1px solid rgba(158, 123, 79, 0.24);
+      border: 1px solid rgba(158, 123, 79, 0.28);
       pointer-events: none;
-      box-shadow: inset 0 0 80px rgba(255,255,255,0.65);
+      z-index: 2;
     }
     .stage-floor::after {
       content: "";
       position: absolute;
       inset: 14%;
       border-radius: 50%;
-      border: 1px solid rgba(15, 31, 24, 0.05);
+      border: 1px solid var(--line);
+    }
+    /* Precision Brass Detent Needle at Front Apex */
+    .detent-tick {
+      position: absolute;
+      left: 50%;
+      bottom: -5px;
+      width: 10px;
+      height: 10px;
+      margin-left: -5px;
+      border-radius: 50%;
+      background: var(--brass);
+      box-shadow: 0 0 0 3px var(--bg-raised), 0 0 14px rgba(158, 123, 79, 0.55);
+      transition: transform 200ms cubic-bezier(.22,1,.36,1), opacity 200ms ease;
+    }
+    .stage-wrap.is-moving .detent-tick {
+      transform: scale(0.7);
+      opacity: 0.45;
     }
 
     /* Top-Centre Architectural Gallery Plaque */
     .stage-hub {
       position: absolute;
       left: 50%;
-      top: 22px;
+      top: 16px;
       transform: translateX(-50%);
       text-align: center;
       pointer-events: none;
@@ -233,18 +363,18 @@
       width: 240px;
     }
     .hub-eyebrow {
-      font-size: 9.5px;
+      font-size: 9px;
       letter-spacing: 0.22em;
       text-transform: uppercase;
       color: var(--brass);
-      margin-bottom: 4px;
+      margin-bottom: 2px;
     }
     .hub-title {
       font-family: var(--font-serif);
-      font-size: clamp(16px, 2vw, 22px);
+      font-size: clamp(14px, 1.8vw, 20px);
       font-weight: 400;
       color: var(--ink);
-      opacity: 0.72;
+      opacity: 0.74;
       line-height: 1.15;
     }
 
@@ -253,15 +383,16 @@
       position: absolute;
       inset: 0;
       pointer-events: none;
+      z-index: 5;
     }
     .orbit-slot {
       position: absolute;
       left: 50%;
-      top: 52%;
-      width: clamp(118px, 19vw, 184px);
-      height: clamp(148px, 23vw, 228px);
-      margin-left: calc(clamp(118px, 19vw, 184px) / -2);
-      margin-top: calc(clamp(148px, 23vw, 228px) / -2);
+      top: 54%;
+      width: clamp(104px, 18vw, 180px);
+      height: clamp(132px, 22vw, 224px);
+      margin-left: calc(clamp(104px, 18vw, 180px) / -2);
+      margin-top: calc(clamp(132px, 22vw, 224px) / -2);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -279,20 +410,15 @@
       height: 84%;
       object-fit: contain;
       pointer-events: none;
-      draggable: false;
-      filter: drop-shadow(0 18px 22px rgba(15, 31, 24, 0.14));
       transition: transform 280ms cubic-bezier(.22,1,.36,1);
     }
-    .orbit-slot:hover img {
-      transform: translateY(-4px);
-    }
-    /* Physical Studio Contact Shadow */
+    .orbit-slot:hover img { transform: translateY(-4px); }
     .slot-shadow {
       width: 58%;
-      height: 14px;
+      height: 13px;
       margin-top: -6px;
       border-radius: 50%;
-      background: radial-gradient(ellipse at center, rgba(15, 31, 24, 0.30) 0%, rgba(15, 31, 24, 0.08) 55%, rgba(15, 31, 24, 0) 78%);
+      background: radial-gradient(ellipse at center, var(--shadow-col) 0%, rgba(0, 0, 0, 0) 76%);
       filter: blur(4px);
       pointer-events: none;
     }
@@ -300,110 +426,128 @@
     /* Stage Bottom Controls */
     .stage-hud {
       position: absolute;
-      left: 18px;
-      right: 18px;
-      bottom: 16px;
+      left: 14px;
+      right: 14px;
+      bottom: 12px;
       z-index: 30;
       display: flex;
       align-items: center;
       justify-content: space-between;
       pointer-events: none;
     }
-    .hud-counter {
-      font-size: 11.5px;
-      font-variant-numeric: tabular-nums;
-      letter-spacing: 0.12em;
-      color: var(--ink-muted);
-      background: rgba(255,255,255,0.78);
-      backdrop-filter: blur(10px);
-      border: 1px solid var(--line);
-      padding: 6px 12px;
-      border-radius: 999px;
+    .hud-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
       pointer-events: auto;
     }
-    .hud-hint {
+    .hud-pill {
       font-size: 11px;
-      letter-spacing: 0.08em;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.1em;
+      color: var(--ink-muted);
+      background: var(--pill-bg);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--line);
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: var(--font-sans);
+    }
+    .hud-pill[aria-pressed="true"] {
+      color: var(--ink);
+      border-color: var(--brass);
+    }
+    .hud-hint {
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--ink-soft);
       display: none;
     }
-    @media (min-width: 640px) { .hud-hint { display: inline; } }
+    @media (min-width: 680px) { .hud-hint { display: inline; } }
     .hud-arrows {
       display: flex;
       gap: 6px;
       pointer-events: auto;
     }
     .arrow-btn {
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
       border: 1px solid var(--line-strong);
-      background: rgba(255,255,255,0.86);
+      background: var(--pill-bg);
       backdrop-filter: blur(10px);
       color: var(--ink);
       display: grid;
       place-items: center;
       cursor: pointer;
-      transition: background 180ms ease, transform 180ms ease;
+      transition: transform 180ms ease;
     }
-    .arrow-btn:hover { background: #FFFFFF; transform: scale(1.06); }
+    .arrow-btn:hover { transform: scale(1.06); }
     .arrow-btn:active { transform: scale(0.95); }
 
-    /* Editorial Product Plinth (Right / Bottom) */
+    /* Editorial Product Plinth */
     .plinth {
       display: flex;
       flex-direction: column;
-      gap: 18px;
-      padding: 8px 4px;
+      gap: 13px;
+      padding: 4px 2px;
     }
     .plinth-meta {
       display: flex;
       align-items: center;
       justify-content: space-between;
       border-bottom: 1px solid var(--line);
-      padding-bottom: 12px;
+      padding-bottom: 9px;
     }
     .plinth-cat {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 600;
       letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--brass);
     }
     .plinth-origin {
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--ink-soft);
+    }
+    .plinth-copy {
+      transition: opacity 180ms ease, transform 220ms cubic-bezier(.22,1,.36,1);
+    }
+    .plinth-copy.swap {
+      opacity: 0.25;
+      transform: translateY(5px);
     }
     .plinth-title {
       font-family: var(--font-serif);
-      font-size: clamp(28px, 3.2vw, 40px);
+      font-size: clamp(24px, 3vw, 38px);
       font-weight: 400;
       line-height: 1.08;
       letter-spacing: -0.015em;
       color: var(--ink);
+      margin-bottom: 8px;
     }
     .plinth-note {
-      font-size: 14.5px;
-      line-height: 1.6;
+      font-size: 13.5px;
+      line-height: 1.55;
       color: var(--ink-muted);
       max-width: 44ch;
     }
 
-    /* Pack Size Hairline Selector */
     .sizes {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
+      gap: 7px;
     }
     .size-btn {
       border: 1px solid var(--line);
       background: var(--bg-raised);
       color: var(--ink-muted);
       font-family: var(--font-sans);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 500;
-      padding: 10px 6px;
+      padding: 9px 4px;
       border-radius: 10px;
       cursor: pointer;
       transition: all 180ms ease;
@@ -411,47 +555,44 @@
     .size-btn[aria-pressed="true"] {
       border-color: var(--ink);
       color: var(--ink);
-      background: #FFFFFF;
-      box-shadow: 0 2px 10px rgba(15, 31, 24, 0.06);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
     }
 
     .price-row {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      padding-top: 4px;
     }
     .price-val {
       font-family: var(--font-serif);
-      font-size: 28px;
+      font-size: 26px;
       font-weight: 500;
       color: var(--ink);
     }
     .price-sub {
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--ink-soft);
     }
 
     .cta-row {
       display: flex;
-      gap: 10px;
-      margin-top: 2px;
+      gap: 8px;
     }
     .btn-primary {
       flex: 1;
       border: 0;
-      background: var(--ink);
-      color: #F5F3EE;
+      background: var(--btn-bg);
+      color: var(--btn-fg);
       font-family: var(--font-sans);
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 500;
       letter-spacing: 0.02em;
-      padding: 15px 22px;
+      padding: 13px 20px;
       border-radius: 999px;
       cursor: pointer;
-      transition: transform 180ms ease, background 180ms ease;
+      transition: transform 180ms ease, opacity 180ms ease;
     }
-    .btn-primary:hover { background: #193428; }
+    .btn-primary:hover { opacity: 0.9; }
     .btn-primary:active { transform: scale(0.98); }
 
     .btn-ghost {
@@ -459,90 +600,203 @@
       background: transparent;
       color: var(--ink);
       font-family: var(--font-sans);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 500;
-      padding: 15px 18px;
+      padding: 13px 16px;
       border-radius: 999px;
+      cursor: pointer;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: border-color 180ms ease, background 180ms ease;
+      transition: border-color 180ms ease;
     }
-    .btn-ghost:hover { border-color: var(--ink); background: rgba(15,31,24,0.03); }
+    .btn-ghost:hover { border-color: var(--ink); }
 
-    /* Calm Progress Track for 60+ Items */
+    /* Interactive Scrubbable Timeline for 60–500+ Items */
+    .scrubber-wrap {
+      padding: 8px 0 2px;
+      cursor: pointer;
+      touch-action: none;
+    }
     .dial-track {
-      height: 2px;
+      position: relative;
+      height: 4px;
       background: var(--line);
-      border-radius: 2px;
-      overflow: hidden;
-      margin-top: 4px;
+      border-radius: 4px;
     }
     .dial-fill {
       height: 100%;
       background: var(--brass);
-      width: 10%;
-      transition: width 220ms cubic-bezier(.22,1,.36,1);
+      border-radius: 4px;
+      width: 5%;
+    }
+    .dial-thumb {
+      position: absolute;
+      top: 50%;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--brass);
+      border: 2px solid var(--bg-raised);
+      transform: translate(-50%, -50%);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+    .scrub-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-top: 6px;
     }
 
-    /* Editorial Mode hides shop pricing */
     body.editorial-mode .shop-only { display: none !important; }
     body:not(.editorial-mode) .editorial-only { display: none !important; }
 
-    /* Subtle Toast */
+    /* Studio 3D Loupe Modal */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 16, 13, 0.42);
+      backdrop-filter: blur(8px);
+      z-index: 70;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 240ms ease;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+    }
+    .modal-bg.open { opacity: 1; pointer-events: auto; }
+    .loupe-card {
+      width: min(460px, 100%);
+      background: var(--bg-raised);
+      border: 1px solid var(--line-strong);
+      border-radius: 26px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.28);
+      transform: scale(0.95);
+      transition: transform 260ms cubic-bezier(.22,1,.36,1);
+    }
+    .modal-bg.open .loupe-card { transform: scale(1); }
+    .loupe-stage {
+      height: 260px;
+      border-radius: 18px;
+      background: var(--stage-bg);
+      display: grid;
+      place-items: center;
+      perspective: 800px;
+      margin: 14px 0 18px;
+    }
+    .loupe-stage img {
+      max-height: 210px;
+      max-width: 80%;
+      object-fit: contain;
+      filter: drop-shadow(0 24px 28px var(--shadow-col));
+      transition: transform 120ms ease-out;
+    }
+
+    /* Working Architectural Mini-Bag Drawer */
+    .bag-drawer {
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      bottom: 12px;
+      width: min(380px, calc(100vw - 24px));
+      background: var(--bg-raised);
+      border: 1px solid var(--line-strong);
+      border-radius: 24px;
+      z-index: 80;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transform: translateX(calc(100% + 28px));
+      transition: transform 320ms cubic-bezier(.22,1,.36,1);
+      box-shadow: 0 28px 70px rgba(0,0,0,0.22);
+    }
+    .bag-drawer.open { transform: translateX(0); }
+    .bag-list {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .bag-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+    .bag-row img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      background: var(--surface-soft);
+      border-radius: 10px;
+      padding: 4px;
+    }
+    .bag-rm {
+      border: 0;
+      background: transparent;
+      color: var(--ink-soft);
+      font-size: 11px;
+      cursor: pointer;
+      margin-left: auto;
+    }
+
     .toast {
       position: fixed;
       left: 50%;
-      bottom: 24px;
+      bottom: 22px;
       transform: translate(-50%, 16px);
-      background: var(--ink);
-      color: #F5F3EE;
-      font-size: 13px;
-      padding: 11px 20px;
+      background: var(--btn-bg);
+      color: var(--btn-fg);
+      font-size: 12.5px;
+      padding: 10px 18px;
       border-radius: 999px;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 240ms ease, transform 240ms cubic-bezier(.22,1,.36,1);
-      z-index: 80;
-      box-shadow: 0 12px 32px rgba(15, 31, 24, 0.22);
+      transition: opacity 220ms ease, transform 220ms ease;
+      z-index: 90;
     }
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-    /* Footer Cross-Links */
     .foot-bar {
       max-width: 1380px;
       margin: 0 auto;
-      padding: 18px clamp(16px, 4vw, 48px) 32px;
+      padding: 16px clamp(14px, 4vw, 48px) 28px;
       border-top: 1px solid var(--line);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      font-size: 12px;
+      gap: 10px;
+      font-size: 11.5px;
       color: var(--ink-soft);
     }
-    .foot-links {
-      display: flex;
-      gap: 18px;
-    }
-    .foot-links a {
-      color: var(--ink-muted);
-      text-decoration: none;
-      border-bottom: 1px solid transparent;
-      padding-bottom: 1px;
-    }
-    .foot-links a:hover { color: var(--ink); border-bottom-color: var(--ink); }
+    .foot-links { display: flex; gap: 16px; }
+    .foot-links a { color: var(--ink-muted); text-decoration: none; }
+    .foot-links a:hover { color: var(--ink); }
   </style>
 </head>
-<body>
+<body data-theme="alabaster">
   <header class="topbar">
     <a class="brand-lockup" href="index.html">
       <span class="brand-name">Nature’s Root</span>
       <span class="brand-tag">Flagship 01 · 30° Architectural Orbit</span>
     </a>
     <div class="topbar-right">
+      <div class="theme-dots" role="group" aria-label="Surface theme">
+        <button class="t-dot" data-set-theme="alabaster" aria-pressed="true" aria-label="Alabaster light" style="background:#F5F3EE"></button>
+        <button class="t-dot" data-set-theme="sage" aria-pressed="false" aria-label="Sage stone" style="background:#CFD9D0"></button>
+        <button class="t-dot" data-set-theme="obsidian" aria-pressed="false" aria-label="Obsidian dark" style="background:#141A17"></button>
+      </div>
       <div class="mode-switch" role="group" aria-label="Display mode">
         <button class="mode-btn" id="btnShopMode" aria-pressed="true">Shop</button>
         <button class="mode-btn" id="btnEditMode" aria-pressed="false">Editorial</button>
@@ -551,19 +805,28 @@
     </div>
   </header>
 
-  <nav class="cat-bar" id="catBar" aria-label="Collection filter"></nav>
+  <div class="sub-bar">
+    <nav class="cat-bar" id="catBar" aria-label="Collection filter"></nav>
+    <div class="search-box">
+      <input class="search-input" id="searchInput" type="search" placeholder="Filter 60 products…" aria-label="Filter products" />
+    </div>
+  </div>
 
   <main class="hero-shell">
     <section class="stage-wrap" id="stage" aria-label="30-degree product orbit stage">
-      <div class="stage-floor"></div>
+      <div class="stage-spot"></div>
+      <div class="stage-floor"><div class="detent-tick"></div></div>
       <div class="stage-hub">
         <div class="hub-eyebrow" id="hubEyebrow">30° Spatial Stage</div>
         <div class="hub-title" id="hubTitle">All 60 Botanicals</div>
       </div>
       <div class="orbit-layer" id="orbitLayer"></div>
       <div class="stage-hud">
-        <div class="hud-counter" id="hudCounter">01 / 60</div>
-        <span class="hud-hint">Drag, scroll, or tap any item</span>
+        <div class="hud-left">
+          <div class="hud-pill" id="hudCounter">01 / 60</div>
+          <button class="hud-pill" id="autoBtn" type="button" aria-pressed="true" title="Toggle gentle museum drift">Glide</button>
+        </div>
+        <span class="hud-hint">Drag, scroll, or tap front to zoom</span>
         <div class="hud-arrows">
           <button class="arrow-btn" id="prevBtn" type="button" aria-label="Previous item">&#8592;</button>
           <button class="arrow-btn" id="nextBtn" type="button" aria-label="Next item">&#8594;</button>
@@ -576,8 +839,10 @@
         <span class="plinth-cat" id="pCat">Mushrooms</span>
         <span class="plinth-origin" id="pOrigin">Certified Organic · UK Packed</span>
       </div>
-      <h1 class="plinth-title" id="pTitle">Loading collection…</h1>
-      <p class="plinth-note" id="pNote"></p>
+      <div class="plinth-copy" id="plinthCopy">
+        <h1 class="plinth-title" id="pTitle">Loading collection…</h1>
+        <p class="plinth-note" id="pNote"></p>
+      </div>
 
       <div class="sizes shop-only" id="sizeRow" role="group" aria-label="Pack size">
         <button class="size-btn" data-mult="0.72" data-label="125g" aria-pressed="false">125g</button>
@@ -593,50 +858,94 @@
 
       <div class="cta-row">
         <button class="btn-primary shop-only" id="addBagBtn" type="button">Add to bag</button>
-        <button class="btn-primary editorial-only" id="storyBtn" type="button">Open chapter</button>
-        <a class="btn-ghost" id="pLink" href="https://naturesroot.co.uk" target="_blank" rel="noopener">View details</a>
+        <button class="btn-primary editorial-only" id="storyBtn" type="button">Inspect piece</button>
+        <button class="btn-ghost" id="loupeBtn" type="button">360° Loupe</button>
       </div>
 
-      <div class="dial-track" aria-hidden="true">
-        <div class="dial-fill" id="dialFill"></div>
+      <div class="scrubber-wrap" id="scrubber" aria-label="Scrub collection">
+        <div class="dial-track">
+          <div class="dial-fill" id="dialFill"></div>
+          <div class="dial-thumb" id="dialThumb" style="left:2%"></div>
+        </div>
+        <div class="scrub-label">
+          <span>Slide to scrub collection</span>
+          <span id="scrubMax">60 items</span>
+        </div>
       </div>
     </aside>
   </main>
 
   <footer class="foot-bar">
-    <span>Virtualised 8-slot 30° ring — scales smoothly from 6 to 500+ items with zero crowding.</span>
+    <span>Virtualised 8-slot 30° ring — scales cleanly from 6 to 500+ items with zero crowding.</span>
     <div class="foot-links">
-      <a href="stream.html">Flagship 02 · Living Side-Stream</a>
+      <a href="stream.html?v=4">Flagship 02 · Living Side-Stream</a>
       <a href="storefront.html">Storefront Before / After</a>
       <a href="index.html">Feedback Hub</a>
     </div>
   </footer>
+
+  <!-- Studio 3D Loupe Modal -->
+  <div class="modal-bg" id="loupeModal" role="dialog" aria-modal="true" aria-label="Studio product loupe">
+    <div class="loupe-card">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span class="plinth-cat" id="lCat">Mushrooms</span>
+        <button class="arrow-btn" id="lClose" type="button" aria-label="Close">&times;</button>
+      </div>
+      <div class="loupe-stage" id="loupeStage">
+        <img id="lImg" src="" alt="" />
+      </div>
+      <h2 style="font-family:var(--font-serif);font-size:24px;font-weight:400;margin-bottom:6px" id="lTitle"></h2>
+      <p style="font-size:13px;color:var(--ink-muted);line-height:1.5;margin-bottom:16px" id="lNote"></p>
+      <a class="btn-ghost" id="lLink" href="https://naturesroot.co.uk" target="_blank" rel="noopener" style="width:100%">View on naturesroot.co.uk &#8599;</a>
+    </div>
+  </div>
+
+  <!-- Working Architectural Mini-Bag Drawer -->
+  <div class="modal-bg" id="bagBackdrop" style="display:block;padding:0"></div>
+  <aside class="bag-drawer" id="bagDrawer" aria-label="Shopping bag">
+    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:12px">
+      <span style="font-family:var(--font-serif);font-size:22px">Your Bag</span>
+      <button class="arrow-btn" id="bagClose" type="button" aria-label="Close bag">&times;</button>
+    </div>
+    <div class="bag-list" id="bagList"></div>
+    <div style="border-top:1px solid var(--line);padding-top:14px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px">
+        <span style="font-size:12px;color:var(--ink-muted);text-transform:uppercase;letter-spacing:0.12em">Subtotal</span>
+        <span style="font-family:var(--font-serif);font-size:24px" id="bagTotal">£0.00</span>
+      </div>
+      <button class="btn-primary" id="checkoutBtn" type="button" style="width:100%">Demo checkout</button>
+    </div>
+  </aside>
 
   <div class="toast" id="toast" role="status"></div>
 
   <script>
     (function () {
       const SLOTS = 8;
-      const TILT_SIN = 0.5; // sin(30deg)
+      const TILT_SIN = 0.5;
       const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
       let allItems = [];
       let items = [];
       let activeCat = "All";
+      let searchQuery = "";
       let sizeMult = 1;
       let sizeLabel = "250g";
-      let bagCount = 0;
+      let bag = [];
+      let autoGlide = !reducedMotion;
 
-      // Continuous virtualised orbit position (in item units)
       let pos = 0;
       let targetPos = 0;
       let vel = 0;
       let dragging = false;
+      let dragMoved = false;
       let dragStartX = 0;
       let dragStartPos = 0;
       let lastX = 0;
       let lastT = 0;
       let lastFrontIndex = -1;
+      let userHoveringStage = false;
+      const preloaded = new Set();
 
       const stage = document.getElementById("stage");
       const orbitLayer = document.getElementById("orbitLayer");
@@ -644,14 +953,16 @@
       const hudCounter = document.getElementById("hudCounter");
       const hubTitle = document.getElementById("hubTitle");
       const hubEyebrow = document.getElementById("hubEyebrow");
+      const plinthCopy = document.getElementById("plinthCopy");
       const pCat = document.getElementById("pCat");
       const pOrigin = document.getElementById("pOrigin");
       const pTitle = document.getElementById("pTitle");
       const pNote = document.getElementById("pNote");
       const pPrice = document.getElementById("pPrice");
       const pSub = document.getElementById("pSub");
-      const pLink = document.getElementById("pLink");
       const dialFill = document.getElementById("dialFill");
+      const dialThumb = document.getElementById("dialThumb");
+      const scrubMax = document.getElementById("scrubMax");
       const toastEl = document.getElementById("toast");
 
       function showToast(msg) {
@@ -660,8 +971,20 @@
         clearTimeout(showToast._t);
         showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2200);
       }
+      function mod(n, m) { return ((n % m) + m) % m; }
 
-      // Create 8 persistent GPU-composited slot nodes
+      function preloadAround(idx) {
+        if (!items.length) return;
+        for (let k = -4; k <= 4; k++) {
+          const src = items[mod(idx + k, items.length)].img;
+          if (!preloaded.has(src)) {
+            preloaded.add(src);
+            const im = new Image();
+            im.src = src;
+          }
+        }
+      }
+
       const slotNodes = [];
       for (let i = 0; i < SLOTS; i++) {
         const btn = document.createElement("button");
@@ -675,8 +998,12 @@
         btn.appendChild(img);
         btn.appendChild(sh);
         btn.addEventListener("click", () => {
+          if (dragMoved) return;
           const vIdx = Number(btn.dataset.vidx);
-          if (!Number.isNaN(vIdx)) {
+          if (Number.isNaN(vIdx)) return;
+          if (Math.abs(vIdx - Math.round(pos)) === 0) {
+            openLoupe(items[mod(vIdx, items.length)]);
+          } else {
             targetPos = vIdx;
             vel = 0;
           }
@@ -685,23 +1012,52 @@
         slotNodes.push({ el: btn, img, sh, lastSrc: "" });
       }
 
-      function mod(n, m) {
-        return ((n % m) + m) % m;
-      }
-
-      function updatePlinth(idx) {
+      function updatePlinth(idx, animate) {
         if (!items.length) return;
         const item = items[mod(idx, items.length)];
-        pCat.textContent = item.category;
-        pOrigin.textContent = item.origin;
-        pTitle.textContent = item.name;
-        pNote.textContent = item.note;
-        pPrice.textContent = "£" + (item.price * sizeMult).toFixed(2);
-        pSub.textContent = sizeLabel + " resealable kraft pouch";
-        pLink.href = item.url;
+        if (animate && !reducedMotion) {
+          plinthCopy.classList.add("swap");
+          clearTimeout(updatePlinth._t);
+          updatePlinth._t = setTimeout(() => {
+            pCat.textContent = item.category;
+            pOrigin.textContent = item.origin;
+            pTitle.textContent = item.name;
+            pNote.textContent = item.note;
+            pPrice.textContent = "£" + (item.price * sizeMult).toFixed(2);
+            pSub.textContent = sizeLabel + " resealable kraft pouch";
+            plinthCopy.classList.remove("swap");
+          }, 95);
+        } else {
+          pCat.textContent = item.category;
+          pOrigin.textContent = item.origin;
+          pTitle.textContent = item.name;
+          pNote.textContent = item.note;
+          pPrice.textContent = "£" + (item.price * sizeMult).toFixed(2);
+          pSub.textContent = sizeLabel + " resealable kraft pouch";
+        }
         const n = mod(idx, items.length) + 1;
+        const pct = items.length > 1 ? ((n - 1) / (items.length - 1)) * 100 : 100;
         hudCounter.textContent = String(n).padStart(2, "0") + " / " + String(items.length).padStart(2, "0");
-        dialFill.style.width = Math.max(4, (n / items.length) * 100).toFixed(1) + "%";
+        dialFill.style.width = Math.max(2, pct).toFixed(1) + "%";
+        dialThumb.style.left = Math.max(2, Math.min(98, pct)).toFixed(1) + "%";
+        scrubMax.textContent = items.length + " items";
+        preloadAround(idx);
+      }
+
+      function applyFilter() {
+        const q = searchQuery.trim().toLowerCase();
+        items = allItems.filter((x) => {
+          const catOk = activeCat === "All" || x.category === activeCat;
+          const qOk = !q || x.name.toLowerCase().includes(q) || x.category.toLowerCase().includes(q);
+          return catOk && qOk;
+        });
+        if (!items.length) items = allItems.slice(0, 1);
+        pos = 0;
+        targetPos = 0;
+        vel = 0;
+        lastFrontIndex = -1;
+        hubTitle.textContent = q ? '“' + searchQuery.trim() + '”' : (activeCat === "All" ? "All " + items.length + " Botanicals" : activeCat);
+        updatePlinth(0, false);
       }
 
       function buildCategories() {
@@ -718,14 +1074,8 @@
           b.innerHTML = cat + '<span class="cat-count">' + counts[cat] + "</span>";
           b.addEventListener("click", () => {
             activeCat = cat;
-            items = cat === "All" ? allItems.slice() : allItems.filter((x) => x.category === cat);
-            pos = 0;
-            targetPos = 0;
-            vel = 0;
-            lastFrontIndex = -1;
-            hubTitle.textContent = cat === "All" ? "All " + items.length + " Botanicals" : cat;
             buildCategories();
-            updatePlinth(0);
+            applyFilter();
           });
           catBar.appendChild(b);
         });
@@ -737,31 +1087,32 @@
         const rx = Math.min(rect.width * 0.39, 340);
         const ry = rx * TILT_SIN;
         const centerInt = Math.round(pos);
+        const isMoving = dragging || Math.abs(vel) > 0.008 || Math.abs(targetPos - pos) > 0.06;
+        stage.classList.toggle("is-moving", isMoving);
 
         if (centerInt !== lastFrontIndex) {
+          const wasInit = lastFrontIndex !== -1;
           lastFrontIndex = centerInt;
-          updatePlinth(centerInt);
+          updatePlinth(centerInt, wasInit);
         }
 
-        // Virtualised 8-slot window centered on centerInt (-3 .. +4)
         for (let s = 0; s < SLOTS; s++) {
           const offset = s - 3;
           const vIdx = centerInt + offset;
-          const delta = vIdx - pos; // 0 = dead front, ±4 = dead back
+          const delta = vIdx - pos;
           const angle = (delta / SLOTS) * Math.PI * 2;
           const sinA = Math.sin(angle);
-          const cosA = Math.cos(angle); // +1 front, -1 back
-          const depth = (cosA + 1) * 0.5; // 1 front, 0 back
+          const cosA = Math.cos(angle);
+          const depth = (cosA + 1) * 0.5;
 
           const x = sinA * rx;
           const y = cosA * ry * 0.78 - (1 - depth) * 18;
           const scale = 0.54 + depth * 0.64;
-
-          // Seamless opacity fade right at the back apex so image swaps are 100% invisible
           const edgeFade = Math.max(0, Math.min(1, (3.85 - Math.abs(delta)) / 0.85));
-          const opacity = (0.34 + depth * 0.66) * edgeFade;
+          const opacity = (0.32 + depth * 0.68) * edgeFade;
           const blurPx = Math.max(0, (1 - depth) * 2.2);
           const bankDeg = Math.max(-5, Math.min(5, -vel * 4.2 * (0.4 + depth * 0.6)));
+          const shadowShiftX = (sinA * 10).toFixed(1);
 
           const node = slotNodes[s];
           const item = items[mod(vIdx, items.length)];
@@ -775,14 +1126,14 @@
           node.el.style.zIndex = String(Math.round(depth * 100) + 10);
           node.el.style.opacity = opacity.toFixed(3);
           node.el.style.filter = blurPx > 0.18 ? "blur(" + blurPx.toFixed(2) + "px)" : "none";
+          node.img.style.filter = "drop-shadow(" + shadowShiftX + "px " + (12 + depth * 10).toFixed(0) + "px " + (16 + depth * 8).toFixed(0) + "px var(--shadow-col))";
           node.el.style.transform =
             "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0) scale(" + scale.toFixed(3) + ") rotateZ(" + bankDeg.toFixed(2) + "deg)";
-          node.sh.style.opacity = (0.25 + depth * 0.75).toFixed(2);
-          node.sh.style.transform = "scale(" + (0.7 + depth * 0.45).toFixed(2) + ")";
+          node.sh.style.opacity = (0.22 + depth * 0.78).toFixed(2);
+          node.sh.style.transform = "translateX(" + (sinA * 8).toFixed(1) + "px) scale(" + (0.68 + depth * 0.46).toFixed(2) + ")";
         }
       }
 
-      // Silky 60fps spring-damped animation loop
       function tick() {
         if (!document.hidden) {
           if (!dragging) {
@@ -790,6 +1141,10 @@
               pos += vel;
               vel *= reducedMotion ? 0.6 : 0.92;
               targetPos = Math.round(pos + vel * 6);
+            } else if (autoGlide && !userHoveringStage) {
+              vel = 0;
+              pos += 0.0026;
+              targetPos = Math.round(pos);
             } else {
               vel = 0;
               const diff = targetPos - pos;
@@ -803,9 +1158,12 @@
       }
 
       // Pointer drag with inertia
+      stage.addEventListener("pointerenter", () => { userHoveringStage = true; });
+      stage.addEventListener("pointerleave", () => { userHoveringStage = false; });
       stage.addEventListener("pointerdown", (e) => {
-        if (e.target.closest(".hud-arrows")) return;
+        if (e.target.closest(".hud-arrows") || e.target.closest(".hud-left")) return;
         dragging = true;
+        dragMoved = false;
         vel = 0;
         dragStartX = e.clientX;
         dragStartPos = pos;
@@ -816,10 +1174,10 @@
       stage.addEventListener("pointermove", (e) => {
         if (!dragging) return;
         const dx = e.clientX - dragStartX;
+        if (Math.abs(dx) > 5) dragMoved = true;
         const sensitivity = Math.max(120, stage.clientWidth * 0.24);
         pos = dragStartPos - dx / sensitivity;
         targetPos = Math.round(pos);
-
         const now = performance.now();
         const dt = Math.max(8, now - lastT);
         vel = -((e.clientX - lastX) / sensitivity) * (16 / dt);
@@ -834,7 +1192,6 @@
       stage.addEventListener("pointerup", endDrag);
       stage.addEventListener("pointercancel", endDrag);
 
-      // Smooth wheel spin
       stage.addEventListener("wheel", (e) => {
         const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
         if (Math.abs(delta) < 1) return;
@@ -842,12 +1199,52 @@
         vel = Math.max(-0.45, Math.min(0.45, vel + delta * 0.0012));
       }, { passive: false });
 
-      // Arrow & keyboard controls
-      document.getElementById("prevBtn").addEventListener("click", () => { targetPos = Math.round(targetPos) - 1; vel = 0; });
-      document.getElementById("nextBtn").addEventListener("click", () => { targetPos = Math.round(targetPos) + 1; vel = 0; });
+      // Scrubbable timeline
+      const scrubber = document.getElementById("scrubber");
+      let scrubbing = false;
+      function scrubTo(clientX) {
+        if (items.length < 2) return;
+        const r = scrubber.getBoundingClientRect();
+        const pct = Math.max(0, Math.min(1, (clientX - r.left) / r.width));
+        targetPos = Math.round(pct * (items.length - 1));
+        pos = pct * (items.length - 1);
+        vel = 0;
+      }
+      scrubber.addEventListener("pointerdown", (e) => { scrubbing = true; scrubber.setPointerCapture(e.pointerId); scrubTo(e.clientX); });
+      scrubber.addEventListener("pointermove", (e) => { if (scrubbing) scrubTo(e.clientX); });
+      scrubber.addEventListener("pointerup", () => { scrubbing = false; });
+
+      // Auto-glide toggle
+      const autoBtn = document.getElementById("autoBtn");
+      autoBtn.setAttribute("aria-pressed", autoGlide ? "true" : "false");
+      autoBtn.addEventListener("click", () => {
+        autoGlide = !autoGlide;
+        autoBtn.setAttribute("aria-pressed", autoGlide ? "true" : "false");
+        if (!autoGlide) targetPos = Math.round(pos);
+      });
+
+      // Arrows & keyboard
+      document.getElementById("prevBtn").addEventListener("click", () => { autoGlide = false; autoBtn.setAttribute("aria-pressed", "false"); targetPos = Math.round(targetPos) - 1; vel = 0; });
+      document.getElementById("nextBtn").addEventListener("click", () => { autoGlide = false; autoBtn.setAttribute("aria-pressed", "false"); targetPos = Math.round(targetPos) + 1; vel = 0; });
       window.addEventListener("keydown", (e) => {
+        if (document.activeElement && document.activeElement.tagName === "INPUT") return;
         if (e.key === "ArrowLeft") { targetPos = Math.round(targetPos) - 1; vel = 0; }
         if (e.key === "ArrowRight") { targetPos = Math.round(targetPos) + 1; vel = 0; }
+        if (e.key === "Escape") { closeLoupe(); closeBag(); }
+      });
+
+      // Theme dots
+      document.querySelectorAll(".t-dot").forEach((d) => {
+        d.addEventListener("click", () => {
+          document.body.dataset.theme = d.dataset.setTheme;
+          document.querySelectorAll(".t-dot").forEach((x) => x.setAttribute("aria-pressed", x === d ? "true" : "false"));
+        });
+      });
+
+      // Search input
+      document.getElementById("searchInput").addEventListener("input", (e) => {
+        searchQuery = e.target.value;
+        applyFilter();
       });
 
       // Pack size buttons
@@ -857,11 +1254,11 @@
           btn.setAttribute("aria-pressed", "true");
           sizeMult = Number(btn.dataset.mult) || 1;
           sizeLabel = btn.dataset.label || "250g";
-          updatePlinth(Math.round(pos));
+          updatePlinth(Math.round(pos), false);
         });
       });
 
-      // Shop vs Editorial mode switch
+      // Shop vs Editorial
       const btnShop = document.getElementById("btnShopMode");
       const btnEdit = document.getElementById("btnEditMode");
       btnShop.addEventListener("click", () => {
@@ -877,27 +1274,81 @@
         hubEyebrow.textContent = "Editorial Showcase";
       });
 
+      // 360 Loupe
+      const loupeModal = document.getElementById("loupeModal");
+      const loupeStage = document.getElementById("loupeStage");
+      const lImg = document.getElementById("lImg");
+      function openLoupe(item) {
+        if (!item) return;
+        document.getElementById("lCat").textContent = item.category;
+        lImg.src = item.img;
+        lImg.alt = item.name;
+        document.getElementById("lTitle").textContent = item.name;
+        document.getElementById("lNote").textContent = item.note;
+        document.getElementById("lLink").href = item.url;
+        loupeModal.classList.add("open");
+      }
+      function closeLoupe() { loupeModal.classList.remove("open"); lImg.style.transform = ""; }
+      document.getElementById("loupeBtn").addEventListener("click", () => openLoupe(items[mod(Math.round(pos), items.length)]));
+      document.getElementById("storyBtn").addEventListener("click", () => openLoupe(items[mod(Math.round(pos), items.length)]));
+      document.getElementById("lClose").addEventListener("click", closeLoupe);
+      loupeModal.addEventListener("click", (e) => { if (e.target === loupeModal) closeLoupe(); });
+      loupeStage.addEventListener("pointermove", (e) => {
+        const r = loupeStage.getBoundingClientRect();
+        const nx = (e.clientX - r.left) / r.width - 0.5;
+        const ny = (e.clientY - r.top) / r.height - 0.5;
+        lImg.style.transform = "rotateY(" + (nx * 26).toFixed(1) + "deg) rotateX(" + (-ny * 18).toFixed(1) + "deg) scale(1.06)";
+      });
+      loupeStage.addEventListener("pointerleave", () => { lImg.style.transform = ""; });
+
+      // Working Mini-Bag Drawer
+      const bagBackdrop = document.getElementById("bagBackdrop");
+      const bagDrawer = document.getElementById("bagDrawer");
+      const bagList = document.getElementById("bagList");
+      const bagTotal = document.getElementById("bagTotal");
+      function renderBag() {
+        document.getElementById("bagCount").textContent = String(bag.length);
+        bagList.innerHTML = bag.length ? "" : '<p style="font-size:13px;color:var(--ink-soft);padding:24px 0">Your bag is currently empty.</p>';
+        let sum = 0;
+        bag.forEach((entry, idx) => {
+          sum += entry.unitPrice;
+          const row = document.createElement("div");
+          row.className = "bag-row";
+          row.innerHTML =
+            '<img src="' + entry.img + '" alt="" />' +
+            '<div><div style="font-family:var(--font-serif);font-size:15px">' + entry.name + '</div>' +
+            '<div style="font-size:11.5px;color:var(--ink-soft)">' + entry.size + ' · £' + entry.unitPrice.toFixed(2) + '</div></div>' +
+            '<button class="bag-rm" type="button">Remove</button>';
+          row.querySelector(".bag-rm").addEventListener("click", () => { bag.splice(idx, 1); renderBag(); });
+          bagList.appendChild(row);
+        });
+        bagTotal.textContent = "£" + sum.toFixed(2);
+      }
+      function openBag() { renderBag(); bagBackdrop.classList.add("open"); bagDrawer.classList.add("open"); }
+      function closeBag() { bagBackdrop.classList.remove("open"); bagDrawer.classList.remove("open"); }
+      document.getElementById("bagBtn").addEventListener("click", openBag);
+      document.getElementById("bagClose").addEventListener("click", closeBag);
+      bagBackdrop.addEventListener("click", closeBag);
+      document.getElementById("checkoutBtn").addEventListener("click", () => {
+        showToast("Demo bag ready — connects to Shopify /cart/add.js on live shops");
+        closeBag();
+      });
+
       document.getElementById("addBagBtn").addEventListener("click", () => {
         if (!items.length) return;
         const item = items[mod(Math.round(pos), items.length)];
-        bagCount += 1;
-        document.getElementById("bagCount").textContent = String(bagCount);
+        bag.push({ name: item.name, img: item.img, size: sizeLabel, unitPrice: item.price * sizeMult });
+        renderBag();
         showToast("Added " + item.name + " (" + sizeLabel + ") to bag");
       });
-      document.getElementById("storyBtn").addEventListener("click", () => {
-        if (!items.length) return;
-        const item = items[mod(Math.round(pos), items.length)];
-        showToast("Opening editorial story: " + item.name);
-      });
 
-      // Load all 60 real Nature's Root products
       fetch("assets/nr-catalog-60.json")
         .then((r) => r.json())
         .then((data) => {
           allItems = data;
           items = data.slice();
           buildCategories();
-          updatePlinth(0);
+          updatePlinth(0, false);
           tick();
         });
     })();
