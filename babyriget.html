@@ -1,0 +1,942 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>BabyRiget · Økologisk Babytøj &amp; Børnetøj (Holstebro) × Play Brand Living</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F8F5F0;
+      --bg-raised: #FFFFFF;
+      --surface: #EFEAE1;
+      --stage-bg: radial-gradient(ellipse 68% 58% at 50% 48%, #FFFFFF 0%, #F4EFE6 60%, #EAE3D7 100%);
+      --ink: #26211D;
+      --ink-muted: #5F564F;
+      --ink-soft: #8A7F76;
+      --accent: #9E836B;
+      --sage: #6D7E70;
+      --line: rgba(38, 33, 29, 0.09);
+      --line-strong: rgba(38, 33, 29, 0.20);
+      --shadow-col: rgba(38, 33, 29, 0.20);
+      --font-serif: "Newsreader", Georgia, serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      --rail-w: 88px;
+    }
+    @media (max-width: 640px) { :root { --rail-w: 62px; } }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Top Danish Trust Bar */
+    .trust-strip {
+      background: #26211D;
+      color: #F4EFE6;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      text-align: center;
+      padding: 8px 14px;
+    }
+
+    /* Sticky Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px clamp(14px, 4vw, 48px);
+      background: rgba(248, 245, 240, 0.90);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: clamp(20px, 2.4vw, 24px);
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+    .brand-loc {
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: none;
+    }
+    @media (min-width: 720px) { .brand-loc { display: inline; } }
+
+    .controls { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .pill {
+      border: 1px solid var(--line-strong);
+      background: var(--bg-raised);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 6px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 180ms ease;
+    }
+    .pill[aria-pressed="true"] {
+      background: var(--ink);
+      color: #F8F5F0;
+      border-color: var(--ink);
+    }
+
+    /* Main Content Padding for Side-Stream */
+    .page-wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px clamp(14px, 4vw, 48px) 72px;
+      padding-right: calc(var(--rail-w) + clamp(16px, 4vw, 44px));
+      transition: padding 300ms cubic-bezier(.22,1,.36,1);
+    }
+    body.stream-off .page-wrap { padding-right: clamp(14px, 4vw, 48px); }
+
+    /* Category Bar */
+    .cat-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 14px;
+    }
+    .cat-bar::-webkit-scrollbar { display: none; }
+    .cat-pill {
+      flex: 0 0 auto;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .cat-pill[aria-pressed="true"] {
+      background: var(--bg-raised);
+      color: var(--ink);
+      border-color: var(--line-strong);
+      box-shadow: 0 2px 8px rgba(38, 33, 29, 0.05);
+    }
+
+    /* Flagship 01: 30-Degree Architectural Hero Orbit */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: center;
+      padding-bottom: 44px;
+      border-bottom: 1px solid var(--line);
+    }
+    @media (min-width: 960px) {
+      .hero-grid {
+        grid-template-columns: minmax(0, 1.32fr) minmax(320px, 0.68fr);
+        gap: 40px;
+      }
+    }
+
+    .stage-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3.25;
+      max-height: 540px;
+      border-radius: 26px;
+      background: var(--stage-bg);
+      border: 1px solid var(--line);
+      overflow: hidden;
+      touch-action: none;
+      user-select: none;
+      cursor: grab;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.85), 0 22px 54px rgba(38, 33, 29, 0.06);
+    }
+    .stage-wrap:active { cursor: grabbing; }
+
+    .stage-floor {
+      position: absolute;
+      left: 50%;
+      top: 58%;
+      width: 82%;
+      height: 41%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      border: 1px solid rgba(158, 131, 107, 0.30);
+      pointer-events: none;
+    }
+    .detent {
+      position: absolute;
+      left: 50%;
+      bottom: -5px;
+      width: 9px;
+      height: 9px;
+      margin-left: -4.5px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px #FFFFFF;
+    }
+    .stage-hub {
+      position: absolute;
+      left: 50%;
+      top: 16px;
+      transform: translateX(-50%);
+      text-align: center;
+      pointer-events: none;
+      z-index: 4;
+      width: 240px;
+    }
+    .hub-ey { font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 2px; }
+    .hub-ti { font-family: var(--font-serif); font-size: clamp(14px, 1.8vw, 19px); color: var(--ink); opacity: 0.78; }
+
+    .orbit-layer { position: absolute; inset: 0; pointer-events: none; z-index: 5; }
+    .orbit-slot {
+      position: absolute;
+      left: 50%;
+      top: 54%;
+      width: clamp(104px, 17vw, 174px);
+      height: clamp(128px, 21vw, 214px);
+      margin-left: calc(clamp(104px, 17vw, 174px) / -2);
+      margin-top: calc(clamp(128px, 21vw, 214px) / -2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      pointer-events: auto;
+      will-change: transform, opacity, filter;
+    }
+    .orbit-slot img { width: 88%; height: 84%; object-fit: contain; pointer-events: none; }
+    .slot-sh {
+      width: 56%;
+      height: 12px;
+      margin-top: -6px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, var(--shadow-col) 0%, transparent 76%);
+      filter: blur(4px);
+    }
+
+    .stage-hud {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 12px;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+    .hud-pill {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.88);
+      border: 1px solid var(--line);
+      color: var(--ink-muted);
+      pointer-events: auto;
+      cursor: pointer;
+    }
+    .arr-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid var(--line-strong);
+      background: rgba(255,255,255,0.9);
+      color: var(--ink);
+      cursor: pointer;
+      pointer-events: auto;
+    }
+
+    /* Editorial Product Plinth */
+    .plinth { display: flex; flex-direction: column; gap: 13px; }
+    .meta-row { display: flex; justify-content: space-between; border-bottom: 1px solid var(--line); padding-bottom: 9px; }
+    .eyebrow { font-size: 10.5px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); }
+    .cert { font-size: 11px; color: var(--sage); font-weight: 500; }
+    .p-title { font-family: var(--font-serif); font-size: clamp(24px, 3vw, 36px); font-weight: 400; line-height: 1.08; }
+    .p-note { font-size: 13.5px; line-height: 1.55; color: var(--ink-muted); }
+
+    .sizes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+    .size-btn {
+      border: 1px solid var(--line);
+      background: var(--bg-raised);
+      color: var(--ink-muted);
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 9px 4px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .size-btn[aria-pressed="true"] { border-color: var(--ink); color: var(--ink); }
+
+    .price-row { display: flex; align-items: baseline; gap: 10px; }
+    .price-now { font-family: var(--font-serif); font-size: 26px; font-weight: 500; }
+    .price-was { font-size: 13px; color: var(--ink-soft); text-decoration: line-through; }
+
+    .cta-row { display: flex; gap: 8px; }
+    .btn-primary {
+      flex: 1;
+      border: 0;
+      background: var(--ink);
+      color: #F8F5F0;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 13px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .btn-ghost {
+      border: 1px solid var(--line-strong);
+      background: transparent;
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 13px 16px;
+      border-radius: 999px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    /* Holstebro Local Storefront Section */
+    .holstebro-card {
+      margin-top: 40px;
+      background: var(--bg-raised);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: clamp(20px, 4vw, 36px);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    @media (min-width: 820px) {
+      .holstebro-card { grid-template-columns: 1.25fr 0.75fr; align-items: center; }
+    }
+    .holstebro-card h2 { font-family: var(--font-serif); font-size: clamp(24px, 2.8vw, 32px); font-weight: 400; margin: 8px 0 12px; }
+    .holstebro-card p { font-size: 14px; line-height: 1.65; color: var(--ink-muted); }
+    .info-box {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+    .info-box strong { color: var(--ink); font-weight: 600; }
+
+    /* Product Grid */
+    .grid-head { display: flex; justify-content: space-between; align-items: baseline; margin: 42px 0 18px; }
+    .grid-head h2 { font-family: var(--font-serif); font-size: 26px; font-weight: 400; }
+    .shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 16px; }
+    @media (max-width: 520px) { .shop-grid { grid-template-columns: 1fr 1fr; gap: 11px; } }
+    .card {
+      background: var(--bg-raised);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      cursor: pointer;
+    }
+    .card-img {
+      aspect-ratio: 1/1;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at 50% 55%, #FFFFFF 0%, #F5F1EA 100%);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .card-img img { max-width: 86%; max-height: 86%; object-fit: contain; filter: drop-shadow(0 10px 14px var(--shadow-col)); }
+    .card-brand { font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+    .card-name { font-family: var(--font-serif); font-size: 15.5px; line-height: 1.24; }
+    .card-price { font-size: 12.5px; font-weight: 600; color: var(--ink); margin-top: auto; }
+
+    /* Flagship 02: Calm Living Side-Stream Rail */
+    .stream-rail {
+      position: fixed;
+      top: 96px;
+      bottom: 14px;
+      right: 10px;
+      width: var(--rail-w);
+      z-index: 45;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--line);
+      box-shadow: 0 18px 46px rgba(38, 33, 29, 0.08);
+      touch-action: none;
+      user-select: none;
+      cursor: ns-resize;
+      transition: transform 300ms cubic-bezier(.22,1,.36,1);
+    }
+    body.stream-off .stream-rail { transform: translateX(calc(100% + 16px)); }
+    .rail-tab {
+      position: absolute;
+      top: 50%;
+      left: -13px;
+      width: 24px;
+      height: 42px;
+      transform: translateY(-50%);
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: var(--bg-raised);
+      color: var(--ink-muted);
+      cursor: pointer;
+      z-index: 20;
+    }
+    body.stream-off .rail-tab { left: -34px; }
+    .rail-head {
+      position: absolute;
+      top: 9px;
+      left: 4px;
+      right: 4px;
+      text-align: center;
+      font-size: 8px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      pointer-events: none;
+    }
+    .stream-vp {
+      position: absolute;
+      inset: 26px 0 36px;
+      overflow: visible;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%);
+    }
+    .s-node {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      width: 70px;
+      height: 70px;
+      margin-left: -35px;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      will-change: transform;
+    }
+    @media (max-width: 640px) { .s-node { width: 52px; height: 52px; margin-left: -26px; } }
+    .s-node img {
+      max-width: 84%;
+      max-height: 84%;
+      object-fit: contain;
+      pointer-events: none;
+      filter: drop-shadow(0 8px 12px var(--shadow-col));
+      transition: transform 280ms cubic-bezier(.22,1,.36,1);
+    }
+    .s-node:hover img { transform: scale(1.48) translateX(-10px); }
+    .rail-foot {
+      position: absolute;
+      left: 4px;
+      right: 4px;
+      bottom: 8px;
+      text-align: center;
+      font-size: 9px;
+      color: var(--ink-soft);
+    }
+
+    /* Working Kurv Drawer */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(38, 33, 29, 0.30);
+      backdrop-filter: blur(4px);
+      z-index: 70;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 240ms ease;
+    }
+    .backdrop.open { opacity: 1; pointer-events: auto; }
+    .drawer {
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      bottom: 12px;
+      width: min(380px, calc(100vw - 24px));
+      background: var(--bg-raised);
+      border: 1px solid var(--line-strong);
+      border-radius: 24px;
+      z-index: 75;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transform: translateX(calc(100% + 28px));
+      transition: transform 320ms cubic-bezier(.22,1,.36,1);
+    }
+    .drawer.open { transform: translateX(0); }
+    .bag-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+    .bag-row { display: flex; align-items: center; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+    .bag-row img { width: 46px; height: 46px; object-fit: contain; background: var(--bg); border-radius: 10px; padding: 4px; }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translate(-50%, 16px);
+      background: var(--ink);
+      color: #F8F5F0;
+      font-size: 12.5px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 220ms ease, transform 220ms ease;
+      z-index: 90;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    footer {
+      margin-top: 48px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 11.5px;
+      color: var(--ink-soft);
+    }
+  </style>
+</head>
+<body>
+  <div class="trust-strip">
+    Fri fragt fra 499 kr. · Gratis afhentning i Holstebro (Nybovej 19) · Trustpilot 4,9/5
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="https://www.babyriget.dk/" target="_blank" rel="noopener">
+      <span class="brand-name">BabyRiget</span>
+      <span class="brand-loc">Holstebro · Økologisk 0–8 år</span>
+    </a>
+    <div class="controls">
+      <button class="pill" id="toggleStream" type="button" aria-pressed="true">Side-Stream: Til</button>
+      <button class="pill" id="bagBtn" type="button">Kurv (<span id="bagCount">0</span>)</button>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <nav class="cat-bar" id="catBar" aria-label="Kategorier"></nav>
+
+    <section class="hero-grid">
+      <div class="stage-wrap" id="stage" aria-label="BabyRiget 30 graders produkt-orbit">
+        <div class="stage-floor"><div class="detent"></div></div>
+        <div class="stage-hub">
+          <div class="hub-ey">GOTS &amp; OEKO-TEX</div>
+          <div class="hub-ti">Håndplukkede Favoritter</div>
+        </div>
+        <div class="orbit-layer" id="orbitLayer"></div>
+        <div class="stage-hud">
+          <span class="hud-pill" id="hudCnt">01 / 08</span>
+          <div style="display:flex;gap:6px">
+            <button class="arr-btn" id="prevBtn" type="button" aria-label="Forrige">&#8592;</button>
+            <button class="arr-btn" id="nextBtn" type="button" aria-label="Næste">&#8594;</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="plinth" aria-live="polite">
+        <div class="meta-row">
+          <span class="eyebrow" id="pBrand">Joha</span>
+          <span class="cert" id="pCert">OEKO-TEX Standard 100</span>
+        </div>
+        <h1 class="p-title" id="pTitle">Joha Ulddragt Sesame Melange</h1>
+        <p class="p-note" id="pNote"></p>
+
+        <div class="sizes" id="sizeRow" role="group" aria-label="Størrelse">
+          <button class="size-btn" data-size="56/62" aria-pressed="false">56/62</button>
+          <button class="size-btn" data-size="68/74" aria-pressed="true">68/74</button>
+          <button class="size-btn" data-size="80/86" aria-pressed="false">80/86</button>
+          <button class="size-btn" data-size="92/98" aria-pressed="false">92/98</button>
+        </div>
+
+        <div class="price-row">
+          <span class="price-now" id="pPrice">419 kr.</span>
+          <span class="price-was" id="pWas">599 kr.</span>
+        </div>
+
+        <div class="cta-row">
+          <button class="btn-primary" id="addBagBtn" type="button">Læg i kurv</button>
+          <a class="btn-ghost" id="pUrl" href="https://www.babyriget.dk/" target="_blank" rel="noopener">Se på babyriget.dk &#8599;</a>
+        </div>
+      </aside>
+    </section>
+
+    <section class="holstebro-card">
+      <div>
+        <span class="eyebrow">Lokal Afhentning · Holstebro</span>
+        <h2>Bestil online i ro og mag — hent gratis på Nybovej 19.</h2>
+        <p>Vi har vores lager og arbejdsplads lige ved Halgård og Mejdal i Holstebro. Bestil dit økologiske babytøj, uld, overtøj eller barselsgaver hjemme fra sofaen, og afhent fragtfrit — uanset ordrestørrelse. Du kan også altid ombytte eller få personlig vejledning af Christian og Lisa.</p>
+      </div>
+      <div class="info-box">
+        <div><strong>Adresse:</strong> Nybovej 19, 7500 Holstebro</div>
+        <div><strong>Afhentning:</strong> Man–Tor kl. 14:00–16:00 (gratis)</div>
+        <div><strong>Telefon:</strong> 42 42 80 01 (Man–Fre 11:00–16:00)</div>
+        <div><strong>Mail:</strong> info@babyriget.dk · CVR 40757295</div>
+      </div>
+    </section>
+
+    <div class="grid-head">
+      <h2>Udvalgte Økologiske Favoritter</h2>
+      <span style="font-size:12px;color:var(--ink-soft)">GOTS &amp; OEKO-TEX</span>
+    </div>
+    <section class="shop-grid" id="shopGrid"></section>
+
+    <footer>
+      <span>BabyRiget × Play Brand Living Preview · Nybovej 19, 7500 Holstebro</span>
+      <span>Flagship 01 (30° Orbit) + Flagship 02 (Calm Side-Stream)</span>
+    </footer>
+  </main>
+
+  <!-- Flagship 02: Calm Living Side-Stream Rail -->
+  <aside class="stream-rail" id="streamRail" aria-label="BabyRiget levende produktstrøm">
+    <button class="rail-tab" id="railTab" type="button" aria-label="Skjul eller vis produktstrøm">&#8250;</button>
+    <div class="rail-head">Udvalg</div>
+    <div class="stream-vp" id="streamVp"></div>
+    <div class="rail-foot">BabyRiget</div>
+  </aside>
+
+  <div class="backdrop" id="backdrop"></div>
+  <aside class="drawer" id="bagDrawer" aria-label="Indkøbskurv">
+    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:12px">
+      <span style="font-family:var(--font-serif);font-size:22px">Din Kurv</span>
+      <button class="arr-btn" id="bagClose" type="button" aria-label="Luk">&times;</button>
+    </div>
+    <div class="bag-list" id="bagList"></div>
+    <div style="border-top:1px solid var(--line);padding-top:14px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px">
+        <span style="font-size:12px;color:var(--ink-muted);text-transform:uppercase;letter-spacing:0.1em">Subtotal</span>
+        <span style="font-family:var(--font-serif);font-size:24px" id="bagTotal">0 kr.</span>
+      </div>
+      <button class="btn-primary" id="checkoutBtn" type="button" style="width:100%">Gå til kassen (Demo)</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    (function () {
+      const PRODUCTS = [
+        {
+          id: "joha-ulddragt", brand: "Joha", category: "Uld & Babytøj", cert: "OEKO-TEX Standard 100",
+          name: "Joha Ulddragt Sesame Melange 2i1 Lynlås",
+          note: "Blød, temperaturregulerende merinould med praktisk ombuk ved hænder og fødder — perfekt som køredragt og til middagslur i barnevognen.",
+          price: 419, was: 599, img: "assets/babyriget/joha-ulddragt.webp",
+          url: "https://www.babyriget.dk/shop/ulddragt-419c1.html"
+        },
+        {
+          id: "wheat-vinterjakke", brand: "Wheat", category: "Overtøj", cert: "GOTS & BIONIC-FINISH",
+          name: "Wheat Vinterjakke Mathilde — Dry Wood",
+          note: "Åndbar, vindtæt og vandafvisende vinterjakke i klassisk nordisk blomsterprint med blødt foer og aftagelig hætte.",
+          price: 649, was: 999, img: "assets/babyriget/wheat-vinterjakke.webp",
+          url: "https://www.babyriget.dk/shop/overtoej-boern-178c3.html"
+        },
+        {
+          id: "grimms-regnbue", brand: "GRIMMS", category: "Legetøj", cert: "FSC Certificeret Træ",
+          name: "GRIMMS Træregnbue — Nordiske Pasteller",
+          note: "Håndlavet, kemifrit trælegetøj som stimulerer fantasien og samtidig pynter smukt på børneværelset. En tidløs barsels- og dåbsgave.",
+          price: 349, was: null, img: "assets/babyriget/grimms-regnbue.webp",
+          url: "https://www.babyriget.dk/shop/frontpage.html"
+        },
+        {
+          id: "thatsmine-babynest", brand: "That’s Mine", category: "Babyudstyr", cert: "100% Økologisk Bomuld",
+          name: "That’s Mine Økologisk Babynest",
+          note: "Skaber tryghed og ro fra dag ét i blød økologisk bomuld med vaskbart betræk og støttende, åndbar bund.",
+          price: 699, was: null, img: "assets/babyriget/thatsmine-babynest.webp",
+          url: "https://www.babyriget.dk/shop/cms-Boernetoej-Holstebro.html"
+        },
+        {
+          id: "mikkline-luffer", brand: "Mikk-Line", category: "Uld & Babytøj", cert: "OEKO-TEX Merinould",
+          name: "Mikk-Line Luffer i Uld — Twilight Mauve",
+          note: "Lune, bløde baby-luffer i 100% kløfri merinould med ribkant, der sidder godt på de små hænder i kulden.",
+          price: 104, was: 149, img: "assets/babyriget/mikkline-luffer.webp",
+          url: "https://www.babyriget.dk/shop/frontpage.html"
+        },
+        {
+          id: "bibs-sutter", brand: "Bibs", category: "Babyudstyr", cert: "100% Naturgummi · BPA-fri",
+          name: "Bibs Colour Sutter 2-pak — Sand & Sage",
+          note: "Den klassiske danske sut med rundt skjold og blød naturgummi, designet og fremstillet i Danmark uden skadelig kemi.",
+          price: 79, was: null, img: "assets/babyriget/bibs-sutter.webp",
+          url: "https://www.babyriget.dk/shop/frontpage.html"
+        },
+        {
+          id: "mushie-stabeltaarn", brand: "Mushie", category: "Legetøj", cert: "BPA-fri · Dansk Design",
+          name: "Mushie Stabeltårn i Rolige Naturfarver",
+          note: "7 matte stabelkopper i dæmpede nordiske nuancer, der træner finmotorikken og fungerer både på gulvet og i badet.",
+          price: 129, was: null, img: "assets/babyriget/mushie-stabeltaarn.webp",
+          url: "https://www.babyriget.dk/shop/frontpage.html"
+        },
+        {
+          id: "joha-uld-hue", brand: "Joha", category: "Uld & Babytøj", cert: "OEKO-TEX Standard 100",
+          name: "Joha Hue i 2-Lags Uldstrik — Brown Melange",
+          note: "Tætsiddende babyhue i dobbeltlag merinould med bløde bindebånd, som holder ørerne lune på gåturen.",
+          price: 95, was: 159, img: "assets/babyriget/joha-uld-hue.webp",
+          url: "https://www.babyriget.dk/shop/frontpage.html"
+        }
+      ];
+
+      const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let items = PRODUCTS.slice();
+      let activeCat = "Alle";
+      let selSize = "68/74";
+      let bag = [];
+      let streamOn = true;
+
+      let pos = 0, targetPos = 0, vel = 0, dragging = false, dragX = 0, dragPos = 0, lastX = 0, lastT = 0, lastFront = -1, hovering = false;
+
+      const stage = document.getElementById("stage");
+      const orbitLayer = document.getElementById("orbitLayer");
+      const catBar = document.getElementById("catBar");
+      const shopGrid = document.getElementById("shopGrid");
+      const streamVp = document.getElementById("streamVp");
+      const toastEl = document.getElementById("toast");
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2200);
+      }
+      function mod(n, m) { return ((n % m) + m) % m; }
+
+      // Build 8 orbit slots
+      const SLOTS = 8;
+      const slots = [];
+      for (let i = 0; i < SLOTS; i++) {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "orbit-slot";
+        const im = document.createElement("img"); im.decoding = "async";
+        const sh = document.createElement("div"); sh.className = "slot-sh";
+        b.appendChild(im); b.appendChild(sh);
+        b.addEventListener("click", () => {
+          const v = Number(b.dataset.vidx);
+          if (!Number.isNaN(v)) { targetPos = v; vel = 0; }
+        });
+        orbitLayer.appendChild(b);
+        slots.push({ el: b, img: im, sh, src: "" });
+      }
+
+      function updatePlinth(idx) {
+        const p = items[mod(idx, items.length)];
+        document.getElementById("pBrand").textContent = p.brand + " · " + p.category;
+        document.getElementById("pCert").textContent = p.cert;
+        document.getElementById("pTitle").textContent = p.name;
+        document.getElementById("pNote").textContent = p.note;
+        document.getElementById("pPrice").textContent = p.price + " kr.";
+        document.getElementById("pWas").textContent = p.was ? ("Før " + p.was + " kr.") : "";
+        document.getElementById("pUrl").href = p.url;
+        document.getElementById("hudCnt").textContent = String(mod(idx, items.length) + 1).padStart(2, "0") + " / " + String(items.length).padStart(2, "0");
+      }
+
+      function renderOrbit() {
+        const r = stage.getBoundingClientRect();
+        const rx = Math.min(r.width * 0.39, 310), ry = rx * 0.5;
+        const ci = Math.round(pos);
+        if (ci !== lastFront) { lastFront = ci; updatePlinth(ci); }
+        for (let s = 0; s < SLOTS; s++) {
+          const vIdx = ci + (s - 3), d = vIdx - pos, a = (d / SLOTS) * Math.PI * 2;
+          const sa = Math.sin(a), ca = Math.cos(a), dep = (ca + 1) * 0.5;
+          const x = sa * rx, y = ca * ry * 0.78 - (1 - dep) * 16;
+          const sc = 0.54 + dep * 0.64;
+          const ef = Math.max(0, Math.min(1, (3.85 - Math.abs(d)) / 0.85));
+          const op = (0.34 + dep * 0.66) * ef;
+          const bl = Math.max(0, (1 - dep) * 2.0);
+          const nd = slots[s], it = items[mod(vIdx, items.length)];
+          if (nd.src !== it.img) { nd.src = it.img; nd.img.src = it.img; nd.img.alt = it.name; }
+          nd.el.dataset.vidx = String(vIdx);
+          nd.el.style.zIndex = String(Math.round(dep * 100) + 10);
+          nd.el.style.opacity = op.toFixed(3);
+          nd.el.style.filter = bl > 0.2 ? "blur(" + bl.toFixed(1) + "px)" : "none";
+          nd.img.style.filter = "drop-shadow(" + (sa * 8).toFixed(1) + "px " + (12 + dep * 10).toFixed(0) + "px 18px var(--shadow-col))";
+          nd.el.style.transform = "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0) scale(" + sc.toFixed(3) + ")";
+        }
+      }
+
+      // Build Side-Stream Rail nodes
+      const S_COUNT = 10;
+      const sNodes = [];
+      let sScroll = 0, sSpd = reduced ? 0 : 0.44, sHover = false;
+      for (let i = 0; i < S_COUNT; i++) {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "s-node";
+        const im = document.createElement("img"); im.decoding = "async";
+        b.appendChild(im);
+        b.addEventListener("pointerenter", () => { sHover = true; });
+        b.addEventListener("pointerleave", () => { sHover = false; });
+        b.addEventListener("click", () => {
+          if (b._idx != null) { targetPos = b._idx; vel = 0; window.scrollTo({ top: 0, behavior: "smooth" }); }
+        });
+        streamVp.appendChild(b);
+        sNodes.push({ el: b, img: im, src: "" });
+      }
+
+      function tick() {
+        if (!document.hidden) {
+          if (!dragging) {
+            if (Math.abs(vel) > 0.002) { pos += vel; vel *= 0.92; targetPos = Math.round(pos + vel * 5); }
+            else if (!reduced && !hovering) { pos += 0.0022; targetPos = Math.round(pos); }
+            else { const df = targetPos - pos; pos += df * 0.14; if (Math.abs(df) < 0.001) pos = targetPos; }
+          }
+          renderOrbit();
+
+          if (streamOn) {
+            sSpd += (((sHover || reduced) ? 0 : 0.44) - sSpd) * 0.1;
+            sScroll += sSpd;
+            const sp = window.innerWidth <= 640 ? 68 : 88;
+            const bi = Math.floor(sScroll / sp), frac = sScroll - bi * sp;
+            for (let i = 0; i < S_COUNT; i++) {
+              const vIdx = bi - i, y = i * sp + frac - sp;
+              const itIdx = mod(vIdx, items.length), it = items[itIdx], nd = sNodes[i];
+              if (nd.src !== it.img) { nd.src = it.img; nd.img.src = it.img; nd.img.alt = it.name; }
+              nd.el._idx = itIdx;
+              nd.el.style.transform = "translate3d(" + (Math.sin(y * 0.012 + i) * 3).toFixed(1) + "px," + y.toFixed(1) + "px,0)";
+            }
+          }
+        }
+        requestAnimationFrame(tick);
+      }
+
+      stage.addEventListener("pointerenter", () => { hovering = true; });
+      stage.addEventListener("pointerleave", () => { hovering = false; });
+      stage.addEventListener("pointerdown", (e) => {
+        if (e.target.closest(".stage-hud")) return;
+        dragging = true; vel = 0; dragX = e.clientX; dragPos = pos; lastX = e.clientX; lastT = performance.now();
+        stage.setPointerCapture(e.pointerId);
+      });
+      stage.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        const sens = Math.max(120, stage.clientWidth * 0.25);
+        pos = dragPos - (e.clientX - dragX) / sens; targetPos = Math.round(pos);
+        const now = performance.now(), dt = Math.max(8, now - lastT);
+        vel = -((e.clientX - lastX) / sens) * (16 / dt); lastX = e.clientX; lastT = now;
+      });
+      const endD = () => { if (!dragging) return; dragging = false; targetPos = Math.round(pos + vel * 4); };
+      stage.addEventListener("pointerup", endD);
+      stage.addEventListener("pointercancel", endD);
+      document.getElementById("prevBtn").addEventListener("click", () => { hovering = true; targetPos = Math.round(targetPos) - 1; vel = 0; });
+      document.getElementById("nextBtn").addEventListener("click", () => { hovering = true; targetPos = Math.round(targetPos) + 1; vel = 0; });
+
+      // Categories & Grid
+      function buildCats() {
+        const cats = ["Alle", "Uld & Babytøj", "Overtøj", "Babyudstyr", "Legetøj"];
+        catBar.innerHTML = "";
+        cats.forEach((c) => {
+          const b = document.createElement("button");
+          b.type = "button"; b.className = "cat-pill"; b.textContent = c;
+          b.setAttribute("aria-pressed", c === activeCat ? "true" : "false");
+          b.addEventListener("click", () => {
+            activeCat = c;
+            items = c === "Alle" ? PRODUCTS.slice() : PRODUCTS.filter((x) => x.category === c);
+            pos = 0; targetPos = 0; lastFront = -1;
+            buildCats(); renderGrid(); updatePlinth(0);
+          });
+          catBar.appendChild(b);
+        });
+      }
+
+      function renderGrid() {
+        shopGrid.innerHTML = "";
+        items.forEach((p, idx) => {
+          const el = document.createElement("article");
+          el.className = "card";
+          el.innerHTML =
+            '<div class="card-img"><img src="' + p.img + '" alt="' + p.name + '" loading="lazy" /></div>' +
+            '<div class="card-brand">' + p.brand + '</div>' +
+            '<div class="card-name">' + p.name + '</div>' +
+            '<div class="card-price">' + p.price + ' kr.</div>';
+          el.addEventListener("click", () => { targetPos = idx; vel = 0; window.scrollTo({ top: 0, behavior: "smooth" }); });
+          shopGrid.appendChild(el);
+        });
+      }
+
+      document.querySelectorAll(".size-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          document.querySelectorAll(".size-btn").forEach((x) => x.setAttribute("aria-pressed", "false"));
+          b.setAttribute("aria-pressed", "true");
+          selSize = b.dataset.size;
+        });
+      });
+
+      function renderBag() {
+        document.getElementById("bagCount").textContent = String(bag.length);
+        const list = document.getElementById("bagList");
+        list.innerHTML = bag.length ? "" : '<p style="font-size:13px;color:var(--ink-soft);padding:20px 0">Din kurv er tom.</p>';
+        let sum = 0;
+        bag.forEach((it, idx) => {
+          sum += it.price;
+          const r = document.createElement("div");
+          r.className = "bag-row";
+          r.innerHTML = '<img src="' + it.img + '" alt="" /><div><div style="font-family:var(--font-serif);font-size:15px">' + it.name + '</div><div style="font-size:11.5px;color:var(--ink-soft)">Str. ' + it.size + ' · ' + it.price + ' kr.</div></div>';
+          list.appendChild(r);
+        });
+        document.getElementById("bagTotal").textContent = sum + " kr.";
+      }
+
+      const backdrop = document.getElementById("backdrop");
+      const drawer = document.getElementById("bagDrawer");
+      document.getElementById("bagBtn").addEventListener("click", () => { renderBag(); backdrop.classList.add("open"); drawer.classList.add("open"); });
+      const closeBag = () => { backdrop.classList.remove("open"); drawer.classList.remove("open"); };
+      backdrop.addEventListener("click", closeBag);
+      document.getElementById("bagClose").addEventListener("click", closeBag);
+      document.getElementById("checkoutBtn").addEventListener("click", () => { showToast("Demo-kurv klar — kobles direkte på babyriget.dk ved lancering"); closeBag(); });
+
+      document.getElementById("addBagBtn").addEventListener("click", () => {
+        const p = items[mod(Math.round(pos), items.length)];
+        bag.push({ name: p.name, img: p.img, size: selSize, price: p.price });
+        renderBag();
+        showToast("Lagt i kurv: " + p.name + " (str. " + selSize + ")");
+      });
+
+      function setStream(on) {
+        streamOn = on;
+        document.body.classList.toggle("stream-off", !streamOn);
+        const btn = document.getElementById("toggleStream");
+        btn.setAttribute("aria-pressed", streamOn ? "true" : "false");
+        btn.textContent = streamOn ? "Side-Stream: Til" : "Side-Stream: Fra";
+        document.getElementById("railTab").innerHTML = streamOn ? "&#8250;" : "&#8249;";
+      }
+      document.getElementById("toggleStream").addEventListener("click", () => setStream(!streamOn));
+      document.getElementById("railTab").addEventListener("click", () => setStream(!streamOn));
+
+      buildCats();
+      renderGrid();
+      updatePlinth(0);
+      tick();
+    })();
+  </script>
+</body>
+</html>
