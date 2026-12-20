@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>BabyRiget · Barselsgave-Bygger (Tactile Linen Gift Box) × Play Brand</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F8F5F0;
+      --bg-raised: #FFFFFF;
+      --surface: #EFEAE1;
+      --ink: #26211D;
+      --ink-muted: #5F564F;
+      --ink-soft: #8A7F76;
+      --accent: #9E836B;
+      --sage: #58725E;
+      --line: rgba(38, 33, 29, 0.10);
+      --line-strong: rgba(38, 33, 29, 0.22);
+      --font-serif: "Newsreader", Georgia, serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .trust-bar {
+      background: #26211D;
+      color: #F4EFE6;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      text-align: center;
+      padding: 8px 14px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px clamp(14px, 4vw, 48px);
+      background: rgba(248, 245, 240, 0.90);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .brand-name { font-family: var(--font-serif); font-size: 22px; font-weight: 500; }
+    .brand-tag {
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: none;
+    }
+    @media (min-width: 720px) { .brand-tag { display: inline; } }
+
+    .nav-links { display: flex; align-items: center; gap: 8px; }
+    .nav-pill {
+      border: 1px solid var(--line-strong);
+      background: var(--bg-raised);
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 999px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .shell {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 20px clamp(14px, 4vw, 48px) 64px;
+    }
+
+    .intro {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 24px;
+    }
+    .eyebrow {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .intro h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(26px, 3.6vw, 42px);
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+    }
+    .presets { display: flex; flex-wrap: wrap; gap: 6px; }
+    .preset-btn {
+      border: 1px solid var(--line-strong);
+      background: var(--bg-raised);
+      color: var(--ink-muted);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 180ms ease;
+    }
+    .preset-btn:hover { border-color: var(--ink); color: var(--ink); }
+    .preset-btn[aria-pressed="true"] { background: var(--ink); color: #F8F5F0; border-color: var(--ink); }
+
+    /* Main Split Stage */
+    .composer {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    @media (min-width: 960px) {
+      .composer { grid-template-columns: minmax(0, 1.25fr) minmax(350px, 0.75fr); gap: 36px; }
+    }
+
+    /* Photorealistic Linen Gift Box Stage */
+    .box-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 26px;
+      overflow: hidden;
+      background: #ECE7DF;
+      border: 1px solid var(--line);
+      box-shadow: 0 26px 64px rgba(38, 33, 29, 0.08);
+      user-select: none;
+    }
+    .box-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+
+    /* 3 Perspective-Matched Interior Slots Inside the Open Tissue Box */
+    .box-slot {
+      position: absolute;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transform-origin: center center;
+      transition: transform 420ms cubic-bezier(.22,1,.36,1), opacity 280ms ease;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .box-slot.filled { opacity: 1; pointer-events: auto; }
+    .box-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      /* Two-layer studio contact shadow inside tissue paper */
+      filter: drop-shadow(0 3px 4px rgba(38, 33, 29, 0.24)) drop-shadow(4px 12px 14px rgba(38, 33, 29, 0.22));
+      transition: transform 240ms cubic-bezier(.22,1,.36,1);
+    }
+    .box-slot:hover img { transform: translateY(-5px) scale(1.04); }
+
+    /* Calibrated to linen-box.webp 35-deg interior cavity */
+    .slot-0 { left: 26%; top: 43%; width: 22%; height: 34%; transform: translateY(-18px) rotate(-14deg) scale(0.86); z-index: 6; }
+    .slot-0.filled { transform: translateY(0) rotate(-14deg) scale(1); }
+
+    .slot-1 { left: 43%; top: 47%; width: 23%; height: 35%; transform: translateY(-18px) rotate(-8deg) scale(0.86); z-index: 8; }
+    .slot-1.filled { transform: translateY(0) rotate(-8deg) scale(1); }
+
+    .slot-2 { left: 57%; top: 37%; width: 21%; height: 31%; transform: translateY(-18px) rotate(-18deg) scale(0.86); z-index: 7; }
+    .slot-2.filled { transform: translateY(0) rotate(-18deg) scale(1); }
+
+    /* Handwritten Cotton Gift Card resting on stone surface */
+    .gift-card-preview {
+      position: absolute;
+      left: 18px;
+      bottom: 18px;
+      z-index: 15;
+      background: rgba(252, 250, 246, 0.94);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(38, 33, 29, 0.12);
+      border-radius: 12px;
+      padding: 10px 14px;
+      max-width: min(240px, 56%);
+      box-shadow: 0 10px 24px rgba(38, 33, 29, 0.12);
+    }
+    .gc-ey { font-size: 8.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 3px; }
+    .gc-text { font-family: var(--font-serif); font-style: italic; font-size: 13.5px; line-height: 1.3; color: var(--ink); }
+
+    .box-count-badge {
+      position: absolute;
+      right: 16px;
+      bottom: 18px;
+      z-index: 15;
+      background: rgba(255, 255, 255, 0.90);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    /* Satin Wrap Confirmation Overlay */
+    .wrap-veil {
+      position: absolute;
+      inset: 0;
+      z-index: 25;
+      background: rgba(248, 245, 240, 0.88);
+      backdrop-filter: blur(10px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 320ms ease;
+    }
+    .wrap-veil.show { opacity: 1; pointer-events: auto; }
+    .wrap-veil h2 { font-family: var(--font-serif); font-size: 28px; font-weight: 400; margin-bottom: 8px; }
+    .wrap-veil p { font-size: 13.5px; color: var(--ink-muted); max-width: 34ch; margin-bottom: 18px; }
+
+    /* Right Panel: Picker + Shipping Meter + Note */
+    .panel {
+      background: var(--bg-raised);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Live Free Shipping Progress (499 kr.) */
+    .ship-box {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+    .ship-top { display: flex; justify-content: space-between; font-size: 12px; font-weight: 500; margin-bottom: 8px; }
+    .ship-bar { height: 5px; background: rgba(38, 33, 29, 0.08); border-radius: 5px; overflow: hidden; }
+    .ship-fill { height: 100%; width: 0%; background: var(--accent); transition: width 300ms cubic-bezier(.22,1,.36,1), background 300ms ease; }
+    .ship-box.unlocked .ship-fill { background: var(--sage); }
+    .ship-box.unlocked .ship-msg { color: var(--sage); }
+
+    .picker-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    .item-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+      max-height: 292px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .pick-card {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      border-radius: 14px;
+      padding: 9px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 180ms ease;
+    }
+    .pick-card:hover { border-color: var(--line-strong); }
+    .pick-card[aria-pressed="true"] {
+      background: #FFFFFF;
+      border-color: var(--ink);
+      box-shadow: 0 4px 14px rgba(38, 33, 29, 0.07);
+    }
+    .pick-card img { width: 42px; height: 42px; object-fit: contain; flex-shrink: 0; }
+    .pick-name { font-family: var(--font-serif); font-size: 13.5px; line-height: 1.18; color: var(--ink); }
+    .pick-price { font-size: 11px; color: var(--ink-muted); margin-top: 2px; }
+
+    .note-input {
+      width: 100%;
+      border: 1px solid var(--line-strong);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      padding: 10px 13px;
+      border-radius: 12px;
+      outline: none;
+    }
+    .note-input:focus { border-color: var(--ink); background: #FFFFFF; }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-top: 4px;
+      border-top: 1px solid var(--line);
+    }
+    .sum-label { font-size: 12px; color: var(--ink-muted); }
+    .sum-total { font-family: var(--font-serif); font-size: 28px; font-weight: 500; }
+
+    .btn-primary {
+      width: 100%;
+      border: 0;
+      background: var(--ink);
+      color: #F8F5F0;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 14px 20px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: opacity 180ms ease;
+    }
+    .btn-primary:disabled { opacity: 0.42; cursor: not-allowed; }
+
+    .foot-note {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 11.5px;
+      color: var(--ink-soft);
+    }
+    .foot-note a { color: var(--ink-muted); text-decoration: none; margin-left: 14px; }
+  </style>
+</head>
+<body>
+  <div class="trust-bar">
+    Fri fragt fra 499 kr. · Gratis afhentning på Nybovej 19, Holstebro (Man–Tor 14–16) · GOTS &amp; OEKO-TEX
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="babyriget.html">
+      <span class="brand-name">BabyRiget</span>
+      <span class="brand-tag">Barselsgave-Bygger · Surgical Embed</span>
+    </a>
+    <div class="nav-links">
+      <a class="nav-pill" href="studio-3d-stage.html">True 3D Stage</a>
+      <a class="nav-pill" href="babyriget.html">Full Storefront</a>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="intro">
+      <div>
+        <div class="eyebrow">Sammensæt din egen økologiske gaveæske</div>
+        <h1>Vælg 3 favoritter — vi pakker i høræske med sløjfe.</h1>
+      </div>
+      <div class="presets" role="group" aria-label="Hurtigvalg">
+        <button class="preset-btn" data-preset="barsel" aria-pressed="true">Barselsgave (557 kr.)</button>
+        <button class="preset-btn" data-preset="uld" aria-pressed="false">Vinter-Uldpakke (618 kr.)</button>
+        <button class="preset-btn" data-preset="daab" aria-pressed="false">Dåbsgave (1.177 kr.)</button>
+      </div>
+    </section>
+
+    <section class="composer">
+      <div class="box-stage" aria-label="Åben hør-gaveæske">
+        <img class="box-bg" src="assets/babyriget/linen-box.webp" alt="BabyRiget cream hør-gaveæske" />
+        <button class="box-slot slot-0" id="slot0" type="button" aria-label="Fjern vare 1"><img alt="" /></button>
+        <button class="box-slot slot-1" id="slot1" type="button" aria-label="Fjern vare 2"><img alt="" /></button>
+        <button class="box-slot slot-2" id="slot2" type="button" aria-label="Fjern vare 3"><img alt="" /></button>
+
+        <div class="gift-card-preview">
+          <div class="gc-ey">Håndskrevet kort · Gratis</div>
+          <div class="gc-text" id="cardPreview">“Velkommen til verden, lille skat.”</div>
+        </div>
+        <div class="box-count-badge" id="slotBadge">3 / 3 valgt</div>
+
+        <div class="wrap-veil" id="wrapVeil">
+          <div class="eyebrow">Klar til afsendelse eller Holstebro-afhentning</div>
+          <h2>Din gaveæske er pakket og lagt i kurven.</h2>
+          <p id="wrapSummary"></p>
+          <button class="preset-btn" id="editAgainBtn" type="button">Tilpas gaveæske</button>
+        </div>
+      </div>
+
+      <aside class="panel">
+        <div class="ship-box" id="shipBox">
+          <div class="ship-top">
+            <span class="ship-msg" id="shipMsg">Fri fragt opnået</span>
+            <span id="shipPct">100%</span>
+          </div>
+          <div class="ship-bar"><div class="ship-fill" id="shipFill"></div></div>
+        </div>
+
+        <div class="picker-label">
+          <span>Vælg op til 3 økologiske varer</span>
+          <span style="font-weight:400;text-transform:none;letter-spacing:0">Tryk for at lægge i æsken</span>
+        </div>
+        <div class="item-grid" id="itemGrid"></div>
+
+        <div>
+          <label for="cardInput" style="display:block;font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:6px">Personlig hilsen på kortet (gratis)</label>
+          <input class="note-input" id="cardInput" type="text" maxlength="72" value="Velkommen til verden, lille skat." placeholder="Skriv din hilsen her…" />
+        </div>
+
+        <div class="summary-row">
+          <span class="sum-label" id="sumLabel">3 varer + høræske &amp; kort</span>
+          <span class="sum-total" id="sumTotal">557 kr.</span>
+        </div>
+
+        <button class="btn-primary" id="wrapBtn" type="button">Pak gaveæske &amp; læg i kurv</button>
+      </aside>
+    </section>
+
+    <footer class="foot-note">
+      <span>Surgical Play Brand Embed — designet til at glide direkte ind på babyriget.dk og løfte kurvstørrelsen over 499 kr.</span>
+      <div>
+        <a href="studio-3d-stage.html">True 3D WebGL Stage</a>
+        <a href="orbit.html?v=4">Flagship 01 Orbit</a>
+        <a href="stream.html?v=4">Flagship 02 Side-Stream</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const FREE_SHIP = 499;
+      const CATALOG = [
+        { id: "grimms", brand: "GRIMMS", name: "Træregnbue Pasteller", price: 349, img: "assets/babyriget/grimms-regnbue.webp" },
+        { id: "bibs", brand: "Bibs", name: "Colour Sutter 2-pak", price: 79, img: "assets/babyriget/bibs-sutter.webp" },
+        { id: "mushie", brand: "Mushie", name: "Stabeltårn Natur", price: 129, img: "assets/babyriget/mushie-stabeltaarn.webp" },
+        { id: "joha-suit", brand: "Joha", name: "Ulddragt Sesame 2i1", price: 419, img: "assets/babyriget/joha-ulddragt.webp" },
+        { id: "joha-hat", brand: "Joha", name: "2-Lags Uld Hue", price: 95, img: "assets/babyriget/joha-uld-hue.webp" },
+        { id: "mikkline", brand: "Mikk-Line", name: "Uldluffer Mauve", price: 104, img: "assets/babyriget/mikkline-luffer.webp" },
+        { id: "babynest", brand: "That’s Mine", name: "Økologisk Babynest", price: 699, img: "assets/babyriget/thatsmine-babynest.webp" },
+        { id: "wheat", brand: "Wheat", name: "Vinterjakke Mathilde", price: 649, img: "assets/babyriget/wheat-vinterjakke.webp" }
+      ];
+
+      const PRESETS = {
+        barsel: ["grimms", "mushie", "bibs"],
+        uld: ["joha-suit", "mikkline", "joha-hat"],
+        daab: ["babynest", "grimms", "mushie"]
+      };
+
+      let selected = PRESETS.barsel.slice();
+      const itemGrid = document.getElementById("itemGrid");
+      const slotEls = [document.getElementById("slot0"), document.getElementById("slot1"), document.getElementById("slot2")];
+      const shipBox = document.getElementById("shipBox");
+      const shipMsg = document.getElementById("shipMsg");
+      const shipPct = document.getElementById("shipPct");
+      const shipFill = document.getElementById("shipFill");
+      const sumTotal = document.getElementById("sumTotal");
+      const sumLabel = document.getElementById("sumLabel");
+      const slotBadge = document.getElementById("slotBadge");
+      const wrapBtn = document.getElementById("wrapBtn");
+      const wrapVeil = document.getElementById("wrapVeil");
+
+      function byId(id) { return CATALOG.find((x) => x.id === id); }
+
+      function render() {
+        // Update 3 slots inside the linen box
+        for (let i = 0; i < 3; i++) {
+          const el = slotEls[i];
+          const item = selected[i] ? byId(selected[i]) : null;
+          if (item) {
+            el.querySelector("img").src = item.img;
+            el.querySelector("img").alt = item.name;
+            el.classList.add("filled");
+          } else {
+            el.classList.remove("filled");
+          }
+        }
+
+        // Render picker cards
+        itemGrid.innerHTML = "";
+        CATALOG.forEach((item) => {
+          const isSel = selected.includes(item.id);
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "pick-card";
+          b.setAttribute("aria-pressed", isSel ? "true" : "false");
+          b.innerHTML =
+            '<img src="' + item.img + '" alt="" />' +
+            '<div><div class="pick-name">' + item.brand + " " + item.name + '</div><div class="pick-price">' + item.price + " kr.</div></div>";
+          b.addEventListener("click", () => {
+            if (isSel) {
+              selected = selected.filter((x) => x !== item.id);
+            } else {
+              if (selected.length >= 3) selected.shift();
+              selected.push(item.id);
+            }
+            document.querySelectorAll(".preset-btn").forEach((p) => p.setAttribute("aria-pressed", "false"));
+            render();
+          });
+          itemGrid.appendChild(b);
+        });
+
+        // Total & Free Shipping progress
+        const total = selected.reduce((acc, id) => acc + (byId(id)?.price || 0), 0);
+        const pct = Math.min(100, Math.round((total / FREE_SHIP) * 100));
+        shipFill.style.width = pct + "%";
+        shipPct.textContent = pct + "%";
+        if (total >= FREE_SHIP) {
+          shipBox.classList.add("unlocked");
+          shipMsg.textContent = "Fri fragt opnået (eller gratis afhentning i Holstebro)";
+        } else {
+          shipBox.classList.remove("unlocked");
+          shipMsg.textContent = "Mangler " + (FREE_SHIP - total) + " kr. til fri fragt";
+        }
+        slotBadge.textContent = selected.length + " / 3 valgt";
+        sumLabel.textContent = selected.length + (selected.length === 1 ? " vare" : " varer") + " + gratis høræske & kort";
+        sumTotal.textContent = total.toLocaleString("da-DK") + " kr.";
+        wrapBtn.disabled = selected.length === 0;
+      }
+
+      slotEls.forEach((el, idx) => {
+        el.addEventListener("click", () => {
+          if (selected[idx]) { selected.splice(idx, 1); render(); }
+        });
+      });
+
+      document.querySelectorAll(".preset-btn[data-preset]").forEach((b) => {
+        b.addEventListener("click", () => {
+          document.querySelectorAll(".preset-btn[data-preset]").forEach((x) => x.setAttribute("aria-pressed", "false"));
+          b.setAttribute("aria-pressed", "true");
+          selected = PRESETS[b.dataset.preset].slice();
+          wrapVeil.classList.remove("show");
+          render();
+        });
+      });
+
+      document.getElementById("cardInput").addEventListener("input", (e) => {
+        const val = e.target.value.trim();
+        document.getElementById("cardPreview").textContent = val ? "“" + val + "”" : "“Kærlig hilsen…”";
+      });
+
+      wrapBtn.addEventListener("click", () => {
+        const names = selected.map((id) => byId(id).brand + " " + byId(id).name).join(" · ");
+        const total = selected.reduce((acc, id) => acc + byId(id).price, 0);
+        document.getElementById("wrapSummary").textContent = names + " — samlet " + total.toLocaleString("da-DK") + " kr. inkl. håndpakket høræske.";
+        wrapVeil.classList.add("show");
+      });
+      document.getElementById("editAgainBtn").addEventListener("click", () => wrapVeil.classList.remove("show"));
+
+      render();
+    })();
+  </script>
+</body>
+</html>
