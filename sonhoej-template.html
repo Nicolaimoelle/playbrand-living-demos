@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SonHøj A/S · Tømrermester, Snedker &amp; Totalentreprise i Aars, Vesthimmerland</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F6F4EE;
+      --surface: #FFFFFF;
+      --surface-warm: #EFECE3;
+      --ink: #151412;
+      --muted: #666158;
+      --obsidian: #151412;
+      --brass: #B08D57;
+      --brass-soft: #D6BC8B;
+      --pine: #1F352C;
+      --line: rgba(21, 20, 18, 0.10);
+      --radius: 20px;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    /* 1. Compact Vesthimmerland Live Pulse Strip */
+    .pulse-bar {
+      background: var(--obsidian);
+      color: #F7F5F0;
+      font-size: 12px;
+      border-bottom: 1px solid rgba(214, 188, 139, 0.18);
+    }
+    .pulse-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 8px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .pulse-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: rgba(247, 245, 240, 0.88);
+    }
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #52C48A;
+      flex-shrink: 0;
+    }
+    .pulse-dot.closed { background: var(--brass-soft); }
+    .zip-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(214, 188, 139, 0.36);
+      color: var(--brass-soft);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .zip-drawer {
+      display: none;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 18px 12px;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .zip-drawer.open { display: flex; }
+    .zip-drawer input {
+      width: 112px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFF;
+      font-size: 12.5px;
+      outline: none;
+    }
+
+    /* 2. Sticky Architectural Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 45;
+      background: rgba(246, 244, 238, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 13px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .brand-mark {
+      background: var(--obsidian);
+      padding: 6px 11px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .brand-mark img {
+      height: 22px;
+      width: auto;
+      display: block;
+    }
+    .brand-sub {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 13px;
+    }
+    .nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .nav a:hover { color: var(--ink); }
+    .btn-call {
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: var(--obsidian);
+      color: #F7F5F0;
+      font-size: 12.5px;
+      font-weight: 500;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn-call:hover { background: #2D2A26; }
+
+    /* 3. Editorial Hero with Real SonHøj Craft Photo */
+    .hero {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 42px 18px 30px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 34px;
+      align-items: center;
+    }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--brass);
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(36px, 4.8vw, 56px);
+      font-weight: 500;
+      line-height: 1.04;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+    .hero-copy {
+      font-size: 15px;
+      color: var(--muted);
+      max-width: 520px;
+      margin-bottom: 22px;
+    }
+    .hero-ctas {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .btn-dark {
+      padding: 12px 19px;
+      border-radius: 999px;
+      background: var(--obsidian);
+      color: #F7F5F0;
+      font-size: 13.5px;
+      font-weight: 500;
+      text-decoration: none;
+    }
+    .btn-light {
+      padding: 12px 17px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 500;
+      text-decoration: none;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+    .stat-num {
+      font-family: var(--serif);
+      font-size: 27px;
+      font-weight: 600;
+      line-height: 1;
+    }
+    .stat-lbl {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .member-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .member-row img {
+      height: 26px;
+      width: auto;
+      opacity: 0.85;
+      filter: grayscale(15%);
+    }
+    .hero-photo {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      aspect-ratio: 4 / 3;
+      box-shadow: 0 24px 52px rgba(21, 20, 18, 0.10);
+    }
+    .hero-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .hero-cap {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      background: rgba(21, 20, 18, 0.82);
+      backdrop-filter: blur(10px);
+      color: #F7F5F0;
+      font-size: 11.5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    /* 4. THE CLIENT STUDIO (4 Customer Embeds in 1 Serene Tabbed Workspace) */
+    .section {
+      max-width: 1200px;
+      margin: 0 auto 56px;
+      padding: 0 18px;
+    }
+    .studio-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      padding: 26px;
+      box-shadow: 0 20px 48px rgba(21, 20, 18, 0.05);
+    }
+    .studio-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(28px, 3.2vw, 38px);
+      font-weight: 500;
+      line-height: 1.08;
+    }
+    .studio-tabs {
+      display: inline-flex;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .s-tab {
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .s-tab.active {
+      background: var(--obsidian);
+      color: #F7F5F0;
+    }
+    .pane { display: none; }
+    .pane.active { display: block; }
+
+    /* 5. Craft Proof: Before/After Slider + 3D Specular Real Cases */
+    .craft-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .ba-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      user-select: none;
+      touch-action: none;
+      box-shadow: 0 18px 42px rgba(21, 20, 18, 0.08);
+    }
+    .ba-wrap img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+    .ba-before { clip-path: inset(0 50% 0 0); }
+    .ba-line {
+      position: absolute;
+      top: 0; bottom: 0; left: 50%;
+      width: 2px;
+      background: var(--brass-soft);
+      pointer-events: none;
+    }
+    .ba-knob {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: var(--obsidian);
+      border: 2px solid var(--brass-soft);
+      color: var(--brass-soft);
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 600;
+      pointer-events: none;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.3);
+    }
+    .ba-tag {
+      position: absolute;
+      top: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: rgba(21, 20, 18, 0.8);
+      color: #F7F5F0;
+    }
+    .ba-tag.left { left: 12px; }
+    .ba-tag.right { right: 12px; }
+
+    .cases-mini {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .case-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+      transform-style: preserve-3d;
+    }
+    .case-card:hover {
+      box-shadow: 0 18px 34px rgba(21, 20, 18, 0.10);
+    }
+    .case-card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+    }
+    .case-body { padding: 12px 14px 14px; }
+    .case-kicker { font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brass); }
+    .case-title { font-family: var(--serif); font-size: 19px; font-weight: 600; line-height: 1.15; margin-top: 2px; }
+
+    /* 6. Privat & Erhverv Split */
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .pillar {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 26px;
+    }
+    .pillar h3 { font-family: var(--serif); font-size: 30px; font-weight: 500; margin-bottom: 8px; }
+    .pillar p { font-size: 14px; color: var(--muted); margin-bottom: 14px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; }
+    .tag {
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    /* 7. Two Real Named Testimonials */
+    .quotes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    .q-card {
+      background: var(--obsidian);
+      color: #F7F5F0;
+      border-radius: 22px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .q-text {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-style: italic;
+      line-height: 1.35;
+      color: #FFFDF8;
+    }
+    .q-author { font-size: 13.5px; font-weight: 600; color: var(--brass-soft); }
+    .q-role { font-size: 12px; color: rgba(247, 245, 240, 0.68); }
+
+    /* 8. Warranty & Care Passport Section */
+    .passport-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    footer {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 26px 18px 84px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    footer a { color: var(--ink); text-decoration: none; font-weight: 500; }
+
+    /* Ultra-slim mobile sticky action bar */
+    .mobile-bar {
+      display: none;
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      z-index: 50;
+      background: rgba(21, 20, 18, 0.94);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(214, 188, 139, 0.3);
+      border-radius: 999px;
+      padding: 6px;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
+    }
+    .mobile-bar a {
+      text-align: center;
+      padding: 10px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .m-call { color: #F7F5F0; }
+    .m-est { background: var(--brass); color: #151412; }
+
+    @media (max-width: 900px) {
+      .nav, .brand-sub { display: none; }
+      .hero, .craft-grid, .split, .quotes, .passport-grid { grid-template-columns: 1fr; }
+      .hero { padding: 24px 16px 22px; gap: 20px; }
+      .studio-card { padding: 16px; border-radius: 20px; }
+      .studio-tabs { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
+      .s-tab { text-align: center; padding: 9px 8px; }
+      .cases-mini { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .mobile-bar { display: grid; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .case-card { transition: none; transform: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- 1. Compact Live Danish Open & Vesthimmerland Postnummer Bar -->
+  <div class="pulse-bar">
+    <div class="pulse-inner">
+      <div class="pulse-status">
+        <span class="pulse-dot" id="pulseDot"></span>
+        <span id="pulseText">SonHøj A/S · Nygaardsvej 5, 9600 Aars · Man–Fre 08:00–16:00</span>
+      </div>
+      <button type="button" class="zip-btn" id="zipBtn">Tjek postnr. (Vesthimmerland)</button>
+    </div>
+    <div class="zip-drawer" id="zipDrawer">
+      <input type="text" id="zipIn" placeholder="F.eks. 9600" maxlength="4" aria-label="Postnummer" />
+      <span id="zipOut" style="color:#D6BC8B;">Indtast 4 cifre — vi dækker Aars, Farsø, Løgstør &amp; Aalestrup</span>
+    </div>
+  </div>
+
+  <!-- 2. Sticky Header -->
+  <header class="header">
+    <div class="header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark"><img src="assets/sonhoej/logo-white.png" alt="SonHøj A/S" /></span>
+        <span class="brand-sub">Vesthimmerland · Aars</span>
+      </a>
+      <nav class="nav" aria-label="Hovedmenu">
+        <a href="#studio">Pris &amp; Booking</a>
+        <a href="#cases">Cases &amp; Før/Efter</a>
+        <a href="#ydelser">Privat &amp; Erhverv</a>
+        <a href="#garanti">Garantipas</a>
+      </nav>
+      <a class="btn-call" href="tel:+4598622800">Ring 98 62 28 00</a>
+    </div>
+  </header>
+
+  <!-- 3. Editorial Hero -->
+  <section class="hero" id="top">
+    <div>
+      <div class="eyebrow">Din lokale tømrermester i Vesthimmerland</div>
+      <h1>Passion for godt håndværk og solide løsninger.</h1>
+      <p class="hero-copy">
+        Hos SonHøj A/S udfører vi alt inden for tømrer- og snedkerarbejde samt hoved- og totalentreprise. Få et vejledende overslag på 30 sekunder, send 2 fotos fra mobilen eller book en gratis besigtigelse.
+      </p>
+      <div class="hero-ctas">
+        <a class="btn-dark" href="#studio">Beregn pris på 30 sek.</a>
+        <a class="btn-light" href="#studio" id="jumpPhoto">Send 2 mobilfotos</a>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-num">30+</div>
+          <div class="stat-lbl">Års erfaring</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">100</div>
+          <div class="stat-lbl">Projekter / år</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">5</div>
+          <div class="stat-lbl">Dygtige svende</div>
+        </div>
+      </div>
+      <div class="member-row">
+        <span>Stolt medlem af:</span>
+        <img src="assets/sonhoej/badge-1.png" alt="Branchemedlemskab" />
+        <img src="assets/sonhoej/badge-2.png" alt="Byg Garanti" />
+      </div>
+    </div>
+    <div class="hero-photo">
+      <img src="assets/sonhoej/project-1.webp" alt="SonHøj A/S udført tømrer- og snedkerprojekt i Aars" />
+      <div class="hero-cap">Udført af SonHøj A/S · Vesthimmerland</div>
+    </div>
+  </section>
+
+  <!-- 4. THE CLIENT STUDIO (4 Customer Embeds in 1 Clean Tabbed Workspace) -->
+  <section class="section" id="studio">
+    <div class="studio-card">
+      <div class="studio-head">
+        <div>
+          <div class="eyebrow" style="margin-bottom:4px;">Hurtig start · Uden telefonkø</div>
+          <h2 class="section-title">Start dit projekt på 30 sekunder</h2>
+        </div>
+        <div class="studio-tabs" role="tablist">
+          <button type="button" class="s-tab active" data-pane="p-est">Prisoverslag</button>
+          <button type="button" class="s-tab" data-pane="p-photo">Send Fotos</button>
+          <button type="button" class="s-tab" data-pane="p-guide">Find Løsning</button>
+          <button type="button" class="s-tab" data-pane="p-book">Book Besigtigelse</button>
+        </div>
+      </div>
+
+      <div class="pane active" id="p-est"><div id="mountEst"></div></div>
+      <div class="pane" id="p-photo"><div id="mountPhoto"></div></div>
+      <div class="pane" id="p-guide"><div id="mountGuide"></div></div>
+      <div class="pane" id="p-book"><div id="mountBook"></div></div>
+    </div>
+  </section>
+
+  <!-- 5. Before/After Craft Slider + Real SonHøj 3D Tilt Cases -->
+  <section class="section" id="cases">
+    <div style="margin-bottom:20px;">
+      <div class="eyebrow">Dokumenteret håndværk · Aars &amp; omegn</div>
+      <h2 class="section-title">Før / Efter &amp; udvalgte projekter</h2>
+    </div>
+    <div class="craft-grid">
+      <div>
+        <div class="ba-wrap" id="baSlider">
+          <img src="assets/craft/kitchen-after.webp" alt="Efter komplet renovering" />
+          <img class="ba-before" id="baBefore" src="assets/craft/kitchen-before.webp" alt="Før renovering" />
+          <div class="ba-line" id="baLine"></div>
+          <div class="ba-knob" id="baKnob">&lt;&gt;</div>
+          <span class="ba-tag left">Før</span>
+          <span class="ba-tag right">Efter</span>
+        </div>
+        <p style="font-size:13px;color:var(--muted);margin-top:10px;">
+          Træk håndtaget fra side til side for at opleve forskellen i finish, linjer og snedkerdetaljer.
+        </p>
+      </div>
+
+      <div class="cases-mini">
+        <article class="case-card tilt">
+          <img src="assets/sonhoej/project-2.webp" alt="NordenLy 15 rækkehuse på Ryttervej i Aars" loading="lazy" />
+          <div class="case-body">
+            <div class="case-kicker">Totalentreprise · Aars</div>
+            <div class="case-title">NordenLy · 15 rækkehuse</div>
+          </div>
+        </article>
+        <article class="case-card tilt">
+          <img src="assets/sonhoej/project-3.webp" alt="Renovering af herskabelig villa i Aars" loading="lazy" />
+          <div class="case-body">
+            <div class="case-kicker">Privat · Aars</div>
+            <div class="case-title">Herskabelig villa</div>
+          </div>
+        </article>
+        <article class="case-card tilt">
+          <img src="assets/sonhoej/project-4.webp" alt="Tagarbejde og snedkerløsninger i Vesthimmerland" loading="lazy" />
+          <div class="case-body">
+            <div class="case-kicker">Tag &amp; Snedker</div>
+            <div class="case-title">Nyt tag &amp; beklædning</div>
+          </div>
+        </article>
+        <article class="case-card tilt">
+          <img src="assets/sonhoej/project-5.webp" alt="Erhvervsbyggeri og montage for CORE-emt i Aars" loading="lazy" />
+          <div class="case-body">
+            <div class="case-kicker">Erhverv · Aars</div>
+            <div class="case-title">CORE-emt Hovedsæde</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Privat & Erhverv -->
+  <section class="section" id="ydelser">
+    <div class="split">
+      <article class="pillar">
+        <div class="eyebrow">Privat</div>
+        <h3>Alt til dit hjem — fra idé til færdigt resultat</h3>
+        <p>Vi lytter til dine ønsker og skaber holdbare løsninger med ærlig rådgivning og fast tidsplan i hele Vesthimmerland.</p>
+        <div class="tags">
+          <span class="tag">Tagarbejde</span>
+          <span class="tag">Udskiftning af vinduer</span>
+          <span class="tag">Træterrasser</span>
+          <span class="tag">Snedkeropgaver</span>
+          <span class="tag">Generel renovering</span>
+          <span class="tag">Gulve &amp; montage</span>
+        </div>
+      </article>
+      <article class="pillar">
+        <div class="eyebrow">Erhverv &amp; Totalentreprise</div>
+        <h3>Én fast samarbejdspartner der holder aftaler</h3>
+        <p>Vi samarbejder med erhverv, boligselskaber og offentlige institutioner om både hoved- og totalentrepriser fra første spadestik.</p>
+        <div class="tags">
+          <span class="tag">Hovedentreprise</span>
+          <span class="tag">Totalentreprise</span>
+          <span class="tag">Nybyg &amp; rækkehuse</span>
+          <span class="tag">Erhvervsdomiciler</span>
+          <span class="tag">Byggeledelse</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 7. Real Named Client Reviews -->
+  <section class="section">
+    <div class="quotes">
+      <article class="q-card">
+        <div class="q-text">“Jeg har altid set både Kristoffer og Jan som nogle man kunne komme i mål med på projekterne. Altid på en god og ordentlig måde. De holder en aftale.”</div>
+        <div>
+          <div class="q-author">Jan Betzer Pedersen</div>
+          <div class="q-role">NordenLy Ejendomme · 15 rækkehuse på Ryttervej, Aars</div>
+        </div>
+      </article>
+      <article class="q-card">
+        <div class="q-text">“Super kompetente og imødekommende håndværkere, som leverer arbejde af højeste kvalitet. Vi føler os i trygge hænder hele vejen igennem.”</div>
+        <div>
+          <div class="q-author">Cecilie Bøvling</div>
+          <div class="q-role">Privat kunde · Renovering af herskabelig villa, Aars</div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 8. Digital Craftsmanship & Maintenance Passport -->
+  <section class="section" id="garanti">
+    <div class="passport-grid">
+      <div>
+        <div class="eyebrow">Tryghed efter aflevering</div>
+        <h2 class="section-title" style="margin-bottom:12px;">Hvert projekt følges af et digitalt vedligeholdelsespas.</h2>
+        <p style="font-size:14.5px;color:var(--muted);">
+          Når vi afleverer din nye terrasse, dit tag eller dine vinduer, får du en enkel kalenderpåmindelse på mobilen, så træværk og samlinger holder sig smukke i årtier.
+        </p>
+      </div>
+      <div id="mountPassport"></div>
+    </div>
+  </section>
+
+  <footer>
+    <div>SonHøj A/S · Nygaardsvej 5, 9600 Aars · Tlf. +45 98 62 28 00 · js@sonhoej.dk</div>
+    <div><a href="index.html">Play Brand Master Hub</a></div>
+  </footer>
+
+  <!-- Slim Mobile Sticky Action Bar -->
+  <div class="mobile-bar" aria-label="Hurtig kontakt">
+    <a class="m-call" href="tel:+4598622800">Ring 98 62 28 00</a>
+    <a class="m-est" href="#studio">Beregn pris (30s)</a>
+  </div>
+
+  <!-- Production Play Brand Shadow DOM Modules -->
+  <script src="assets/embeds/living-estimator.js"></script>
+  <script src="assets/embeds/living-photo-brief.js"></script>
+  <script src="assets/embeds/living-advisor.js"></script>
+  <script src="assets/embeds/living-booker.js"></script>
+  <script src="assets/embeds/living-passport.js"></script>
+  <script>
+    // 1. Real Danish Open-Status + Vesthimmerland Postnummer Checker
+    (function () {
+      try {
+        const parts = new Intl.DateTimeFormat('da-DK', {
+          timeZone: 'Europe/Copenhagen', weekday: 'short', hour: '2-digit', hour12: false
+        }).formatToParts(new Date());
+        const h = Number(parts.find((p) => p.type === 'hour')?.value || 10);
+        const wd = (parts.find((p) => p.type === 'weekday')?.value || 'man').toLowerCase();
+        const open = !wd.startsWith('lør') && !wd.startsWith('søn') && h >= 8 && h < 16;
+        if (!open) {
+          document.getElementById('pulseDot').classList.add('closed');
+          document.getElementById('pulseText').textContent = 'SonHøj A/S · Aars · Svarer fra kl. 08:00 (beregn pris 24/7)';
+        }
+      } catch {}
+
+      const zipBtn = document.getElementById('zipBtn');
+      const zipDrawer = document.getElementById('zipDrawer');
+      const zipIn = document.getElementById('zipIn');
+      const zipOut = document.getElementById('zipOut');
+      zipBtn.addEventListener('click', () => zipDrawer.classList.toggle('open'));
+      const zips = ['9600','9610','9620','9631','9632','9640','9670','9500','9530','9240'];
+      zipIn.addEventListener('input', () => {
+        const v = zipIn.value.replace(/\D/g, '');
+        if (v.length < 4) {
+          zipOut.textContent = 'Indtast 4 cifre — vi dækker Aars, Farsø, Løgstør & Aalestrup';
+          return;
+        }
+        zipOut.textContent = zips.includes(v) || (Number(v) >= 9200 && Number(v) <= 9699)
+          ? `Ja — SonHøj A/S dækker ${v} direkte fra Aars uden ekstra opstart.`
+          : `${v} ligger uden for Vesthimmerland — send en besked for særpris.`;
+      });
+    })();
+
+    // 2. Tabbed Client Studio Switcher
+    function activatePane(paneId) {
+      document.querySelectorAll('.s-tab').forEach((t) => t.classList.toggle('active', t.dataset.pane === paneId));
+      document.querySelectorAll('.pane').forEach((p) => p.classList.toggle('active', p.id === paneId));
+    }
+    document.querySelectorAll('.s-tab').forEach((t) => t.addEventListener('click', () => activatePane(t.dataset.pane)));
+    document.getElementById('jumpPhoto').addEventListener('click', () => activatePane('p-photo'));
+
+    // 3. Mount all 5 relevant Play Brand Shadow DOM Modules configured for SonHøj A/S
+    window.PlayBrandEstimator.mount(document.getElementById('mountEst'), {
+      trade: 'toemrer',
+      business: 'SonHøj A/S',
+      phone: '+45 98 62 28 00',
+      email: 'js@sonhoej.dk',
+      eyebrow: 'SonHøj A/S · Vejledende inkl. moms',
+      title: '30-sekunders prisoverslag',
+      jobs: [
+        { id: 'tag', name: 'Nyt tag / Tagarbejde', base: 38000, perUnit: 1650, days: '5–10 dage' },
+        { id: 'vinduer', name: 'Udskiftning af vinduer & døre', base: 8500, perUnit: 1150, days: '1–3 dage' },
+        { id: 'terrasse', name: 'Træterrasse & snedker', base: 6500, perUnit: 1180, days: '2–4 dage' },
+        { id: 'renovering', name: 'Renovering / Nye gulve', base: 9500, perUnit: 890, days: '2–5 dage' }
+      ]
+    });
+
+    window.PlayBrandPhotoBrief.mount(document.getElementById('mountPhoto'), {
+      preset: 'toemrer',
+      business: 'SonHøj A/S',
+      phone: '+45 98 62 28 00',
+      email: 'js@sonhoej.dk'
+    });
+
+    window.PlayBrandAdvisor.mount(document.getElementById('mountGuide'), {
+      preset: 'toemrer',
+      business: 'SonHøj A/S',
+      phone: '+45 98 62 28 00'
+    });
+
+    window.PlayBrandBooker.mount(document.getElementById('mountBook'), {
+      preset: 'klinik',
+      business: 'SonHøj A/S',
+      address: 'Nygaardsvej 5, 9600 Aars (eller på din adresse)',
+      phone: '+45 98 62 28 00',
+      eyebrow: 'Gratis & uforpligtende besigtigelse · Direkte i kalenderen',
+      title: 'Book besøg af Kristoffer eller Jan',
+      checklist: 'Gratis opmåling & sparring på din adresse i Vesthimmerland. Påmindelse gemmes i din kalender.',
+      services: [
+        { name: 'Besigtigelse · Tag eller vinduer', duration: 45, price: 'Gratis' },
+        { name: 'Opmåling · Terrasse / snedker / gulv', duration: 45, price: 'Gratis' },
+        { name: 'Møde · Hoved- eller totalentreprise (Erhverv)', duration: 60, price: 'Uforpligtende' },
+        { name: 'Telefonisk sparring (15 min)', duration: 15, price: 'Gratis' }
+      ],
+      slots: ['08:30', '10:00', '12:30', '14:00', '15:15']
+    });
+
+    window.PlayBrandPassport.mount(document.getElementById('mountPassport'), {
+      preset: 'toemrer',
+      business: 'SonHøj A/S',
+      phone: '+45 98 62 28 00'
+    });
+
+    // 4. Pixel-locked Before/After Craft Slider
+    (function () {
+      const wrap = document.getElementById('baSlider');
+      const before = document.getElementById('baBefore');
+      const line = document.getElementById('baLine');
+      const knob = document.getElementById('baKnob');
+      let drag = false;
+      const move = (x) => {
+        const r = wrap.getBoundingClientRect();
+        const p = Math.max(5, Math.min(95, ((x - r.left) / r.width) * 100));
+        before.style.clipPath = `inset(0 ${100 - p}% 0 0)`;
+        line.style.left = p + '%';
+        knob.style.left = p + '%';
+      };
+      wrap.addEventListener('pointerdown', (e) => { drag = true; wrap.setPointerCapture(e.pointerId); move(e.clientX); });
+      wrap.addEventListener('pointermove', (e) => { if (drag) move(e.clientX); });
+      wrap.addEventListener('pointerup', () => { drag = false; });
+    })();
+
+    // 5. Subtle 3D Specular Tilt on Real Case Cards
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.querySelectorAll('.tilt').forEach((card) => {
+        card.addEventListener('pointermove', (e) => {
+          const r = card.getBoundingClientRect();
+          const rx = (0.5 - (e.clientY - r.top) / r.height) * 6;
+          const ry = ((e.clientX - r.left) / r.width - 0.5) * 8;
+          card.style.transform = `perspective(700px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+        });
+        card.addEventListener('pointerleave', () => { card.style.transform = ''; });
+      });
+    }
+  </script>
+</body>
+</html>
