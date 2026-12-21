@@ -1,148 +1,802 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Play Brand × Nature's Root — Living Webshop Demos & Feedback</title>
-<style>
-  :root {
-    --bg: #05120C; --raised: #0B2217; --elev: #123322;
-    --lime: #E3F6A4; --gold: #E4C98A; --ivory: #F4F7F4;
-    --muted: #9CB6A5; --line: rgba(227,246,164,0.16);
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--ivory); font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif; }
-  .wrap { max-width: 520px; margin: 0 auto; padding: 20px 16px 56px; }
-  .kicker { font-size: 10px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); margin: 0; }
-  h1 { font-family: Georgia, serif; font-size: 26px; font-weight: 500; margin: 6px 0 8px; line-height: 1.2; }
-  .lead { font-size: 13px; line-height: 1.5; color: var(--muted); margin: 0 0 18px; }
-  .card {
-    background: linear-gradient(180deg, #0E291C 0%, #091C13 100%);
-    border: 1px solid var(--line); border-radius: 20px; padding: 16px; margin-bottom: 14px;
-  }
-  .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-  .card h2 { font-size: 16px; font-weight: 600; margin: 4px 0 4px; color: var(--ivory); }
-  .card p { font-size: 12.5px; line-height: 1.45; color: var(--muted); margin: 0; }
-  .actions { display: flex; gap: 8px; margin-top: 12px; }
-  .open-btn {
-    flex: 1; display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
-    border-radius: 12px; background: var(--lime); color: #05120C; font-size: 13px; font-weight: 700;
-    text-decoration: none;
-  }
-  .copy-btn {
-    min-height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg);
-    color: var(--ivory); font-size: 12px; font-weight: 600; padding: 0 13px; cursor: pointer;
-  }
-  .verdicts { display: flex; gap: 6px; margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.07); }
-  .vbtn {
-    flex: 1; min-height: 36px; border-radius: 10px; border: 1px solid var(--line);
-    background: var(--bg); color: var(--muted); font-size: 11.5px; font-weight: 600; cursor: pointer;
-  }
-  .vbtn.on { border-color: var(--lime); background: var(--elev); color: var(--lime); }
-  .box {
-    margin-top: 20px; border-radius: 22px; border: 1px solid rgba(228,201,138,0.4);
-    background: linear-gradient(180deg, #123322 0%, #081A11 100%); padding: 16px;
-  }
-  textarea {
-    width: 100%; margin-top: 10px; border-radius: 12px; border: 1px solid var(--line);
-    background: var(--bg); color: var(--ivory); padding: 10px 12px; font-size: 12.5px; font-family: inherit;
-  }
-  .share-btn {
-    margin-top: 10px; width: 100%; min-height: 46px; border-radius: 12px; border: 0;
-    background: var(--lime); color: #05120C; font-size: 13.5px; font-weight: 700; cursor: pointer;
-  }
-  .toast {
-    position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
-    background: var(--elev); border: 1px solid var(--lime); color: var(--lime);
-    padding: 9px 16px; border-radius: 999px; font-size: 12px; font-weight: 600; display: none; z-index: 99;
-  }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Play Brand · Master Directory Hub (All 8 Industries, 3D Engines &amp; Danish Pitches)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F7F5F0;
+      --surface: #FFFFFF;
+      --surface-warm: #EFECE4;
+      --ink: #151412;
+      --muted: #666158;
+      --brass: #B08D57;
+      --brass-soft: #D6BC8B;
+      --obsidian: #151412;
+      --line: rgba(21, 20, 18, 0.10);
+      --radius: 18px;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+    }
+
+    /* Sticky Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(247, 245, 240, 0.90);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .brand-mark {
+      font-family: var(--serif);
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .brand-tag {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--brass);
+      font-weight: 600;
+    }
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .filter-btn:hover {
+      border-color: rgba(21, 20, 18, 0.28);
+      color: var(--ink);
+    }
+    .filter-btn.active {
+      background: var(--obsidian);
+      border-color: var(--obsidian);
+      color: #F7F5F0;
+    }
+
+    /* Hero */
+    .hero {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 46px 20px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 28px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-left { max-width: 680px; }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--brass);
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(36px, 4.8vw, 56px);
+      font-weight: 500;
+      line-height: 1.04;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+    .hero-sub {
+      font-size: 15px;
+      color: var(--muted);
+      max-width: 580px;
+    }
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(110px, 1fr));
+      gap: 12px;
+    }
+    .metric {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .metric-val {
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 600;
+      line-height: 1;
+      color: var(--ink);
+    }
+    .metric-label {
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    /* Sections */
+    main {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 20px 20px 76px;
+    }
+    .hub-section {
+      margin-top: 40px;
+    }
+    .hub-section.hidden { display: none; }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .section-title {
+      font-family: var(--serif);
+      font-size: 30px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+    .section-note {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Card Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(176, 141, 87, 0.55);
+      box-shadow: 0 18px 36px rgba(21, 20, 18, 0.08);
+    }
+    .thumb {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background: var(--surface-warm);
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+    }
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .thumb.contain img {
+      object-fit: contain;
+      padding: 14px;
+      background: radial-gradient(circle at 50% 45%, #FAF8F3 0%, #ECE7DB 100%);
+    }
+    .card:hover .thumb img {
+      transform: scale(1.03);
+    }
+    .badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(21, 20, 18, 0.82);
+      backdrop-filter: blur(8px);
+      color: #F7F5F0;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+    .badge-brass {
+      background: rgba(176, 141, 87, 0.92);
+      color: #151412;
+    }
+    .card-body {
+      padding: 16px 16px 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .card-kicker {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--brass);
+      margin-bottom: 4px;
+    }
+    .card-title {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .card-desc {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 14px;
+      flex: 1;
+    }
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: auto;
+    }
+    .btn-open {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: var(--obsidian);
+      color: #F7F5F0;
+      font-size: 12.5px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background 0.2s ease;
+    }
+    .btn-open:hover { background: #2D2A26; }
+    .btn-sec {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .btn-sec:hover {
+      border-color: rgba(21, 20, 18, 0.3);
+      background: var(--surface);
+    }
+
+    /* Holstebro Trade Leads Shortlist */
+    .leads-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+    }
+    .lead-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .lead-rank {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--brass);
+    }
+    .lead-name {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.15;
+    }
+    .lead-meta {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.45;
+      flex: 1;
+    }
+    .lead-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 500;
+      color: #28463B;
+      background: #E9F1ED;
+      padding: 3px 9px;
+      border-radius: 999px;
+      align-self: flex-start;
+    }
+
+    footer {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 24px 20px 44px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 1120px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+      .leads-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .hero { padding: 28px 16px 22px; }
+      .hero-metrics { width: 100%; grid-template-columns: repeat(3, 1fr); }
+      .grid, .grid-3, .leads-grid { grid-template-columns: 1fr; }
+      .header-inner { padding: 12px 16px; }
+      main { padding: 12px 16px 56px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .card, .thumb img { transition: none; transform: none !important; }
+    }
+  </style>
 </head>
 <body>
-<div class="wrap">
-  <p class="kicker">Play Brand · Living Webshop Engine</p>
-  <h1>Try Our Living Webshop Demos</h1>
-  <p class="lead">
-    Tap any demo below to try it live on your phone or desktop using real Nature's Root products — then tap a quick verdict and send your honest feedback back to Nicolai.
-  </p>
+  <header class="header">
+    <div class="header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark">Play Brand</span>
+        <span class="brand-tag">Master Directory Hub</span>
+      </a>
+      <nav class="filter-bar" aria-label="Filter showcase categories">
+        <button type="button" class="filter-btn active" data-filter="all">All</button>
+        <button type="button" class="filter-btn" data-filter="masters">8 Global Masters</button>
+        <button type="button" class="filter-btn" data-filter="engines">Flagship 3D &amp; Engines</button>
+        <button type="button" class="filter-btn" data-filter="clients">Live Danish Pitches</button>
+        <button type="button" class="filter-btn" data-filter="leads">Holstebro Top 5 Trades</button>
+      </nav>
+    </div>
+  </header>
 
-  <div id="cards"></div>
-
-  <section class="box">
-    <p class="kicker">Send Feedback to Nicolai</p>
-    <h2 style="font-size:17px;margin:4px 0 4px;font-weight:600">What felt coolest — or needs work?</h2>
-    <p style="font-size:12px;color:var(--muted);margin:0">Your ratings above are included automatically. No login or account needed.</p>
-    <textarea id="note" rows="3" placeholder="Honest thoughts: which one would make you stay on a webshop longer?"></textarea>
-    <button class="share-btn" id="shareBtn">Share Feedback (WhatsApp / Copy)</button>
+  <section class="hero" id="top">
+    <div class="hero-left">
+      <div class="eyebrow">Bang &amp; Olufsen / Porsche Standard · DK · UK · US</div>
+      <h1>One directory for every live website, 3D engine, and client pitch.</h1>
+      <p class="hero-sub">
+        Zero login required. Open any of the 8 Global Master templates (with instant DK / UK / US switching), demonstrate our core 3D living embeds, or walk a local Danish business through their tailored live site.
+      </p>
+    </div>
+    <div class="hero-metrics">
+      <div class="metric">
+        <div class="metric-val">8</div>
+        <div class="metric-label">Global Masters</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val">4</div>
+        <div class="metric-label">3D &amp; Living Engines</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val">5</div>
+        <div class="metric-label">Holstebro Leads</div>
+      </div>
+    </div>
   </section>
-</div>
-<div id="toast" class="toast"></div>
 
-<script>
-const DEMOS = [
-  { id: "scrollstory", num: "3D", title: "Scroll-Driven 3D Ritual Assembly (Apple / Burger-Scroll Style)", file: "scroll-story.html", desc: "Scroll down to build a Nature's Root ritual step by step — glass rises, Organic Cacao pours, GoMush Lion's Mane & Matcha layer in, Cacao Nibs sprinkle, and it serves on a slate tray." },
-  { id: "storefront", num: "LIVE", title: "Real Nature's Root Storefront (Before vs After Layers)", file: "storefront.html", desc: "A realistic, high-craft Nature's Root website where you toggle Play Brand layers ON/OFF directly on the shop: Static 2D vs 30° Hero Orbit, Calm Side-Stream & Soothing Snowfall." },
-  { id: "ideas100", num: "100", title: "All 100 Nature's Root Living Webshop Ideas (10s Previews)", file: "100-ideas.html", desc: "Browse, search, and play a live 10-second Nature's Root preview for every single one of the 100 Dream-Case Scenarios, then export your top shortlist." },
-  { id: "seasons", num: "00", title: "12-Month Seasonal Themes (Easter, Black Friday, Birthday, Mother's & Father's Day)", file: "seasons.html", desc: "8 interactive Nature's Root seasonal spectacles: Fabergé Easter Egg Hatch, Black Friday Laser Vault, Birthday Gold Star Piñata, Mother's Day Blossom, Father's Day Safe, Summer, Halloween & Autumn." },
-  { id: "alchemist", num: "01", title: "Live Liquid Blend Alchemist (£/Cup Lab)", file: "alchemist.html", desc: "Pour real Nature's Root pouches into a live studio glass — watch the drink colour & waves transform, see Focus/Calm/Energy telemetry, and calculate annual café savings." },
-  { id: "orbit", num: "01", title: "30° Product Orbit + 8 Spatial Builds", file: "orbit.html", desc: "60fps tilted 3D product orbit with Centre Theme Hub, Helix Ribbon, 2.5D Parallax, Constellation Swirl, Scratch-Clear, 3D Coverflow, Gift-Box Halo & Magnetic Pairing." },
-  { id: "stream", num: "02", title: "Living Side-Stream Product Cascade", file: "stream.html", desc: "20 background-removed Nature's Root products flowing continuously down the right or left edge. Hover to enlarge 1.6× and tap to inspect pack sizes." },
-  { id: "gb", num: "03", title: "Great Britain Map: Santa + Valentine's Bow", file: "gb.html", desc: "Real Great Britain & Northern Ireland map with Santa + 4 galloping reindeer showering products by region, plus Valentine's pull-back Cupid bow." },
-  { id: "fireworks", num: "04", title: "New Year: Living Pouch Fireworks", file: "fireworks.html", desc: "A living Nature's Root pouch with eyes, hands & feet launches firework rockets that explode into real floating products across the page." },
-];
-const ratings = {};
-
-function toast(m) {
-  const t = document.getElementById("toast");
-  t.textContent = m; t.style.display = "block";
-  clearTimeout(window._t); window._t = setTimeout(() => t.style.display = "none", 2200);
-}
-
-function render() {
-  document.getElementById("cards").innerHTML = DEMOS.map(d => `
-    <article class="card">
-      <p class="kicker">Demo ${d.num}</p>
-      <h2>${d.title}</h2>
-      <p>${d.desc}</p>
-      <div class="actions">
-        <a class="open-btn" href="./${d.file}">Try Live Demo →</a>
-        <button class="copy-btn" data-copy="${d.file}">Copy Link</button>
+  <main>
+    <!-- SECTION 1: ALL 8 GLOBAL MASTER WEBSITES -->
+    <section class="hub-section" data-group="masters">
+      <div class="section-head">
+        <h2 class="section-title">All 8 Global Master Websites</h2>
+        <span class="section-note">Clone-ready for 4,000 Danish leads, then UK &amp; US · Built-in DK / UK / US switcher</span>
       </div>
-      <div class="verdicts">
-        ${[["love","Love it"],["polish","Needs polish"],["skip","Not useful"]].map(([k,lbl]) =>
-          `<button class="vbtn ${ratings[d.id]===k?'on':''}" data-id="${d.id}" data-v="${k}">${lbl}</button>`
-        ).join("")}
+      <div class="grid">
+        <article class="card">
+          <div class="thumb">
+            <img src="assets/craft/kitchen-after.webp" alt="Trades and Construction Master" loading="lazy" />
+            <span class="badge">Master 01</span>
+          </div>
+          <div class="card-body">
+            <div class="card-kicker">Trades &amp; Construction</div>
+            <h3 class="card-title">Tømrer, VVS &amp; Maler</h3>
+            <p class="card-desc">Pixel-locked Before / After kitchen renovation slider, 3D specular craft cards, and 30-second quote estimator.</p>
+            <div class="card-actions">
+              <a class="btn-open" href="craft-slider.html">Open Master 01</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb contain">
+            <img src="assets/masters/croissant.webp" alt="Bakery and Cafe Master" loading="lazy" />
+            <span class="badge">Master 02</span>
+          </div>
+          <div class="card-body">
+            <div class="card-kicker">Bakery &amp; Café</div>
+            <h3 class="card-title">Artisan Bakery &amp; Morning Box</h3>
+            <p class="card-desc">30-degree Pastry Orbit with tactile Morning Box Composer and instant click-and-collect checkout.</p>
+            <div class="card-actions">
+              <a class="btn-open" href="bakery-master.html">Open Master 02</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb">
+            <img src="assets/masters/salon-after.webp" alt="Hair Salon and Beauty Master" loading="lazy" />
+            <span class="badge">Master 03</span>
+          </div>
+          <div class="card-body">
+            <div class="card-kicker">Hair Salon &amp; Beauty</div>
+            <h3 class="card-title">Balayage &amp; Treatment Studio</h3>
+            <p class="card-desc">Brushed-brass Before / After hair transformation slider paired with a live Treatment Package Composer.</p>
+            <div class="card-actions">
+              <a class="btn-open" href="salon-master.html">Open Master 03</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb contain">
+            <img src="assets/babyriget/linen-box.webp" alt="Local Retail and Gift Box Master" loading="lazy" />
+            <span class="badge">Master 04</span>
+          </div>
+          <div class="card-body">
+            <div class="card-kicker">Local Retail &amp; Makers</div>
+            <h3 class="card-title">Tactile Gift Box Composer</h3>
+            <p class="card-desc">Photorealistic linen gift box builder with live free-shipping bar and multi-item Shopify / WooCommerce cart hook.</p>
+            <div class="card-actions">
+              <a class="btn-open" href="babyriget-giftbox.html">Open Master 04</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb">
+            <img src="assets/masters/auto-after.webp" alt="Auto Workshop and Detailing Master" loading="lazy" />
+            <span class="badge">Master 05</span>
+          </div>
+          <div class="card-body">
+            <div class="card-kicker">Auto Workshop &amp; Detailing</div>
+            <h3 class="card-title">Paint Correction &amp; Service</h3>
+            <p class="card-desc">Matte-obsidian Porsche-grade paint correction Before / After slider and Service Package Builder.</p>
+            <div class="card-actions">
+              <a class="btn-open" href="auto-master.html">Open Master 05</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb">
+            <img src="assets/masters/clinic-studio.webp" alt="Health, Dental and Physio Clinic Master" loading="lazy" />
+            <span class="badge">Master 06</span>
+          </div>
+          <div class="card-body">
+            <div class="card-kicker">Health, Dental &amp; Physio</div>
+            <h3 class="card-title">Nordic Care &amp; First-Visit Plan</h3>
+            <p class="card-desc">Calm Scandinavian clinic aesthetic with an interactive First-Visit Plan Composer and insurance clarity.</p>
+            <div class="card-actions">
+              <a class="btn-open" href="clinic-master.html">Open Master 06</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb">
+            <img src="assets/masters/villa-dusk.webp" alt="Real Estate and Architecture Master" loading="lazy" />
+            <span class="badge">Master 07</span>
+          </div>
+          <div class="card-body">
+            <div class="card-kicker">Real Estate &amp; Architecture</div>
+            <h3 class="card-title">Day / Dusk Villa Showcase</h3>
+            <p class="card-desc">Pixel-locked Daglys / Aftenstemning architectural slider with private viewing and valuation request.</p>
+            <div class="card-actions">
+              <a class="btn-open" href="realestate-master.html">Open Master 07</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb">
+            <img src="assets/masters/home-after.webp" alt="Home and Lifestyle Services Master" loading="lazy" />
+            <span class="badge">Master 08</span>
+          </div>
+          <div class="card-body">
+            <div class="card-kicker">Home &amp; Lifestyle Services</div>
+            <h3 class="card-title">Flat-Rate Home Service</h3>
+            <p class="card-desc">Before / After interior refresh slider with instant room-by-room flat-rate service package builder.</p>
+            <div class="card-actions">
+              <a class="btn-open" href="services-master.html">Open Master 08</a>
+            </div>
+          </div>
+        </article>
       </div>
-    </article>`).join("");
+    </section>
 
-  document.querySelectorAll("[data-copy]").forEach(b => b.onclick = async () => {
-    const u = new URL(b.dataset.copy, window.location.href).toString();
-    try { await navigator.clipboard.writeText(u); toast("Direct link copied!"); }
-    catch { toast(u); }
-  });
-  document.querySelectorAll(".vbtn").forEach(b => b.onclick = () => {
-    const { id, v } = b.dataset;
-    ratings[id] = ratings[id] === v ? null : v;
-    render();
-  });
-}
-render();
+    <!-- SECTION 2: LIVE DANISH CLIENT PITCHES -->
+    <section class="hub-section" data-group="clients">
+      <div class="section-head">
+        <h2 class="section-title">Live Danish &amp; Flagship Client Pitches</h2>
+        <span class="section-note">Real local businesses with real prices, addresses, and clinic / bakery / shop photos</span>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="thumb">
+            <img src="assets/tracy/tracy-hero.webp" alt="Chinese-Massage.dk v/ Duanhua Li (Tracy) in Tvis, Holstebro" loading="lazy" />
+            <span class="badge badge-brass">Holstebro · Live</span>
+          </div>
+          <div class="card-body">
+            <div class="card-kicker">Tvis, 7500 Holstebro · RAB</div>
+            <h3 class="card-title">Chinese-Massage.dk (Tracy)</h3>
+            <p class="card-desc">Full clinic website for Duanhua Li (Tracy) plus our new 3D Tactile Gavekort &amp; 10+1 Klippekort Composer.</p>
+            <div class="card-actions">
+              <a class="btn-open" href="https://quality-websites.nicolaimoelgaard.workers.dev/dk/chinese-massage/" target="_blank" rel="noopener">Open Full Site</a>
+              <a class="btn-sec" href="tracy-gavekort.html">Gavekort Add-on</a>
+            </div>
+          </div>
+        </article>
 
-document.getElementById("shareBtn").onclick = async () => {
-  const labels = { love: "Love it", polish: "Needs polish", skip: "Not useful" };
-  const lines = ["Play Brand Living Webshop Feedback:"];
-  DEMOS.forEach(d => {
-    if (ratings[d.id]) lines.push(`- ${d.title}: ${labels[ratings[d.id]]}`);
-  });
-  const note = document.getElementById("note").value.trim();
-  if (note) lines.push("", "Note: " + note);
-  const text = lines.join("\n");
-  if (navigator.share) {
-    try { await navigator.share({ title: "Play Brand Demo Feedback", text }); toast("Feedback shared!"); return; } catch {}
-  }
-  try { await navigator.clipboard.writeText(text); toast("Feedback copied — paste in WhatsApp or Messages!"); }
-  catch { alert(text); }
-};
-</script>
+        <article class="card">
+          <div class="thumb contain">
+            <img src="assets/noerregade/othello.webp" alt="Nørregades Bageri Farsø" loading="lazy" />
+            <span class="badge badge-brass">Farsø · 33 Products</span>
+          </div>
+          <div class="card-body">
+            <div class="card-kicker">Nørregade 66, 9640 Farsø</div>
+            <h3 class="card-title">Nørregades Bageri</h3>
+            <p class="card-desc">All 33 real pastries &amp; exact DKK prices, 30-degree Pastry Orbit, Festkage Builder, Lørdagslugen &amp; Side-Stream.</p>
+            <div class="card-actions">
+              <a class="btn-open" href="noerregades-bageri.html">Open Pitch Site</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb contain">
+            <img src="assets/babyriget/grimms-regnbue.webp" alt="BabyRiget Holstebro" loading="lazy" />
+            <span class="badge badge-brass">Holstebro · Retail</span>
+          </div>
+          <div class="card-body">
+            <div class="card-kicker">Nybovej 19, 7500 Holstebro</div>
+            <h3 class="card-title">BabyRiget Holstebro</h3>
+            <p class="card-desc">Surgical Living Storefront + Barselsgave Linen Box Composer with live 499 kr. free-shipping bar.</p>
+            <div class="card-actions">
+              <a class="btn-open" href="babyriget.html">Storefront</a>
+              <a class="btn-sec" href="babyriget-giftbox.html">Gift Box</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb">
+            <img src="assets/ritual-f2.webp" alt="Nature's Root UK Storefront" loading="lazy" />
+            <span class="badge">UK · 60 Products</span>
+          </div>
+          <div class="card-body">
+            <div class="card-kicker">naturesroot.co.uk</div>
+            <h3 class="card-title">Nature's Root Storefront</h3>
+            <p class="card-desc">Full 60-product transparent cutout catalog embedded into a calm luxury wellness storefront.</p>
+            <div class="card-actions">
+              <a class="btn-open" href="storefront.html">Open Storefront</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 3: CORE FLAGSHIP 3D & LIVING ENGINES -->
+    <section class="hub-section" data-group="engines">
+      <div class="section-head">
+        <h2 class="section-title">Flagship 3D &amp; Living Embed Engines</h2>
+        <span class="section-note">Drop-in Shadow DOM modules for Shopify, WooCommerce &amp; custom sites</span>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="thumb">
+            <img src="assets/ritual-f4.webp" alt="30-Degree Architectural Product Orbit" loading="lazy" />
+            <span class="badge">Flagship 01</span>
+          </div>
+          <div class="card-body">
+            <div class="card-kicker">living-orbit.js · 15.3 KB</div>
+            <h3 class="card-title">30-Degree Product Orbit</h3>
+            <p class="card-desc">60 real cutouts in a tilted 3D museum carousel with brass detent, live search, 360-degree loupe &amp; bag drawer.</p>
+            <div class="card-actions">
+              <a class="btn-open" href="orbit.html?v=4">Launch Orbit</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb">
+            <img src="assets/ritual-f-matcha.webp" alt="Calm Living Side-Stream" loading="lazy" />
+            <span class="badge">Flagship 02</span>
+          </div>
+          <div class="card-body">
+            <div class="card-kicker">living-stream.js · 12.4 KB</div>
+            <h3 class="card-title">Calm Living Side-Stream</h3>
+            <p class="card-desc">Continuous right-edge product rail with depth-wave scaling, wheel/touch drag, hover card &amp; mobile collapse.</p>
+            <div class="card-actions">
+              <a class="btn-open" href="stream.html?v=4">Launch Stream</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb">
+            <img src="assets/ritual-f-crema.webp" alt="Cinema-Smooth Scroll Stage" loading="lazy" />
+            <span class="badge">Flagship 03</span>
+          </div>
+          <div class="card-body">
+            <div class="card-kicker">60fps Inertial Damping</div>
+            <h3 class="card-title">Cinema Scroll Stage</h3>
+            <p class="card-desc">Scroll-driven ritual assembly with 7 studio frames, choreographed pouches, brass stirring spoon &amp; Auto-play.</p>
+            <div class="card-actions">
+              <a class="btn-open" href="scroll-story.html?v=4">Launch Stage</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb">
+            <img src="assets/studio-stage.webp" alt="True 3D WebGL PBR Stage" loading="lazy" />
+            <span class="badge">Flagship 04</span>
+          </div>
+          <div class="card-body">
+            <div class="card-kicker">Three.js HDRI Studio PBR</div>
+            <h3 class="card-title">True 3D WebGL Stage</h3>
+            <p class="card-desc">Real-time 3D sculpted objects (GRIMMS Rainbow, Mushie Tower, Brass Jar) with 360 spin &amp; Explode 3D.</p>
+            <div class="card-actions">
+              <a class="btn-open" href="studio-3d-stage.html">Launch 3D Stage</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 4: TOP 5 HOLSTEBRO TRADE LEADS -->
+    <section class="hub-section" data-group="leads">
+      <div class="section-head">
+        <h2 class="section-title">Top 5 Holstebro Trade Leads (7500)</h2>
+        <span class="section-note">Local tømrere &amp; VVS without a modern website · Robinson-listen flagged leads excluded</span>
+      </div>
+      <div class="leads-grid">
+        <article class="lead-card">
+          <div class="lead-rank">Lead 01 · Tømrer</div>
+          <div class="lead-name">Thomas Brødbæk</div>
+          <div class="lead-meta">
+            Kyllinghusvej 1, 7500 Holstebro<br />
+            CVR: 27199143 · Active since 2003<br />
+            Listed only on Håndværker.dk
+          </div>
+          <span class="lead-tag">No modern website</span>
+          <a class="btn-sec" href="craft-slider.html">Preview Pitch Template</a>
+        </article>
+
+        <article class="lead-card">
+          <div class="lead-rank">Lead 02 · Blik &amp; VVS</div>
+          <div class="lead-name">Gert Flæng VVS</div>
+          <div class="lead-meta">
+            Idomvej 72, 7500 Holstebro<br />
+            Tlf: 97 42 31 69 · CVR: 79312517<br />
+            Listed only on CVRbase
+          </div>
+          <span class="lead-tag">No modern website</span>
+          <a class="btn-sec" href="craft-slider.html">Preview Pitch Template</a>
+        </article>
+
+        <article class="lead-card">
+          <div class="lead-rank">Lead 03 · Tømrer</div>
+          <div class="lead-name">Ulnits Tømrer Service</div>
+          <div class="lead-meta">
+            7500 Holstebro<br />
+            Tømrer &amp; Snedker<br />
+            Listed only on De Gule Sider
+          </div>
+          <span class="lead-tag">No modern website</span>
+          <a class="btn-sec" href="craft-slider.html">Preview Pitch Template</a>
+        </article>
+
+        <article class="lead-card">
+          <div class="lead-rank">Lead 04 · Tømrer</div>
+          <div class="lead-name">Tømrerfirmaet Kurt Jensen</div>
+          <div class="lead-meta">
+            7500 Holstebro<br />
+            Tømrer &amp; Bygningssnedker<br />
+            Listed only on De Gule Sider
+          </div>
+          <span class="lead-tag">No modern website</span>
+          <a class="btn-sec" href="craft-slider.html">Preview Pitch Template</a>
+        </article>
+
+        <article class="lead-card">
+          <div class="lead-rank">Lead 05 · Tømrer &amp; Fuge</div>
+          <div class="lead-name">Gert Laursen ApS</div>
+          <div class="lead-meta">
+            7500 Holstebro<br />
+            Tømrer og Fugemand<br />
+            Listed only on VORES Holstebro
+          </div>
+          <span class="lead-tag">No modern website</span>
+          <a class="btn-sec" href="craft-slider.html">Preview Pitch Template</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>Play Brand · Modular 3D &amp; Living Web Platform (DK / UK / US)</div>
+    <div>Zero login · Hosted on GitHub Pages · Ready for client demos</div>
+  </footer>
+
+  <script>
+    const buttons = document.querySelectorAll('.filter-btn');
+    const sections = document.querySelectorAll('.hub-section');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        buttons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        sections.forEach((sec) => {
+          sec.classList.toggle('hidden', filter !== 'all' && sec.dataset.group !== filter);
+        });
+      });
+    });
+  </script>
 </body>
 </html>
