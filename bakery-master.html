@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Master 02 · Bakery &amp; Café (30° Pastry Orbit + Morning Box Composer) × Play Brand</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F8F4ED;
+      --bg-raised: #FFFFFF;
+      --surface: #EFE7DA;
+      --stage-bg: radial-gradient(ellipse 68% 58% at 50% 48%, #FFFFFF 0%, #F4ECE0 60%, #E9DFCE 100%);
+      --ink: #241C16;
+      --ink-muted: #5F5246;
+      --ink-soft: #8D7E70;
+      --accent: #A77544;
+      --line: rgba(36, 28, 22, 0.10);
+      --line-strong: rgba(36, 28, 22, 0.22);
+      --font-serif: "Newsreader", Georgia, serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { min-height: 100%; background: var(--bg); color: var(--ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+
+    .trust-bar { background: #241C16; color: #F5EDE1; font-size: 11px; text-align: center; padding: 8px 14px; letter-spacing: 0.04em; }
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px clamp(14px, 4vw, 48px);
+      background: rgba(248, 244, 237, 0.90); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: baseline; gap: 10px; text-decoration: none; color: var(--ink); }
+    .brand-name { font-family: var(--font-serif); font-size: 22px; font-weight: 500; }
+    .brand-tag { font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); display: none; }
+    @media (min-width: 720px) { .brand-tag { display: inline; } }
+
+    .loc-switch { display: inline-flex; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 2px; }
+    .loc-btn { border: 0; background: transparent; color: var(--ink-muted); font-size: 11px; font-weight: 600; padding: 5px 10px; border-radius: 999px; cursor: pointer; }
+    .loc-btn[aria-pressed="true"] { background: var(--bg-raised); color: var(--ink); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+
+    .shell { max-width: 1300px; margin: 0 auto; padding: 22px clamp(14px, 4vw, 48px) 64px; }
+    .hero-grid { display: grid; grid-template-columns: 1fr; gap: 24px; align-items: center; padding-bottom: 44px; border-bottom: 1px solid var(--line); }
+    @media (min-width: 960px) { .hero-grid { grid-template-columns: minmax(0, 1.25fr) minmax(340px, 0.75fr); gap: 44px; } }
+
+    /* 30-Degree Studio Bakery Orbit */
+    .stage {
+      position: relative; width: 100%; aspect-ratio: 4/3.2; max-height: 520px;
+      border-radius: 26px; background: var(--stage-bg); border: 1px solid var(--line);
+      overflow: hidden; touch-action: none; user-select: none; cursor: grab;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.85), 0 24px 60px rgba(36,28,22,0.07);
+    }
+    .stage:active { cursor: grabbing; }
+    .ring { position: absolute; left: 50%; top: 58%; width: 78%; height: 39%; transform: translate(-50%,-50%); border-radius: 50%; border: 1px solid rgba(167,117,68,0.28); pointer-events: none; }
+    .detent { position: absolute; left: 50%; bottom: -5px; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px #FFF; }
+    .hub { position: absolute; left: 50%; top: 18px; transform: translateX(-50%); text-align: center; pointer-events: none; z-index: 4; }
+    .hub-ey { font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 2px; }
+    .hub-ti { font-family: var(--font-serif); font-size: 18px; opacity: 0.78; }
+
+    .orbit-layer { position: absolute; inset: 0; pointer-events: none; z-index: 5; }
+    .slot {
+      position: absolute; left: 50%; top: 54%; width: clamp(118px, 20vw, 190px); height: clamp(118px, 20vw, 190px);
+      margin-left: calc(clamp(118px, 20vw, 190px) / -2); margin-top: calc(clamp(118px, 20vw, 190px) / -2);
+      border: 0; background: none; padding: 0; cursor: pointer; pointer-events: auto;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; will-change: transform, opacity;
+    }
+    .slot img { width: 86%; height: 82%; object-fit: contain; pointer-events: none; }
+    .sh { width: 58%; height: 12px; margin-top: -6px; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(36,28,22,0.28) 0%, transparent 76%); filter: blur(4px); }
+
+    .hud { position: absolute; left: 16px; right: 16px; bottom: 14px; z-index: 20; display: flex; justify-content: space-between; align-items: center; pointer-events: none; }
+    .hud-pill { font-size: 11px; padding: 5px 12px; border-radius: 999px; background: rgba(255,255,255,0.88); border: 1px solid var(--line); color: var(--ink-muted); pointer-events: auto; }
+    .arr { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line-strong); background: rgba(255,255,255,0.9); color: var(--ink); cursor: pointer; pointer-events: auto; }
+
+    .eyebrow { font-size: 10.5px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+    .p-title { font-family: var(--font-serif); font-size: clamp(28px, 3.4vw, 42px); font-weight: 400; line-height: 1.08; margin-bottom: 10px; }
+    .p-note { font-size: 14.5px; line-height: 1.6; color: var(--ink-muted); margin-bottom: 18px; }
+    .p-price { font-family: var(--font-serif); font-size: 28px; font-weight: 500; margin-bottom: 14px; }
+
+    /* Tactile Morning Box Composer */
+    .box-panel {
+      background: var(--bg-raised); border: 1px solid var(--line); border-radius: 22px; padding: 20px;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .box-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
+    .pick {
+      border: 1px solid var(--line); background: var(--bg); border-radius: 14px; padding: 10px;
+      display: flex; align-items: center; gap: 10px; cursor: pointer; text-align: left;
+    }
+    .pick:hover { border-color: var(--line-strong); }
+    .pick img { width: 44px; height: 44px; object-fit: contain; flex-shrink: 0; }
+    .pick-name { font-family: var(--font-serif); font-size: 14.5px; line-height: 1.15; }
+    .pick-meta { font-size: 11px; color: var(--ink-muted); margin-top: 2px; }
+
+    .box-summary { display: flex; justify-content: space-between; align-items: center; padding-top: 8px; border-top: 1px solid var(--line); }
+    .btn-primary { width: 100%; border: 0; background: var(--ink); color: #F8F4ED; font-size: 13.5px; font-weight: 500; padding: 14px 20px; border-radius: 999px; cursor: pointer; }
+
+    .toast {
+      position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 16px);
+      background: var(--ink); color: #F8F4ED; font-size: 12.5px; padding: 10px 18px; border-radius: 999px;
+      opacity: 0; pointer-events: none; transition: opacity 220ms ease, transform 220ms ease; z-index: 90;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 11.5px; color: var(--ink-soft); }
+    footer a { color: var(--ink-muted); text-decoration: none; margin-left: 14px; }
+  </style>
+</head>
+<body>
+  <div class="trust-bar" id="trustBar">Friskbagt surdej fra kl. 06:30 · Økologisk mel fra lokale møller · Bestil morgenboks uden kø</div>
+
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-name" id="brandName">Korn &amp; Surdej</span>
+      <span class="brand-tag">Master 02 · Bakery &amp; Café</span>
+    </a>
+    <div class="loc-switch" role="group" aria-label="Country preset">
+      <button class="loc-btn" data-loc="dk" aria-pressed="true">DK</button>
+      <button class="loc-btn" data-loc="uk" aria-pressed="false">UK</button>
+      <button class="loc-btn" data-loc="us" aria-pressed="false">US</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero-grid">
+      <div class="stage" id="stage" aria-label="30-degree bakery orbit">
+        <div class="ring"><div class="detent"></div></div>
+        <div class="hub">
+          <div class="hub-ey" id="hubEy">DAGENS BAGVÆRK</div>
+          <div class="hub-ti" id="hubTi">Drej &amp; udforsk</div>
+        </div>
+        <div class="orbit-layer" id="orbitLayer"></div>
+        <div class="hud">
+          <span class="hud-pill" id="hudCnt">01 / 04</span>
+          <div style="display:flex;gap:6px">
+            <button class="arr" id="prevBtn" type="button" aria-label="Previous">&#8592;</button>
+            <button class="arr" id="nextBtn" type="button" aria-label="Next">&#8594;</button>
+          </div>
+        </div>
+      </div>
+
+      <aside>
+        <div class="eyebrow" id="pCat">SIGNATUR BAGVÆRK</div>
+        <h1 class="p-title" id="pTitle">Kardemommesnurre</h1>
+        <p class="p-note" id="pNote"></p>
+        <div class="p-price" id="pPrice">34 kr.</div>
+
+        <div class="box-panel">
+          <div style="display:flex;justify-content:space-between;align-items:baseline">
+            <span class="eyebrow" style="margin:0" id="boxTitle">Sammensæt din Morgenboks</span>
+            <span style="font-size:11.5px;color:var(--ink-soft)" id="boxCount">2 stk. valgt</span>
+          </div>
+          <div class="box-grid" id="boxGrid"></div>
+          <div class="box-summary">
+            <span style="font-size:12px;color:var(--ink-muted)" id="boxSub">Klar til afhentning i morgen kl. 07:30</span>
+            <span style="font-family:var(--font-serif);font-size:24px;font-weight:500" id="boxTotal">82 kr.</span>
+          </div>
+          <button class="btn-primary" id="orderBtn" type="button">Bestil boks til afhentning</button>
+        </div>
+      </aside>
+    </section>
+
+    <footer>
+      <span>Play Brand Master 02 (Bakery &amp; Café) — 30° Orbit + Tactile Box Composer · Ready for DK, UK &amp; US leads.</span>
+      <div>
+        <a href="salon-master.html">Master 03 · Hair Salon</a>
+        <a href="auto-master.html">Master 05 · Auto Detailing</a>
+        <a href="craft-slider.html">Master 01 · Trades</a>
+      </div>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    (function () {
+      const LOC = {
+        dk: {
+          trust: "Friskbagt surdej fra kl. 06:30 · Økologisk mel fra lokale møller · Bestil morgenboks uden kø",
+          brand: "Korn & Surdej", hubEy: "DAGENS BAGVÆRK", hubTi: "Drej & udforsk",
+          boxTitle: "Sammensæt din Morgenboks", boxSub: "Klar til afhentning uden kø kl. 07:30", cta: "Bestil boks til afhentning",
+          toast: "Morgenboks reserveret — afhentes varm ved disken (Demo)",
+          fmt: (v) => v + " kr.",
+          items: [
+            { id: "cardamom", cat: "Signatur", name: "Kardemommesnurre", note: "Langtidshævet smørdej med friskstødt grøn kardemomme og perlesukker.", price: 34, img: "assets/masters/cardamom.webp" },
+            { id: "sourdough", cat: "Surdej", name: "Økologisk Ølandshvede", note: "36 timers koldhævning i stenovn — sprød karamelliseret skorpe og saftig krumme.", price: 48, img: "assets/masters/sourdough.webp" },
+            { id: "croissant", cat: "Wienerbrød", name: "Smørbagt Croissant", note: "27 sprøde lag rullet med syrnet dansk gårdsmør, bagt hver morgen kl. 06:00.", price: 32, img: "assets/masters/croissant.webp" },
+            { id: "latte", cat: "Kaffebar", name: "Havre Cappuccino", note: "Friskristede specialbønner og silkeblød mikroskum i hånddrejet stentøj.", price: 44, img: "assets/masters/latte.webp" }
+          ]
+        },
+        uk: {
+          trust: "Fresh sourdough from 06:30 · Stoneground organic flour · Skip the morning queue with Click & Collect",
+          brand: "Hearth & Crumb", hubEy: "MORNING BAKE", hubTi: "Spin to explore",
+          boxTitle: "Build Your Morning Box", boxSub: "Ready for Click & Collect at 07:30", cta: "Reserve Morning Box",
+          toast: "Morning box reserved — ready warm at the counter (Demo)",
+          fmt: (v) => "£" + v.toFixed(2),
+          items: [
+            { id: "cardamom", cat: "Signature", name: "Cardamom Knot", note: "Slow-fermented brioche folded with freshly ground green cardamom and pearl sugar.", price: 3.80, img: "assets/masters/cardamom.webp" },
+            { id: "sourdough", cat: "Sourdough", name: "Country Boule Loaf", note: "36-hour cold fermentation baked on stone for a blistered crust and open crumb.", price: 5.50, img: "assets/masters/sourdough.webp" },
+            { id: "croissant", cat: "Viennoiserie", name: "Cultured Butter Croissant", note: "27 laminated honeycomb layers made with West Country cultured butter.", price: 3.50, img: "assets/masters/croissant.webp" },
+            { id: "latte", cat: "Coffee Bar", name: "Oat Flat White", note: "Single-origin espresso poured with velvety steamed oat milk.", price: 3.90, img: "assets/masters/latte.webp" }
+          ]
+        },
+        us: {
+          trust: "Baked fresh from 6:30 AM · Organic heritage grains · Order ahead & skip the line",
+          brand: "Hearth & Grain", hubEy: "DAILY BAKE", hubTi: "Spin to explore",
+          boxTitle: "Build Your Pastry Box", boxSub: "Ready for same-day local pickup", cta: "Order Pickup Box",
+          toast: "Pastry box reserved for express pickup (Demo)",
+          fmt: (v) => "$" + v.toFixed(2),
+          items: [
+            { id: "cardamom", cat: "Signature", name: "Nordic Cardamom Bun", note: "Slow-risen butter dough braided with freshly cracked cardamom and pearl sugar.", price: 5.25, img: "assets/masters/cardamom.webp" },
+            { id: "sourdough", cat: "Sourdough", name: "Heritage Country Boule", note: "36-hour naturally leavened sourdough baked in a hearth deck oven.", price: 8.50, img: "assets/masters/sourdough.webp" },
+            { id: "croissant", cat: "Pastry", name: "Butter Croissant", note: "Crisp, flaky laminated pastry baked golden every morning.", price: 4.75, img: "assets/masters/croissant.webp" },
+            { id: "latte", cat: "Espresso", name: "Oat Cappuccino", note: "Small-batch espresso topped with microfoam.", price: 5.50, img: "assets/masters/latte.webp" }
+          ]
+        }
+      };
+
+      let curLoc = "dk";
+      let counts = { cardamom: 1, sourdough: 1, croissant: 0, latte: 0 };
+      let pos = 0, targetPos = 0, vel = 0, dragging = false, dragX = 0, dragPos = 0, lastX = 0, lastT = 0, lastFront = -1, hovering = false;
+
+      const stage = document.getElementById("stage");
+      const orbitLayer = document.getElementById("orbitLayer");
+      const boxGrid = document.getElementById("boxGrid");
+      const toast = document.getElementById("toast");
+
+      const slots = [];
+      for (let i = 0; i < 4; i++) {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "slot";
+        const im = document.createElement("img");
+        const sh = document.createElement("div"); sh.className = "sh";
+        b.appendChild(im); b.appendChild(sh);
+        b.addEventListener("click", () => { targetPos = i; vel = 0; });
+        orbitLayer.appendChild(b);
+        slots.push({ el: b, img: im });
+      }
+
+      function mod(n, m) { return ((n % m) + m) % m; }
+
+      function renderBox() {
+        const L = LOC[curLoc];
+        boxGrid.innerHTML = "";
+        let total = 0, qty = 0;
+        L.items.forEach((it) => {
+          const c = counts[it.id] || 0;
+          total += c * it.price; qty += c;
+          const b = document.createElement("button");
+          b.type = "button"; b.className = "pick";
+          b.style.borderColor = c > 0 ? "var(--ink)" : "";
+          b.innerHTML = '<img src="' + it.img + '" alt="" /><div><div class="pick-name">' + it.name + '</div><div class="pick-meta">' + L.fmt(it.price) + (c > 0 ? " · <strong>" + c + "×</strong>" : " · +") + "</div></div>";
+          b.addEventListener("click", () => { counts[it.id] = (counts[it.id] || 0) >= 3 ? 0 : (counts[it.id] || 0) + 1; renderBox(); });
+          boxGrid.appendChild(b);
+        });
+        document.getElementById("boxCount").textContent = qty + (curLoc === "dk" ? " stk. valgt" : " selected");
+        document.getElementById("boxTotal").textContent = L.fmt(total);
+      }
+
+      function updateLocale(loc) {
+        curLoc = loc;
+        const L = LOC[loc];
+        document.getElementById("trustBar").textContent = L.trust;
+        document.getElementById("brandName").textContent = L.brand;
+        document.getElementById("hubEy").textContent = L.hubEy;
+        document.getElementById("hubTi").textContent = L.hubTi;
+        document.getElementById("boxTitle").textContent = L.boxTitle;
+        document.getElementById("boxSub").textContent = L.boxSub;
+        document.getElementById("orderBtn").textContent = L.cta;
+        L.items.forEach((it, i) => { slots[i].img.src = it.img; slots[i].img.alt = it.name; });
+        lastFront = -1;
+        renderBox();
+      }
+
+      function tick() {
+        if (!document.hidden) {
+          if (!dragging) {
+            if (Math.abs(vel) > 0.002) { pos += vel; vel *= 0.92; targetPos = Math.round(pos + vel * 4); }
+            else if (!hovering) { pos += 0.0024; targetPos = Math.round(pos); }
+            else { const df = targetPos - pos; pos += df * 0.14; if (Math.abs(df) < 0.001) pos = targetPos; }
+          }
+          const L = LOC[curLoc];
+          const r = stage.getBoundingClientRect();
+          const rx = Math.min(r.width * 0.36, 280), ry = rx * 0.5;
+          const front = mod(Math.round(pos), 4);
+          if (front !== lastFront) {
+            lastFront = front;
+            const it = L.items[front];
+            document.getElementById("pCat").textContent = it.cat;
+            document.getElementById("pTitle").textContent = it.name;
+            document.getElementById("pNote").textContent = it.note;
+            document.getElementById("pPrice").textContent = L.fmt(it.price);
+            document.getElementById("hudCnt").textContent = "0" + (front + 1) + " / 04";
+          }
+          for (let i = 0; i < 4; i++) {
+            const a = ((i - pos) / 4) * Math.PI * 2;
+            const sa = Math.sin(a), ca = Math.cos(a), dep = (ca + 1) * 0.5;
+            const x = sa * rx, y = ca * ry * 0.78 - (1 - dep) * 14, sc = 0.60 + dep * 0.54;
+            slots[i].el.style.zIndex = String(Math.round(dep * 100) + 10);
+            slots[i].el.style.opacity = (0.42 + dep * 0.58).toFixed(3);
+            slots[i].el.style.filter = dep < 0.45 ? "blur(" + ((0.45 - dep) * 3).toFixed(1) + "px)" : "none";
+            slots[i].el.style.transform = "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0) scale(" + sc.toFixed(3) + ")";
+          }
+        }
+        requestAnimationFrame(tick);
+      }
+
+      stage.addEventListener("pointerenter", () => { hovering = true; });
+      stage.addEventListener("pointerleave", () => { hovering = false; });
+      stage.addEventListener("pointerdown", (e) => {
+        if (e.target.closest(".hud")) return;
+        dragging = true; vel = 0; dragX = e.clientX; dragPos = pos; lastX = e.clientX; lastT = performance.now();
+        stage.setPointerCapture(e.pointerId);
+      });
+      stage.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        const sens = Math.max(110, stage.clientWidth * 0.28);
+        pos = dragPos - (e.clientX - dragX) / sens; targetPos = Math.round(pos);
+        const now = performance.now(), dt = Math.max(8, now - lastT);
+        vel = -((e.clientX - lastX) / sens) * (16 / dt); lastX = e.clientX; lastT = now;
+      });
+      const up = () => { if (!dragging) return; dragging = false; targetPos = Math.round(pos + vel * 4); };
+      stage.addEventListener("pointerup", up); stage.addEventListener("pointercancel", up);
+      document.getElementById("prevBtn").addEventListener("click", () => { hovering = true; targetPos = Math.round(targetPos) - 1; vel = 0; });
+      document.getElementById("nextBtn").addEventListener("click", () => { hovering = true; targetPos = Math.round(targetPos) + 1; vel = 0; });
+
+      document.querySelectorAll(".loc-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          document.querySelectorAll(".loc-btn").forEach((x) => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+          updateLocale(b.dataset.loc);
+        });
+      });
+
+      document.getElementById("orderBtn").addEventListener("click", () => {
+        toast.textContent = LOC[curLoc].toast;
+        toast.classList.add("show");
+        clearTimeout(tick._t);
+        tick._t = setTimeout(() => toast.classList.remove("show"), 2500);
+      });
+
+      updateLocale("dk");
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>

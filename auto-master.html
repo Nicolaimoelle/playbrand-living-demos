@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Master 05 · Auto Workshop &amp; Detailing (Før/Efter Paint Slider + Service Builder) × Play Brand</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0E1011;
+      --bg-raised: #16191B;
+      --surface: #1F2427;
+      --ink: #F2F0EC;
+      --ink-muted: #A4ABB0;
+      --ink-soft: #70787E;
+      --brass: #CFA974;
+      --line: rgba(242, 240, 236, 0.10);
+      --line-strong: rgba(242, 240, 236, 0.22);
+      --font-serif: "Newsreader", Georgia, serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { min-height: 100%; background: var(--bg); color: var(--ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+
+    .trust-bar { background: #181C1E; color: #CFA974; font-size: 11px; text-align: center; padding: 8px 14px; letter-spacing: 0.05em; border-bottom: 1px solid var(--line); }
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px clamp(14px, 4vw, 48px);
+      background: rgba(14, 16, 17, 0.90); backdrop-filter: blur(16px); border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: baseline; gap: 10px; text-decoration: none; color: var(--ink); }
+    .brand-name { font-family: var(--font-serif); font-size: 22px; font-weight: 500; }
+    .brand-tag { font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--brass); display: none; }
+    @media (min-width: 720px) { .brand-tag { display: inline; } }
+
+    .loc-switch { display: inline-flex; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 2px; }
+    .loc-btn { border: 0; background: transparent; color: var(--ink-muted); font-size: 11px; font-weight: 600; padding: 5px 10px; border-radius: 999px; cursor: pointer; }
+    .loc-btn[aria-pressed="true"] { background: #F2F0EC; color: #0E1011; }
+
+    .shell { max-width: 1280px; margin: 0 auto; padding: 24px clamp(14px, 4vw, 48px) 64px; }
+    .hero-grid { display: grid; grid-template-columns: 1fr; gap: 24px; align-items: center; }
+    @media (min-width: 960px) { .hero-grid { grid-template-columns: minmax(0, 1.28fr) minmax(350px, 0.72fr); gap: 44px; } }
+
+    /* Porsche-Grade Matte-Titanium Paint Correction Slider */
+    .ba-stage {
+      position: relative; width: 100%; aspect-ratio: 4/3; border-radius: 24px; overflow: hidden;
+      border: 1px solid var(--line-strong); box-shadow: 0 30px 70px rgba(0, 0, 0, 0.48);
+      touch-action: none; user-select: none; cursor: ew-resize;
+    }
+    .ba-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+    .ba-clip { position: absolute; inset: 0; overflow: hidden; clip-path: inset(0 0 0 50%); will-change: clip-path; }
+    .ba-line {
+      position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px; z-index: 12; pointer-events: none;
+      background: linear-gradient(to bottom, rgba(207,169,116,.3), #CFA974 20%, #FFF2DC 50%, #CFA974 80%, rgba(207,169,116,.3));
+    }
+    .ba-knob {
+      position: absolute; top: 50%; left: 50%; width: 42px; height: 42px; transform: translate(-50%,-50%); border-radius: 50%;
+      background: linear-gradient(145deg, #E4C9A0, #9E7B4F); color: #0E1011; border: 2px solid rgba(255,255,255,0.85);
+      display: grid; place-items: center; font-size: 13px; font-weight: 600; box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+    }
+    .ba-tag {
+      position: absolute; top: 16px; z-index: 10; font-size: 10px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+      padding: 6px 12px; border-radius: 999px; background: rgba(14,16,17,0.72); backdrop-filter: blur(8px); color: #F2F0EC; border: 1px solid rgba(255,255,255,0.16);
+    }
+    .ba-tag.b { left: 16px; } .ba-tag.a { right: 16px; }
+
+    .eyebrow { font-size: 10.5px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--brass); margin-bottom: 6px; }
+    h1 { font-family: var(--font-serif); font-size: clamp(28px, 3.4vw, 40px); font-weight: 400; line-height: 1.08; margin-bottom: 12px; }
+    .lead { font-size: 14px; line-height: 1.6; color: var(--ink-muted); margin-bottom: 18px; }
+
+    .comp { background: var(--bg-raised); border: 1px solid var(--line); border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+    .srv-list { display: flex; flex-direction: column; gap: 8px; }
+    .srv {
+      border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 14px; padding: 11px 14px;
+      display: flex; align-items: center; justify-content: space-between; cursor: pointer; text-align: left;
+    }
+    .srv[aria-pressed="true"] { border-color: var(--brass); background: rgba(207, 169, 116, 0.10); }
+    .srv-n { font-family: var(--font-serif); font-size: 16px; }
+    .srv-d { font-size: 11px; color: var(--ink-soft); margin-top: 2px; }
+    .srv-p { font-size: 13px; font-weight: 600; color: var(--brass); white-space: nowrap; }
+
+    .sum-row { display: flex; justify-content: space-between; align-items: baseline; padding-top: 10px; border-top: 1px solid var(--line); }
+    .btn-primary { width: 100%; border: 0; background: #F2F0EC; color: #0E1011; font-size: 13.5px; font-weight: 600; padding: 14px 20px; border-radius: 999px; cursor: pointer; }
+
+    .toast {
+      position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 16px);
+      background: #F2F0EC; color: #0E1011; font-size: 12.5px; font-weight: 500; padding: 10px 18px; border-radius: 999px;
+      opacity: 0; pointer-events: none; transition: opacity 220ms ease, transform 220ms ease; z-index: 90;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 11.5px; color: var(--ink-soft); }
+    footer a { color: var(--ink-muted); text-decoration: none; margin-left: 14px; }
+  </style>
+</head>
+<body>
+  <div class="trust-bar" id="trustBar">Fabriksgaranti bevares · Gratis lånebil ved service · Certificeret keramisk coating</div>
+
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-name" id="brandName">Nordisk Autopleje &amp; Service</span>
+      <span class="brand-tag">Master 05 · Auto &amp; Detailing</span>
+    </a>
+    <div class="loc-switch" role="group" aria-label="Country preset">
+      <button class="loc-btn" data-loc="dk" aria-pressed="true">DK</button>
+      <button class="loc-btn" data-loc="uk" aria-pressed="false">UK</button>
+      <button class="loc-btn" data-loc="us" aria-pressed="false">US</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero-grid">
+      <div class="ba-stage" id="baStage" aria-label="Paint correction before and after slider">
+        <img class="ba-img" src="assets/masters/auto-before.webp" alt="Before paint correction" />
+        <div class="ba-clip" id="baClip"><img class="ba-img" src="assets/masters/auto-after.webp" alt="After ceramic mirror coating" /></div>
+        <div class="ba-line" id="baLine"><div class="ba-knob">&#8596;</div></div>
+        <span class="ba-tag b" id="tagBefore">Før polering</span>
+        <span class="ba-tag a" id="tagAfter">Efter Ceramic</span>
+      </div>
+
+      <aside>
+        <div class="eyebrow" id="eyebrow">BILPLEJE · SERVICE · DÆK</div>
+        <h1 id="headline">Spejlblank lak og skarpt værksted — uden overraskelser.</h1>
+        <p class="lead" id="lead">Træk hen over lakken for at se 2-trins lakkorrektion og keramisk forsegling. Byg din værkstedspakke herunder og se fast pris med det samme.</p>
+
+        <div class="comp">
+          <div style="font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-soft)" id="compTitle">Sammensæt din Servicepakke</div>
+          <div class="srv-list" id="srvList"></div>
+          <div class="sum-row">
+            <span style="font-size:12.5px;color:var(--ink-muted)" id="sumSub">Inkl. gratis lånebil &amp; digital servicebog</span>
+            <span style="font-family:var(--font-serif);font-size:26px;font-weight:500" id="sumPrice">5.690 kr.</span>
+          </div>
+          <button class="btn-primary" id="bookBtn" type="button">Book værkstedstid</button>
+        </div>
+      </aside>
+    </section>
+
+    <footer>
+      <span>Play Brand Master 05 (Auto Workshop &amp; Detailing) — Matte-Titanium Slider + Service Builder · DK, UK &amp; US ready.</span>
+      <div>
+        <a href="bakery-master.html">Master 02 · Bakery</a>
+        <a href="salon-master.html">Master 03 · Hair Salon</a>
+        <a href="craft-slider.html">Master 01 · Trades</a>
+      </div>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    (function () {
+      const LOC = {
+        dk: {
+          trust: "Fabriksgaranti bevares · Gratis lånebil ved service · Certificeret keramisk coating",
+          brand: "Nordisk Autopleje & Service", before: "Før polering", after: "Efter Ceramic",
+          eyebrow: "BILPLEJE · SERVICE · DÆK",
+          headline: "Spejlblank lak og skarpt værksted — uden overraskelser.",
+          lead: "Træk hen over lakken for at se 2-trins lakkorrektion og keramisk forsegling. Byg din værkstedspakke herunder og se fast pris med det samme.",
+          compTitle: "Sammensæt din Servicepakke", sub: "Inkl. gratis lånebil & digital servicebog", cta: "Book værkstedstid",
+          toast: "Værkstedspakke reserveret — vi bekræfter din tid på SMS (Demo)",
+          fmt: (v) => v.toLocaleString("da-DK") + " kr.",
+          services: [
+            { id: "ceramic", name: "2-Trins Polering & Keramisk Coating", desc: "Fjerner vaskeridser · 3 års beskyttelse", price: 3995 },
+            { id: "service", name: "Stort Olieskift & Bremsetjek", desc: "OE-godkendte dele · Garanti bevares", price: 1695 },
+            { id: "tyres", name: "Sæson Dækskifte & Afbalancering", desc: "Inkl. mønsterdybde & dæktrykstjek", price: 495 },
+            { id: "interior", name: "Komplet Kabinerens & Læderpleje", desc: "Damprens og mat læderforsegling", price: 1195 }
+          ]
+        },
+        uk: {
+          trust: "Manufacturer warranty protected · Free courtesy car · Accredited ceramic detailers",
+          brand: "Apex Detail & Service", before: "Before", after: "After Ceramic",
+          eyebrow: "DETAILING · SERVICING · TYRES",
+          headline: "Mirror-grade paintwork and transparent servicing.",
+          lead: "Slide across the bonnet to compare oxidized swirls against a 2-stage ceramic finish. Select your workshop services below for a fixed GBP quote.",
+          compTitle: "Build Your Service Package", sub: "Includes complimentary courtesy car", cta: "Book Workshop Bay",
+          toast: "Workshop package reserved — SMS confirmation sent (Demo)",
+          fmt: (v) => "£" + v,
+          services: [
+            { id: "ceramic", name: "2-Stage Paint Correction & Ceramic", desc: "Swirl removal · 3-year hydrophobic coat", price: 495 },
+            { id: "service", name: "Full Oil Service & Brake Inspection", desc: "OEM parts · Digital service stamp", price: 215 },
+            { id: "tyres", name: "Seasonal Tyre Swap & Balance", desc: "Includes tread depth & TPMS check", price: 65 },
+            { id: "interior", name: "Deep Interior & Matte Leather Care", desc: "Steam sanitization & UV seal", price: 145 }
+          ]
+        },
+        us: {
+          trust: "Licensed & insured · Factory warranty safe · 5.0 Google rated · Loaner cars available",
+          brand: "Apex Auto & Ceramic", before: "Before", after: "After Ceramic",
+          eyebrow: "DETAILING · MAINTENANCE · TIRES",
+          headline: "Showroom paint correction and upfront bay pricing.",
+          lead: "Drag across the hood to inspect our 2-stage paint correction and ceramic coat. Build your service bundle below for instant upfront pricing.",
+          compTitle: "Build Your Service Bundle", sub: "Includes complimentary loaner vehicle", cta: "Reserve Bay in 60s",
+          toast: "Bay reservation sent — text confirmation on the way (Demo)",
+          fmt: (v) => "$" + v,
+          services: [
+            { id: "ceramic", name: "2-Stage Paint Correction & Ceramic", desc: "Eliminates swirls · 3-year warranty", price: 695 },
+            { id: "service", name: "Full Synthetic Oil & Brake Check", desc: "OEM filters · Digital inspection report", price: 185 },
+            { id: "tyres", name: "Tire Rotation & Road-Force Balance", desc: "Includes alignment & TPMS check", price: 75 },
+            { id: "interior", name: "Full Interior Detail & Leather Shield", desc: "Steam clean & matte UV protectant", price: 195 }
+          ]
+        }
+      };
+
+      let curLoc = "dk";
+      let picked = new Set(["ceramic", "service"]);
+      const stage = document.getElementById("baStage");
+      const clip = document.getElementById("baClip");
+      const line = document.getElementById("baLine");
+      const toast = document.getElementById("toast");
+
+      let target = 50, cur = 50, drag = false;
+      function setX(cx) { const r = stage.getBoundingClientRect(); target = Math.max(4, Math.min(96, ((cx - r.left) / r.width) * 100)); }
+      stage.addEventListener("pointerdown", (e) => { drag = true; stage.setPointerCapture(e.pointerId); setX(e.clientX); });
+      stage.addEventListener("pointermove", (e) => { if (drag) setX(e.clientX); });
+      stage.addEventListener("pointerup", () => { drag = false; });
+      stage.addEventListener("pointercancel", () => { drag = false; });
+      (function tick() {
+        if (!document.hidden) {
+          cur += (target - cur) * 0.18;
+          clip.style.clipPath = "inset(0 0 0 " + cur.toFixed(2) + "%)";
+          line.style.left = cur.toFixed(2) + "%";
+        }
+        requestAnimationFrame(tick);
+      })();
+
+      function render() {
+        const L = LOC[curLoc];
+        document.getElementById("trustBar").textContent = L.trust;
+        document.getElementById("brandName").textContent = L.brand;
+        document.getElementById("tagBefore").textContent = L.before;
+        document.getElementById("tagAfter").textContent = L.after;
+        document.getElementById("eyebrow").textContent = L.eyebrow;
+        document.getElementById("headline").textContent = L.headline;
+        document.getElementById("lead").textContent = L.lead;
+        document.getElementById("compTitle").textContent = L.compTitle;
+        document.getElementById("sumSub").textContent = L.sub;
+        document.getElementById("bookBtn").textContent = L.cta;
+
+        const list = document.getElementById("srvList");
+        list.innerHTML = "";
+        let total = 0;
+        L.services.forEach((s) => {
+          const on = picked.has(s.id);
+          if (on) total += s.price;
+          const b = document.createElement("button");
+          b.type = "button"; b.className = "srv"; b.setAttribute("aria-pressed", on ? "true" : "false");
+          b.innerHTML = '<div><div class="srv-n">' + s.name + '</div><div class="srv-d">' + s.desc + '</div></div><span class="srv-p">' + L.fmt(s.price) + "</span>";
+          b.addEventListener("click", () => { if (on && picked.size > 1) picked.delete(s.id); else picked.add(s.id); render(); });
+          list.appendChild(b);
+        });
+        document.getElementById("sumPrice").textContent = L.fmt(total);
+      }
+
+      document.querySelectorAll(".loc-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          document.querySelectorAll(".loc-btn").forEach((x) => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+          curLoc = b.dataset.loc; render();
+        });
+      });
+
+      document.getElementById("bookBtn").addEventListener("click", () => {
+        toast.textContent = LOC[curLoc].toast;
+        toast.classList.add("show");
+        clearTimeout(render._t);
+        render._t = setTimeout(() => toast.classList.remove("show"), 2500);
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
