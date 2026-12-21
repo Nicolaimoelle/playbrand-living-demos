@@ -639,11 +639,11 @@
     let selectedId = projects[0].id;
     const markers = new Map();
 
-    // 1. Initialize Real Zoomable Leaflet Map (CartoDB Voyager architectural tiles)
+    // 1. Initialize Real Zoomable Leaflet Map (OpenStreetMap free street-level tiles — zero API key)
     const map = L.map('projectMap', { zoomControl: true, scrollWheelZoom: true }).setView([56.81, 9.45], 10);
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
-      attribution: '&copy; OpenStreetMap &copy; CARTO'
+      attribution: '&copy; OpenStreetMap contributors'
     }).addTo(map);
 
     function makeIcon(stateClass) {
