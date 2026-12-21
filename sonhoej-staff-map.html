@@ -600,41 +600,170 @@
     }
     .modal-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
-    /* Floating SonHøj AI Bot Button (Staff App Only) */
+    /* Pure Natural SonHøj Logo Button (Staff App Only) */
     .sonhoej-bot-fab {
       position: fixed;
-      right: 16px;
-      bottom: 16px;
-      z-index: 800;
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      padding: 10px 15px 10px 10px;
-      border-radius: 999px;
-      border: 2px solid var(--red);
-      background: #151618;
-      color: #FFFFFF;
-      font-family: var(--sans);
-      font-size: 13px;
-      font-weight: 700;
+      right: 18px;
+      bottom: 18px;
+      z-index: 820;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: 2px solid rgba(21, 22, 24, 0.14);
+      background: #FFFFFF;
+      display: grid;
+      place-items: center;
       cursor: pointer;
-      box-shadow: 0 14px 32px rgba(21, 22, 24, 0.42);
+      box-shadow: 0 12px 28px rgba(21, 22, 24, 0.28), 0 0 0 4px rgba(255, 255, 255, 0.72);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease;
+    }
+    .sonhoej-bot-fab:hover {
+      transform: scale(1.06);
+      box-shadow: 0 16px 34px rgba(210, 32, 32, 0.28), 0 0 0 5px rgba(210, 32, 32, 0.16);
     }
     .sonhoej-bot-fab img {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      background: #FFFFFF;
-      padding: 3px;
+      width: 36px;
+      height: 36px;
       object-fit: contain;
       display: block;
+      pointer-events: none;
+    }
+
+    /* ChatGPT / Gemini Live-Style Expanding SonHøj Voice Orb Overlay */
+    .voice-orb-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 960;
+      background: rgba(15, 16, 18, 0.76);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      align-items: flex-end;
+      justify-content: center;
+      padding: 18px;
+    }
+    .voice-orb-bg.open { display: flex; }
+    .voice-orb-sheet {
+      width: min(440px, 100%);
+      background: radial-gradient(circle at 50% 24%, #251B1B 0%, #141518 68%);
+      color: #F6F4F0;
+      border: 1px solid rgba(227, 185, 138, 0.32);
+      border-radius: 28px;
+      padding: 24px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 32px 72px rgba(0, 0, 0, 0.65);
+    }
+    .orb-stage {
+      position: relative;
+      width: 156px;
+      height: 156px;
+      display: grid;
+      place-items: center;
+      margin: 4px 0;
+    }
+    .orb-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2px solid rgba(210, 32, 32, 0.38);
+      opacity: 0.55;
+      transform: scale(0.92);
+      transition: transform 0.25s ease, opacity 0.25s ease, border-color 0.25s ease;
+    }
+    .orb-ring.r2 {
+      inset: 14px;
+      border-color: rgba(227, 185, 138, 0.42);
+    }
+    .orb-core {
+      position: relative;
+      z-index: 3;
+      width: 102px;
+      height: 102px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 3px solid var(--red);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 36px rgba(210, 32, 32, 0.38);
+      transition: transform 0.14s ease-out, box-shadow 0.2s ease;
+      cursor: pointer;
+    }
+    .orb-core img {
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
+      display: block;
+      transition: transform 0.14s ease-out;
+    }
+    /* Living animation states */
+    .voice-orb-sheet.is-listening .orb-ring.r1 { animation: orbPulse 1.5s ease-in-out infinite; border-color: rgba(210, 32, 32, 0.78); }
+    .voice-orb-sheet.is-listening .orb-ring.r2 { animation: orbPulse 1.5s 0.35s ease-in-out infinite; }
+    .voice-orb-sheet.is-thinking .orb-ring.r2 { animation: orbSpin 1.4s linear infinite; border-style: solid; border-top-color: #E3B98A; border-right-color: transparent; }
+    .voice-orb-sheet.is-speaking .orb-ring.r1 { animation: orbTalk 0.55s ease-in-out infinite alternate; border-color: rgba(210, 32, 32, 0.9); }
+    .voice-orb-sheet.is-speaking .orb-ring.r2 { animation: orbTalk 0.42s ease-in-out infinite alternate-reverse; border-color: rgba(227, 185, 138, 0.85); }
+    .voice-orb-sheet.is-speaking .orb-core { box-shadow: 0 0 54px rgba(210, 32, 32, 0.65), 0 0 22px rgba(227, 185, 138, 0.45); }
+    @keyframes orbPulse {
+      0%, 100% { transform: scale(0.92); opacity: 0.45; }
+      50% { transform: scale(1.16); opacity: 0.95; }
+    }
+    @keyframes orbTalk {
+      0% { transform: scale(0.94); opacity: 0.6; }
+      100% { transform: scale(1.22); opacity: 1; }
+    }
+    @keyframes orbSpin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) {
+      .orb-ring, .orb-core, .orb-core img { animation: none !important; transition: none !important; }
+    }
+    .orb-state {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #E3B98A;
+    }
+    .orb-transcript {
+      width: 100%;
+      min-height: 54px;
+      text-align: center;
+      font-family: var(--serif);
+      font-size: 19px;
+      line-height: 1.35;
+      color: #FFFFFF;
+      padding: 0 6px;
+    }
+    .orb-prompts {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+    .orb-chip {
+      padding: 7px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.06);
+      color: #F6F4F0;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .orb-chip:hover { border-color: #E3B98A; color: #E3B98A; }
+    .orb-controls {
+      width: 100%;
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
     }
 
     @media (max-width: 960px) {
       .main-grid { grid-template-columns: 1fr; }
       .side-col { order: -1; }
       #projectMap { height: 320px; }
-      .wrap { padding: 14px 12px 84px; }
+      .wrap { padding: 14px 12px 88px; }
       .ai-metrics { grid-template-columns: repeat(3, 1fr); }
       .ai-m-val { font-size: 17px; }
     }
@@ -1324,18 +1453,201 @@
     </div>
   </div>
 
-  <!-- Floating SonHøj AI Bot Button (Staff App Only) -->
-  <button type="button" class="sonhoej-bot-fab" id="sonhoejFabBtn" aria-label="Åbn SonHøj AI Bot">
-    <img src="assets/staff-map/logo-mark.png" alt="SonHøj" />
-    <span>SonHøj AI Bot</span>
+  <!-- Pure Natural SonHøj Logo Button (always the iconic SonHøj logo) -->
+  <button type="button" class="sonhoej-bot-fab" id="sonhoejFabBtn" aria-label="Tal med SonHøj AI">
+    <img src="assets/staff-map/logo-mark.png" alt="SonHøj A/S" />
   </button>
+
+  <!-- ChatGPT / Gemini Live-Style Expanding SonHøj Voice Orb -->
+  <div class="voice-orb-bg" id="voiceOrbBg" role="dialog" aria-label="SonHøj Live Stemme-AI">
+    <div class="voice-orb-sheet" id="voiceOrbSheet">
+      <div class="orb-state" id="orbState">SONHØJ LIVE STEMME · KLAR</div>
+      <div class="orb-stage">
+        <div class="orb-ring r1"></div>
+        <div class="orb-ring r2"></div>
+        <div class="orb-core" id="orbCore" title="Tryk for at tale på dansk">
+          <img id="orbLogoImg" src="assets/staff-map/logo-mark.png" alt="SonHøj AI" />
+        </div>
+      </div>
+      <div class="orb-transcript" id="orbTranscript">
+        Tryk på SonHøj-logoet og tal — f.eks. “Vis de sidste 3 projekter” eller “Pakkeliste til 45 m² terrasse”.
+      </div>
+      <div class="orb-prompts">
+        <button type="button" class="orb-chip" data-orb-cmd="Vis de sidste 3 projekter og fortæl hvordan de gik">“Vis sidste 3 projekter”</button>
+        <button type="button" class="orb-chip" data-orb-cmd="Vi skal bygge en 45 m² terrasse i Farsø — giv mig briefing og pakkeliste">“45 m² terrasse i Farsø”</button>
+        <button type="button" class="orb-chip" data-orb-cmd="Hvad skal vi huske til et nyt tag i Løgstør?">“Nyt tag pakkeliste”</button>
+      </div>
+      <div class="orb-controls">
+        <button type="button" class="btn-red" id="orbListenBtn">Start samtale (Dansk)</button>
+        <button type="button" class="b-btn" id="orbCloseBtn">Luk</button>
+      </div>
+    </div>
+  </div>
+
   <script>
-    document.getElementById('sonhoejFabBtn').addEventListener('click', () => {
-      const card = document.querySelector('.ai-card');
-      if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      const inp = document.getElementById('aiQuery');
-      if (inp) setTimeout(() => inp.focus(), 350);
-    });
+    (function () {
+      const fab = document.getElementById('sonhoejFabBtn');
+      const bg = document.getElementById('voiceOrbBg');
+      const sheet = document.getElementById('voiceOrbSheet');
+      const core = document.getElementById('orbCore');
+      const logoImg = document.getElementById('orbLogoImg');
+      const stateEl = document.getElementById('orbState');
+      const transEl = document.getElementById('orbTranscript');
+      const listenBtn = document.getElementById('orbListenBtn');
+      const closeBtn = document.getElementById('orbCloseBtn');
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      let speakWaveRaf = 0, currentRec = null, isSpeaking = false;
+
+      function setOrbMode(mode, label) {
+        sheet.classList.remove('is-listening', 'is-thinking', 'is-speaking');
+        if (mode) sheet.classList.add('is-' + mode);
+        stateEl.textContent = label;
+      }
+
+      function stopSpeakWave() {
+        isSpeaking = false;
+        if (speakWaveRaf) cancelAnimationFrame(speakWaveRaf);
+        core.style.transform = '';
+        logoImg.style.transform = '';
+      }
+
+      function startSpeakWave() {
+        isSpeaking = true;
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduced) return;
+        let t = 0;
+        function loop() {
+          if (!isSpeaking) return;
+          t += 0.16;
+          // Organic speech-like acoustic envelope around the SonHøj logo
+          const amp = 1 + Math.abs(Math.sin(t) * Math.cos(t * 0.43)) * 0.14;
+          const rot = Math.sin(t * 0.7) * 5.5;
+          core.style.transform = `scale(${amp.toFixed(3)})`;
+          logoImg.style.transform = `rotate(${rot.toFixed(2)}deg) scale(${(0.98 + (amp - 1) * 0.8).toFixed(3)})`;
+          speakWaveRaf = requestAnimationFrame(loop);
+        }
+        loop();
+      }
+
+      function botSpeak(replyText, afterAction) {
+        transEl.textContent = replyText;
+        setOrbMode('speaking', 'SONHØJ AI · TALER');
+        startSpeakWave();
+        if ('speechSynthesis' in window) {
+          try {
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(replyText);
+            u.lang = 'da-DK';
+            u.rate = 1.03;
+            u.onend = () => {
+              stopSpeakWave();
+              setOrbMode('', 'SONHØJ LIVE STEMME · KLAR');
+              if (afterAction) afterAction();
+            };
+            u.onerror = () => {
+              stopSpeakWave();
+              setOrbMode('', 'SONHØJ LIVE STEMME · KLAR');
+              if (afterAction) afterAction();
+            };
+            window.speechSynthesis.speak(u);
+            return;
+          } catch {}
+        }
+        // Fallback timed animation if browser lacks TTS
+        setTimeout(() => {
+          stopSpeakWave();
+          setOrbMode('', 'SONHØJ LIVE STEMME · KLAR');
+          if (afterAction) afterAction();
+        }, 3200);
+      }
+
+      function processVoiceCommand(raw) {
+        const q = (raw || '').toLowerCase();
+        transEl.textContent = `“${raw}”`;
+        setOrbMode('thinking', 'SONHØJ AI · ANALYSERER EGNE DATA…');
+
+        setTimeout(() => {
+          if (q.includes('sidste 3') || q.includes('tre projekter') || q.includes('briefing') && !q.includes('terrasse')) {
+            const p0 = projects[0], p1 = projects[1], p2 = projects[2];
+            const speech = `Her er jeres sidste 3 projekter: Først ${p0.title} afleveret med nul dages forsinkelse. Dernæst ${p1.title} på ${p1.hours} timer, og ${p2.title} leveret på 2 dage af 2 svende. Alle tre har 5 ud af 5 i kvalitet. Jeg åbner den visuelle briefing nu.`;
+            botSpeak(speech, () => {
+              bg.classList.remove('open');
+              openLast3Briefing();
+            });
+            return;
+          }
+          if (q.includes('tag')) {
+            document.getElementById('btnPackTag').click();
+            botSpeak('Jeg har fremhævet jeres tidligere tagopgave i Løgstør på kortet og klargjort pakkelisten til bilen. Husk ekstra stormklamper og forstærkede vindskeder til vestjysk vind.');
+            return;
+          }
+          // Default / Terrasse intelligent analysis
+          const m = q.match(/(\d+)\s*m/i);
+          const m2 = m ? Number(m[1]) : 45;
+          activeCat = 'terrasse';
+          document.querySelectorAll('#catRail .f-chip').forEach((b) => b.classList.toggle('active', b.dataset.cat === 'terrasse'));
+          renderMarkers(true);
+          renderFolder();
+          runAiAnalysis(`${m2} m² terrasse`);
+          showPackingChecklist('terrasse', m2);
+          const estHours = Math.round((m2 / 42) * 37);
+          const estPrice = Math.round((m2 * 1280) / 1000) * 1000;
+          botSpeak(`Jeg har fremhævet jeres 2 tidligere terrasse-sager i Aars og Farsø på kortet. Til ${m2} kvadratmeter anbefaler jeg 2 svende i cirka ${estHours} timer og en vejledende pris omkring ${estPrice.toLocaleString('da-DK')} kroner inklusiv moms. Pakkelisten ligger klar på skærmen — og husk at forbore brædderne ved enderne.`);
+        }, 550);
+      }
+
+      function startListening() {
+        stopSpeakWave();
+        try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch {}
+        if (!SR) {
+          transEl.textContent = 'Tryk på et af forslagene herunder for at høre SonHøj AI tale.';
+          return;
+        }
+        try {
+          if (currentRec) currentRec.abort();
+          currentRec = new SR();
+          currentRec.lang = 'da-DK';
+          currentRec.interimResults = true;
+          currentRec.onstart = () => {
+            setOrbMode('listening', 'SONHØJ AI · LYTTER PÅ DANSK…');
+            listenBtn.textContent = 'Lytter…';
+          };
+          currentRec.onresult = (e) => {
+            const res = e.results[e.results.length - 1];
+            const txt = res[0].transcript;
+            transEl.textContent = `“${txt}”`;
+            if (res.isFinal) {
+              listenBtn.textContent = 'Start samtale (Dansk)';
+              processVoiceCommand(txt);
+            }
+          };
+          currentRec.onerror = () => {
+            setOrbMode('', 'SONHØJ LIVE STEMME · KLAR');
+            listenBtn.textContent = 'Start samtale (Dansk)';
+          };
+          currentRec.onend = () => {
+            listenBtn.textContent = 'Start samtale (Dansk)';
+          };
+          currentRec.start();
+        } catch {}
+      }
+
+      fab.addEventListener('click', () => {
+        bg.classList.add('open');
+        setOrbMode('', 'SONHØJ LIVE STEMME · KLAR');
+      });
+      core.addEventListener('click', startListening);
+      listenBtn.addEventListener('click', startListening);
+      closeBtn.addEventListener('click', () => {
+        stopSpeakWave();
+        try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch {}
+        try { if (currentRec) currentRec.abort(); } catch {}
+        bg.classList.remove('open');
+      });
+      document.querySelectorAll('[data-orb-cmd]').forEach((b) => {
+        b.addEventListener('click', () => processVoiceCommand(b.dataset.orbCmd));
+      });
+    })();
   </script>
 </body>
 </html>
