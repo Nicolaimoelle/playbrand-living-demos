@@ -3,63 +3,822 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SonHøj A/S · Staff Denmark Job Map &amp; Screwdriver Celebration (Zero-Login Preview)</title>
+  <title>SonHøj A/S · Projektkort, Sagsmapper &amp; Krypteret Projekt-AI</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <style>
+    :root {
+      --bg: #F6F4F0;
+      --surface: #FFFFFF;
+      --ink: #151618;
+      --muted: #666A73;
+      --graphite: #151618;
+      --red: #D22020;
+      --red-deep: #A61515;
+      --gold: #B8834A;
+      --line: rgba(21, 22, 24, 0.10);
+      --serif: 'Fraunces', Georgia, serif;
+      --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background: #F4F7F5;
-      color: #151618;
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      min-height: 100vh;
-      padding: 20px 14px 48px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+      overflow-x: hidden;
     }
-    .wrap { max-width: 820px; margin: 0 auto; }
-    .top {
+
+    /* Clean Architectural Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 600;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand img { height: 24px; width: auto; }
+    .brand-title { font-weight: 700; font-size: 16px; letter-spacing: -0.02em; }
+    .lock-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: #EEF6F1;
+      border: 1px solid rgba(34, 139, 86, 0.25);
+      color: #1D6B42;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .lock-dot { width: 7px; height: 7px; border-radius: 50%; background: #22A05D; }
+    .btn-ghost {
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    /* Main Workspace */
+    .wrap {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 18px 18px 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Category Filter & Action Bar */
+    .toolbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
       flex-wrap: wrap;
-      margin-bottom: 16px;
     }
-    .badge {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: #D22020;
+    .filter-rail {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      max-width: 100%;
+      padding-bottom: 2px;
     }
-    .back {
+    .filter-rail::-webkit-scrollbar { display: none; }
+    .f-chip {
+      flex: 0 0 auto;
       padding: 8px 14px;
       border-radius: 999px;
       border: 1px solid rgba(21, 22, 24, 0.14);
-      background: #FFFFFF;
-      color: #151618;
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--sans);
       font-size: 12.5px;
       font-weight: 600;
-      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .f-chip:hover { border-color: var(--red); color: var(--red); }
+    .f-chip.active {
+      background: var(--graphite);
+      border-color: var(--graphite);
+      color: #FFFFFF;
+    }
+    .f-chip.active span { color: #FF7D7D; }
+    .btn-red {
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: none;
+      background: var(--red);
+      color: #FFFFFF;
+      font-family: var(--sans);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-red:hover { background: var(--red-deep); }
+
+    /* Split Grid: Zoomable Map (Left) + Folder & Encrypted AI Analyst (Right) */
+    .main-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    /* Map Card */
+    .map-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 18px 42px -28px rgba(21, 22, 24, 0.24);
+    }
+    .map-head {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .map-head-title { font-weight: 700; font-size: 14px; }
+    .map-head-sub { font-size: 12px; color: var(--muted); }
+    #projectMap {
+      width: 100%;
+      height: 540px;
+      background: #E8E5DE;
+      z-index: 1;
+    }
+
+    /* Custom Leaflet Logo Pin */
+    .sh-pin {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 2.5px solid #151618;
+      box-shadow: 0 6px 16px rgba(21, 22, 24, 0.32);
+      display: grid;
+      place-items: center;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .sh-pin img { width: 20px; height: 20px; object-fit: contain; display: block; }
+    .sh-pin.is-highlighted {
+      border-color: var(--red);
+      transform: scale(1.18);
+      box-shadow: 0 0 0 6px rgba(210, 32, 32, 0.22), 0 8px 20px rgba(21, 22, 24, 0.35);
+    }
+    .sh-pin.is-dimmed { opacity: 0.32; transform: scale(0.86); }
+
+    /* Right Column: Encrypted AI Analyst + Active Project Folder */
+    .side-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    /* Private Encrypted AI Analyst Card */
+    .ai-card {
+      background: linear-gradient(160deg, #17181B 0%, #111215 100%);
+      color: #F6F4F0;
+      border-radius: 20px;
+      padding: 18px;
+      border: 1px solid rgba(184, 131, 74, 0.32);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .ai-eyebrow {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #E3B98A;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .ai-title {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 500;
+      line-height: 1.15;
+    }
+    .ai-ask-row {
+      display: flex;
+      gap: 8px;
+    }
+    .ai-ask-row input {
+      flex: 1;
+      min-width: 0;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.06);
+      color: #FFFFFF;
+      font-family: var(--sans);
+      font-size: 13px;
+      outline: none;
+    }
+    .ai-ask-row input:focus { border-color: #E3B98A; }
+    .ai-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .ai-m {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 12px;
+      padding: 10px;
+    }
+    .ai-m-val { font-family: var(--serif); font-size: 20px; font-weight: 600; color: #E3B98A; line-height: 1.05; }
+    .ai-m-lbl { font-size: 10.5px; color: rgba(246, 244, 240, 0.68); margin-top: 3px; }
+    .ai-analysis {
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      border-radius: 12px;
+      padding: 13px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.90);
+    }
+    .ai-analysis strong { color: #E3B98A; }
+
+    /* Active Project Folder Card */
+    .folder-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .folder-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .folder-kicker {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--red);
+    }
+    .folder-title {
+      font-family: var(--serif);
+      font-size: 23px;
+      font-weight: 500;
+      line-height: 1.15;
+      margin-top: 2px;
+    }
+    .folder-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .meta-pill {
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .folder-note {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .media-item {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #151618;
+    }
+    .media-item img, .media-item video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .media-tag {
+      position: absolute;
+      left: 6px;
+      bottom: 6px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(21, 22, 24, 0.8);
+      color: #FFF;
+      font-size: 10px;
+      font-weight: 700;
+    }
+    .upload-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid rgba(21, 22, 24, 0.16);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .upload-btn strong { color: var(--red); }
+
+    /* New Project Modal */
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 900;
+      background: rgba(21, 22, 24, 0.62);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      width: min(460px, 100%);
+      background: #FFFFFF;
+      border-radius: 20px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .modal h3 { font-family: var(--serif); font-size: 24px; font-weight: 500; }
+    .modal input, .modal select, .modal textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(21, 22, 24, 0.16);
+      font-family: var(--sans);
+      font-size: 13.5px;
+      outline: none;
+    }
+    .modal-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    @media (max-width: 960px) {
+      .main-grid { grid-template-columns: 1fr; }
+      #projectMap { height: 340px; }
+      .wrap { padding: 14px 12px 48px; }
+      .ai-metrics { grid-template-columns: repeat(3, 1fr); }
+      .ai-m-val { font-size: 17px; }
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="top">
-      <div class="badge">Staff App Preview · Zero Login · SonHøj A/S</div>
-      <a class="back" href="index.html">Master Hub</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img src="assets/staff-map/logo-mark.png" alt="SonHøj A/S" />
+        <span class="brand-title">SonHøj A/S · Projektkort &amp; Sagsmapper</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span class="lock-pill"><span class="lock-dot"></span>Krypteret internt data · Kun stab</span>
+        <a class="btn-ghost" href="index.html">Hub</a>
+      </div>
     </div>
-    <div id="mapMount"></div>
+  </header>
+
+  <main class="wrap">
+    <!-- Category Filter Rail -->
+    <div class="toolbar">
+      <div class="filter-rail" id="catRail" role="tablist">
+        <button type="button" class="f-chip active" data-cat="alle">Alle sager <span>(6)</span></button>
+        <button type="button" class="f-chip" data-cat="terrasse">Terrasse</button>
+        <button type="button" class="f-chip" data-cat="tag">Tagarbejde</button>
+        <button type="button" class="f-chip" data-cat="vinduer">Vinduer &amp; døre</button>
+        <button type="button" class="f-chip" data-cat="renovering">Renovering &amp; gulve</button>
+        <button type="button" class="f-chip" data-cat="totalentreprise">Totalentreprise</button>
+      </div>
+      <button type="button" class="btn-red" id="openNewBtn">+ Ny sagsmappe på kortet</button>
+    </div>
+
+    <div class="main-grid">
+      <!-- LEFT: REAL ZOOMABLE & PANNABLE DENMARK MAP -->
+      <section class="map-card">
+        <div class="map-head">
+          <div>
+            <div class="map-head-title" id="mapTitle">Vesthimmerland &amp; Danmark · Zoombar sagsoversigt</div>
+            <div class="map-head-sub">Zoom helt ned på gadeniveau · Tryk på et SonHøj-logo for at åbne sagsmappen</div>
+          </div>
+          <button type="button" class="btn-ghost" id="fitBtn">Zoom til valgte</button>
+        </div>
+        <div id="projectMap" aria-label="Zoombart kort over SonHøj projekter"></div>
+      </section>
+
+      <!-- RIGHT: ENCRYPTED PROJECT AI ANALYST + ACTIVE PROJECT FOLDER -->
+      <div class="side-col">
+        <!-- 1. Private AI Analyst Connected to All Project Folders -->
+        <section class="ai-card" aria-label="Krypteret Projekt-AI">
+          <div class="ai-eyebrow">
+            <span>Krypteret Projekt-AI · Egne historiske data</span>
+            <span>AES-256 · Privat</span>
+          </div>
+          <h2 class="ai-title" id="aiHeading">Samlet analyse &amp; forslag til næste opgave</h2>
+          <div class="ai-ask-row">
+            <input type="text" id="aiQuery" placeholder="Spørg f.eks.: “Ny 45 m² terrasse i Farsø — timer &amp; materialer?”" />
+            <button type="button" class="btn-red" id="aiAskBtn">Analysér</button>
+          </div>
+          <div class="ai-metrics">
+            <div class="ai-m">
+              <div class="ai-m-val" id="mCount">6</div>
+              <div class="ai-m-lbl">Matchende sager</div>
+            </div>
+            <div class="ai-m">
+              <div class="ai-m-val" id="mHours">142 t</div>
+              <div class="ai-m-lbl">Snit timer / sag</div>
+            </div>
+            <div class="ai-m">
+              <div class="ai-m-val" id="mRate">1.290 kr.</div>
+              <div class="ai-m-lbl">Snit kr. / m²</div>
+            </div>
+          </div>
+          <div class="ai-analysis" id="aiOutput"></div>
+        </section>
+
+        <!-- 2. Selected Project Folder (Photos, Videos & Job Specs) -->
+        <section class="folder-card" aria-label="Aktiv sagsmappe">
+          <div class="folder-head">
+            <div>
+              <div class="folder-kicker" id="fCat">Totalentreprise · Aars</div>
+              <h3 class="folder-title" id="fTitle">15 rækkehuse · Ryttervej, Aars</h3>
+            </div>
+            <span class="meta-pill" id="fYear">2025</span>
+          </div>
+          <div class="folder-meta" id="fMeta"></div>
+          <p class="folder-note" id="fNote"></p>
+          <div class="media-grid" id="fMedia"></div>
+          <label class="upload-btn">
+            <span>Vedhæft foto eller video til denne sagsmappe</span>
+            <strong>+ Foto / Video</strong>
+            <input type="file" id="attachMediaIn" accept="image/*,video/*" multiple style="display:none;" />
+          </label>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Add New Project Folder Modal -->
+  <div class="modal-bg" id="newModal">
+    <div class="modal">
+      <h3>Opret ny sagsmappe på kortet</h3>
+      <input type="text" id="nTitle" placeholder="Projektnavn (f.eks. Ny douglasgran-terrasse)" />
+      <div class="modal-row">
+        <select id="nCat">
+          <option value="terrasse">Terrasse</option>
+          <option value="tag">Tagarbejde</option>
+          <option value="vinduer">Vinduer &amp; døre</option>
+          <option value="renovering">Renovering &amp; gulve</option>
+          <option value="totalentreprise">Totalentreprise</option>
+        </select>
+        <select id="nTown">
+          <option value="56.8035,9.5180,Aars">Aars (9600)</option>
+          <option value="56.7745,9.3385,Farsø">Farsø (9640)</option>
+          <option value="56.9665,9.2540,Løgstør">Løgstør (9670)</option>
+          <option value="56.6960,9.4930,Aalestrup">Aalestrup (9620)</option>
+          <option value="56.6430,9.7905,Hobro">Hobro (9500)</option>
+          <option value="57.0488,9.9217,Aalborg">Aalborg (9000)</option>
+          <option value="56.3601,8.6161,Holstebro">Holstebro (7500)</option>
+        </select>
+      </div>
+      <div class="modal-row">
+        <input type="number" id="nM2" placeholder="Størrelse (m²)" value="42" />
+        <input type="number" id="nHours" placeholder="Timer brugt" value="36" />
+      </div>
+      <textarea id="nNote" rows="2" placeholder="Erfaringer, materialer og noter til næste gang..."></textarea>
+      <div style="display:flex;gap:8px;justify-content:flex-end;">
+        <button type="button" class="btn-ghost" id="closeModalBtn">Annuller</button>
+        <button type="button" class="btn-red" id="saveNewBtn">Gem sagsmappe</button>
+      </div>
+    </div>
   </div>
-  <script src="assets/staff-map/staff-job-map.js"></script>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
-    window.PlayBrandStaffJobMap.mount(document.getElementById('mapMount'), {
-      siteId: 'sonhoej',
-      shopName: 'SonHøj A/S',
-      logoUrl: 'assets/staff-map/logo-mark.png',
-      accent: '#D22020'
+    const INITIAL_PROJECTS = [
+      {
+        id: 'ryttervej',
+        title: '15 rækkehuse · Ryttervej, Aars',
+        cat: 'totalentreprise',
+        catLabel: 'Totalentreprise',
+        town: 'Aars',
+        year: '2025',
+        lat: 56.8065, lng: 9.5240,
+        m2: 1650, hours: 1480, pricePerM2: 1850,
+        materials: 'Spær, træ/alu-vinduer, lodret træbeklædning',
+        note: 'NordenLy Ejendomme. Tæt etape-planlægning sikrede 0 dages forsinkelse. God erfaring med præfabrikerede vinduespartier.',
+        media: [
+          { type: 'image', src: 'assets/sonhoej/project-1.webp', label: 'Facade' },
+          { type: 'image', src: 'assets/sonhoej/project-2.webp', label: 'Beklædning' }
+        ]
+      },
+      {
+        id: 'sjoerup-terrasse',
+        title: 'Hævet douglasgran-terrasse · Sjørup Søvej',
+        cat: 'terrasse',
+        catLabel: 'Terrasse',
+        town: 'Aars',
+        year: '2025',
+        lat: 56.7890, lng: 9.4850,
+        m2: 48, hours: 42, pricePerM2: 1220,
+        materials: 'Douglasgran 28x145 mm, skjulte clips, punktfundament',
+        note: 'Skrånende grund krævede ekstra stolpesko og strøafstand på 45 cm. Kunden elskede de integrerede trappetrin.',
+        media: [
+          { type: 'image', src: 'assets/sonhoej/project-5.webp', label: 'Terrasse' }
+        ]
+      },
+      {
+        id: 'farsoe-terrasse',
+        title: 'Hårdttræsterrasse & læhegn · Farsø',
+        cat: 'terrasse',
+        catLabel: 'Terrasse',
+        town: 'Farsø',
+        year: '2026',
+        lat: 56.7745, lng: 9.3385,
+        m2: 36, hours: 32, pricePerM2: 1340,
+        materials: 'Cumaru hårdttræ, A4 rustfri skruer, ukrudtsdug',
+        note: 'Forbor alle brædder ved ender for nul revner. Leveret på 2 dage af 2 svende.',
+        media: [
+          { type: 'image', src: 'assets/craft/terrace.webp', label: 'Færdig' }
+        ]
+      },
+      {
+        id: 'villa-1926',
+        title: 'Herskabelig 1926-villa · Aars',
+        cat: 'renovering',
+        catLabel: 'Renovering & gulve',
+        town: 'Aars',
+        year: '2025',
+        lat: 56.8012, lng: 9.5125,
+        m2: 145, hours: 210, pricePerM2: 980,
+        materials: 'Brede egetræsplanker, indbyggede reoler, fodpaneler',
+        note: 'Cecilie Bøvling. Opretning af skæve strøer i stueetagen tog 1 ekstra dag — vigtigt at indregne i ældre murermestervillaer.',
+        media: [
+          { type: 'image', src: 'assets/sonhoej/project-3.webp', label: 'Villa' },
+          { type: 'image', src: 'assets/craft/kitchen-after.webp', label: 'Snedkeri' }
+        ]
+      },
+      {
+        id: 'loegstoer-tag',
+        title: 'Nyt ståltag & udhæng · Løgstør',
+        cat: 'tag',
+        catLabel: 'Tagarbejde',
+        town: 'Løgstør',
+        year: '2026',
+        lat: 56.9665, lng: 9.2540,
+        m2: 160, hours: 128, pricePerM2: 1620,
+        materials: 'Matsort ståltag, nyt undertag, zinktagrender',
+        note: 'Kystnær vind — brugte ekstra stormklamper og forstærket vindskede. Færdig 1 dag før tidsplan.',
+        media: [
+          { type: 'image', src: 'assets/sonhoej/project-4.webp', label: 'Tag & spær' }
+        ]
+      },
+      {
+        id: 'aalestrup-vinduer',
+        title: '12 nye træ/alu-vinduer · Aalestrup',
+        cat: 'vinduer',
+        catLabel: 'Vinduer & døre',
+        town: 'Aalestrup',
+        year: '2026',
+        lat: 56.6960, lng: 9.4930,
+        m2: 34, hours: 38, pricePerM2: 1180,
+        materials: '3-lags sorte træ/alu-vinduer, fugning, indvendige lysninger',
+        note: 'Husk altid ekstra lister til udskiftning af gamle vinduesplader ved 70’er-huse.',
+        media: [
+          { type: 'image', src: 'assets/sonhoej/project-2.webp', label: 'Vinduer' }
+        ]
+      }
+    ];
+
+    let projects = INITIAL_PROJECTS.slice();
+    let activeCat = 'alle';
+    let selectedId = projects[0].id;
+    const markers = new Map();
+
+    // 1. Initialize Real Zoomable Leaflet Map (CartoDB Voyager architectural tiles)
+    const map = L.map('projectMap', { zoomControl: true, scrollWheelZoom: true }).setView([56.81, 9.45], 10);
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+      maxZoom: 19,
+      attribution: '&copy; OpenStreetMap &copy; CARTO'
+    }).addTo(map);
+
+    function makeIcon(stateClass) {
+      return L.divIcon({
+        className: '',
+        html: `<div class="sh-pin ${stateClass || ''}"><img src="assets/staff-map/logo-mark.png" alt="SonHøj" /></div>`,
+        iconSize: [34, 34],
+        iconAnchor: [17, 17]
+      });
+    }
+
+    function renderMarkers(shouldFit) {
+      markers.forEach((m) => map.removeLayer(m));
+      markers.clear();
+      const matched = [];
+      projects.forEach((p) => {
+        const isMatch = activeCat === 'alle' || p.cat === activeCat;
+        if (isMatch) matched.push(p);
+        const cls = p.id === selectedId || (activeCat !== 'alle' && isMatch)
+          ? 'is-highlighted'
+          : (activeCat !== 'alle' ? 'is-dimmed' : '');
+        const m = L.marker([p.lat, p.lng], { icon: makeIcon(cls) }).addTo(map);
+        m.bindTooltip(`${p.title} (${p.m2} m²)`, { direction: 'top', offset: [0, -14] });
+        m.on('click', () => {
+          selectedId = p.id;
+          renderFolder();
+          renderMarkers(false);
+        });
+        markers.set(p.id, m);
+      });
+      if (shouldFit && matched.length) {
+        const bounds = L.latLngBounds(matched.map((p) => [p.lat, p.lng]));
+        map.fitBounds(bounds.pad(0.32), { maxZoom: 13 });
+      }
+    }
+
+    function renderFolder() {
+      const p = projects.find((x) => x.id === selectedId) || projects[0];
+      document.getElementById('fCat').textContent = `${p.catLabel} · ${p.town}`;
+      document.getElementById('fTitle').textContent = p.title;
+      document.getElementById('fYear').textContent = p.year;
+      document.getElementById('fMeta').innerHTML = `
+        <span class="meta-pill">${p.m2} m²</span>
+        <span class="meta-pill">${p.hours} timer</span>
+        <span class="meta-pill">${p.pricePerM2.toLocaleString('da-DK')} kr./m²</span>
+        <span class="meta-pill">${p.materials}</span>
+      `;
+      document.getElementById('fNote').textContent = p.note;
+      const mediaEl = document.getElementById('fMedia');
+      mediaEl.innerHTML = '';
+      p.media.forEach((item) => {
+        const div = document.createElement('div');
+        div.className = 'media-item';
+        if (item.type === 'video') {
+          div.innerHTML = `<video src="${item.src}" controls playsinline muted></video><span class="media-tag">Video</span>`;
+        } else {
+          div.innerHTML = `<img src="${item.src}" alt="${item.label}" /><span class="media-tag">${item.label}</span>`;
+        }
+        mediaEl.appendChild(div);
+      });
+    }
+
+    function runAiAnalysis(customPrompt) {
+      const list = activeCat === 'alle' ? projects : projects.filter((p) => p.cat === activeCat);
+      const count = list.length;
+      const avgHours = Math.round(list.reduce((s, p) => s + p.hours, 0) / Math.max(1, count));
+      const avgRate = Math.round(list.reduce((s, p) => s + p.pricePerM2, 0) / Math.max(1, count));
+      const avgM2 = Math.round(list.reduce((s, p) => s + p.m2, 0) / Math.max(1, count));
+      const label = activeCat === 'alle' ? 'alle sager' : list[0]?.catLabel.toLowerCase() || activeCat;
+
+      document.getElementById('mCount').textContent = String(count);
+      document.getElementById('mHours').textContent = `${avgHours} t`;
+      document.getElementById('mRate').textContent = `${avgRate.toLocaleString('da-DK')} kr.`;
+
+      const targetM2Match = (customPrompt || '').match(/(\d+)\s*m/i);
+      const estM2 = targetM2Match ? Number(targetM2Match[1]) : avgM2;
+      const estHours = Math.max(8, Math.round((estM2 / Math.max(1, avgM2)) * avgHours));
+      const estTotal = Math.round((estM2 * avgRate) / 500) * 500;
+      const lessons = list.map((p) => `• ${p.town}: ${p.note}`).slice(0, 2).join('<br />');
+
+      document.getElementById('aiHeading').textContent = activeCat === 'alle'
+        ? 'Samlet overblik over SonHøjs historiske sager'
+        : `Samlet analyse · ${list[0]?.catLabel || activeCat} (${count} tidligere sager)`;
+
+      document.getElementById('aiOutput').innerHTML = `
+        <strong>Forslag til ny ${label}-opgave (${estM2} m²):</strong><br />
+        Baseret på jeres ${count} tidligere sager anbefales <strong>2 svende i ca. ${estHours} timer</strong> (vejledende salgspris ca. <strong>${estTotal.toLocaleString('da-DK')} kr. inkl. moms</strong>).<br /><br />
+        <strong>Erfaringer fra jeres egne mapper:</strong><br />
+        ${lessons}
+      `;
+    }
+
+    // Category filter click -> highlight on map, zoom to matching folders, and run AI analysis
+    document.querySelectorAll('#catRail .f-chip').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#catRail .f-chip').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeCat = btn.dataset.cat;
+        const firstMatch = activeCat === 'alle' ? projects[0] : projects.find((p) => p.cat === activeCat);
+        if (firstMatch) selectedId = firstMatch.id;
+        renderMarkers(true);
+        renderFolder();
+        runAiAnalysis(document.getElementById('aiQuery').value);
+      });
     });
+
+    // AI Question Bar -> detects category automatically ("terrasse", "tag", "vinduer", etc.)
+    function handleAsk() {
+      const q = (document.getElementById('aiQuery').value || '').toLowerCase();
+      const mapCat = [
+        ['terrasse', 'terrasse'], ['tag', 'tag'], ['vindue', 'vinduer'],
+        ['gulv', 'renovering'], ['renover', 'renovering'], ['total', 'totalentreprise'], ['rækkehus', 'totalentreprise']
+      ].find(([kw]) => q.includes(kw));
+      if (mapCat) {
+        activeCat = mapCat[1];
+        document.querySelectorAll('#catRail .f-chip').forEach((b) => b.classList.toggle('active', b.dataset.cat === activeCat));
+        const firstMatch = projects.find((p) => p.cat === activeCat);
+        if (firstMatch) selectedId = firstMatch.id;
+        renderMarkers(true);
+        renderFolder();
+      }
+      runAiAnalysis(q);
+    }
+    document.getElementById('aiAskBtn').addEventListener('click', handleAsk);
+    document.getElementById('aiQuery').addEventListener('keydown', (e) => { if (e.key === 'Enter') handleAsk(); });
+    document.getElementById('fitBtn').addEventListener('click', () => renderMarkers(true));
+
+    // Attach Photos & Videos to Active Project Folder
+    document.getElementById('attachMediaIn').addEventListener('change', (e) => {
+      const files = Array.from(e.target.files || []);
+      const p = projects.find((x) => x.id === selectedId);
+      if (!p || !files.length) return;
+      files.forEach((f) => {
+        const isVid = f.type.startsWith('video/');
+        p.media.push({ type: isVid ? 'video' : 'image', src: URL.createObjectURL(f), label: isVid ? 'Video' : 'Nyt foto' });
+      });
+      renderFolder();
+    });
+
+    // Add New Project Folder Modal
+    const modal = document.getElementById('newModal');
+    document.getElementById('openNewBtn').addEventListener('click', () => modal.classList.add('open'));
+    document.getElementById('closeModalBtn').addEventListener('click', () => modal.classList.remove('open'));
+    document.getElementById('saveNewBtn').addEventListener('click', () => {
+      const title = document.getElementById('nTitle').value.trim() || 'Ny opgave';
+      const cat = document.getElementById('nCat').value;
+      const catLabel = document.getElementById('nCat').selectedOptions[0].textContent;
+      const [lat, lng, town] = document.getElementById('nTown').value.split(',');
+      const m2 = Number(document.getElementById('nM2').value || 40);
+      const hours = Number(document.getElementById('nHours').value || 36);
+      const note = document.getElementById('nNote').value.trim() || 'Tilføjet direkte fra staben.';
+      const np = {
+        id: 'p-' + Date.now(),
+        title: `${title} · ${town}`,
+        cat, catLabel, town, year: '2026',
+        lat: Number(lat) + (Math.random() - 0.5) * 0.02,
+        lng: Number(lng) + (Math.random() - 0.5) * 0.02,
+        m2, hours, pricePerM2: 1250,
+        materials: 'Tilføjet via sagsmappe',
+        note,
+        media: [{ type: 'image', src: 'assets/sonhoej/project-1.webp', label: 'Projekt' }]
+      };
+      projects.unshift(np);
+      selectedId = np.id;
+      activeCat = cat;
+      document.querySelectorAll('#catRail .f-chip').forEach((b) => b.classList.toggle('active', b.dataset.cat === activeCat));
+      modal.classList.remove('open');
+      renderMarkers(true);
+      renderFolder();
+      runAiAnalysis('');
+    });
+
+    renderMarkers(true);
+    renderFolder();
+    runAiAnalysis('');
   </script>
 </body>
 </html>
