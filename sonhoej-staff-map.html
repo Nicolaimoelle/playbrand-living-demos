@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SonHøj A/S · Staff Denmark Job Map &amp; Screwdriver Celebration (Zero-Login Preview)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #F4F7F5;
+      color: #151618;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      padding: 20px 14px 48px;
+    }
+    .wrap { max-width: 820px; margin: 0 auto; }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #D22020;
+    }
+    .back {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(21, 22, 24, 0.14);
+      background: #FFFFFF;
+      color: #151618;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div class="badge">Staff App Preview · Zero Login · SonHøj A/S</div>
+      <a class="back" href="index.html">Master Hub</a>
+    </div>
+    <div id="mapMount"></div>
+  </div>
+  <script src="assets/staff-map/staff-job-map.js"></script>
+  <script>
+    window.PlayBrandStaffJobMap.mount(document.getElementById('mapMount'), {
+      siteId: 'sonhoej',
+      shopName: 'SonHøj A/S',
+      logoUrl: 'assets/staff-map/logo-mark.png',
+      accent: '#D22020'
+    });
+  </script>
+</body>
+</html>
