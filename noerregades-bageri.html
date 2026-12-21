@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Nørregades Bageri · Farsø siden 1986 (Kager, Snitter, Festkager &amp; Lørdagslugen) × Play Brand</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F8F4ED;
+      --bg-raised: #FFFFFF;
+      --surface: #EFE7DA;
+      --stage-bg: radial-gradient(ellipse 68% 58% at 50% 48%, #FFFFFF 0%, #F4ECE0 60%, #E8DDCC 100%);
+      --ink: #241C16;
+      --ink-muted: #5F5246;
+      --ink-soft: #8A7C6E;
+      --accent: #A57242;
+      --sage: #4F6B56;
+      --line: rgba(36, 28, 22, 0.10);
+      --line-strong: rgba(36, 28, 22, 0.22);
+      --font-serif: "Newsreader", Georgia, serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      --rail-w: 84px;
+    }
+    @media (max-width: 640px) { :root { --rail-w: 60px; } }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { min-height: 100%; background: var(--bg); color: var(--ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+
+    .trust-bar { background: #241C16; color: #F5EDE1; font-size: 11px; text-align: center; padding: 8px 14px; letter-spacing: 0.03em; }
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 12px clamp(14px, 4vw, 48px);
+      background: rgba(248, 244, 237, 0.92); backdrop-filter: blur(16px); border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: baseline; gap: 10px; text-decoration: none; color: var(--ink); }
+    .brand-name { font-family: var(--font-serif); font-size: clamp(19px, 2.4vw, 24px); font-weight: 500; }
+    .brand-sub { font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); display: none; }
+    @media (min-width: 780px) { .brand-sub { display: inline; } }
+
+    .top-acts { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .pill {
+      border: 1px solid var(--line-strong); background: var(--bg-raised); color: var(--ink);
+      font-size: 11px; font-weight: 500; padding: 6px 11px; border-radius: 999px; cursor: pointer; text-decoration: none; white-space: nowrap;
+    }
+    .pill.dark { background: var(--ink); color: #F8F4ED; border-color: var(--ink); }
+
+    .page-wrap {
+      max-width: 1280px; margin: 0 auto;
+      padding: 18px clamp(14px, 4vw, 48px) 72px;
+      padding-right: calc(var(--rail-w) + clamp(16px, 4vw, 40px));
+      transition: padding 280ms ease;
+    }
+    body.stream-off .page-wrap { padding-right: clamp(14px, 4vw, 48px); }
+
+    .cat-bar { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 14px; }
+    .cat-bar::-webkit-scrollbar { display: none; }
+    .cat-btn {
+      flex: 0 0 auto; border: 1px solid var(--line); background: transparent; color: var(--ink-muted);
+      font-size: 12px; font-weight: 500; padding: 6px 14px; border-radius: 999px; cursor: pointer;
+    }
+    .cat-btn[aria-pressed="true"] { background: var(--bg-raised); color: var(--ink); border-color: var(--line-strong); box-shadow: 0 2px 8px rgba(36,28,22,0.06); }
+
+    /* Hero 30° Orbit + Active Product Plinth */
+    .hero-grid { display: grid; grid-template-columns: 1fr; gap: 22px; align-items: center; padding-bottom: 40px; border-bottom: 1px solid var(--line); }
+    @media (min-width: 960px) { .hero-grid { grid-template-columns: minmax(0, 1.3fr) minmax(330px, 0.7fr); gap: 40px; } }
+
+    .stage {
+      position: relative; width: 100%; aspect-ratio: 4/3.25; max-height: 530px;
+      border-radius: 26px; background: var(--stage-bg); border: 1px solid var(--line);
+      overflow: hidden; touch-action: none; user-select: none; cursor: grab;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.85), 0 22px 54px rgba(36,28,22,0.07);
+    }
+    .stage:active { cursor: grabbing; }
+    .ring { position: absolute; left: 50%; top: 58%; width: 82%; height: 41%; transform: translate(-50%,-50%); border-radius: 50%; border: 1px solid rgba(165,114,66,0.28); pointer-events: none; }
+    .detent { position: absolute; left: 50%; bottom: -5px; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px #FFF; }
+    .hub { position: absolute; left: 50%; top: 16px; transform: translateX(-50%); text-align: center; pointer-events: none; z-index: 4; width: 250px; }
+    .hub-ey { font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 2px; }
+    .hub-ti { font-family: var(--font-serif); font-size: 18px; opacity: 0.78; }
+
+    .orbit-layer { position: absolute; inset: 0; pointer-events: none; z-index: 5; }
+    .slot {
+      position: absolute; left: 50%; top: 54%; width: clamp(104px, 18vw, 176px); height: clamp(104px, 18vw, 176px);
+      margin-left: calc(clamp(104px, 18vw, 176px)/-2); margin-top: calc(clamp(104px, 18vw, 176px)/-2);
+      border: 0; background: none; padding: 0; cursor: pointer; pointer-events: auto;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; will-change: transform, opacity;
+    }
+    .slot img { width: 86%; height: 82%; object-fit: contain; pointer-events: none; }
+    .sh { width: 56%; height: 12px; margin-top: -6px; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(36,28,22,0.26) 0%, transparent 76%); filter: blur(4px); }
+
+    .hud { position: absolute; left: 14px; right: 14px; bottom: 12px; z-index: 20; display: flex; justify-content: space-between; align-items: center; pointer-events: none; }
+    .hud-pill { font-size: 11px; padding: 5px 11px; border-radius: 999px; background: rgba(255,255,255,0.88); border: 1px solid var(--line); color: var(--ink-muted); pointer-events: auto; }
+    .arr { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line-strong); background: rgba(255,255,255,0.9); color: var(--ink); cursor: pointer; pointer-events: auto; }
+
+    .eyebrow { font-size: 10.5px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+    .p-title { font-family: var(--font-serif); font-size: clamp(26px, 3vw, 38px); font-weight: 400; line-height: 1.08; margin-bottom: 8px; }
+    .p-note { font-size: 13.5px; line-height: 1.55; color: var(--ink-muted); margin-bottom: 14px; }
+    .p-price { font-family: var(--font-serif); font-size: 28px; font-weight: 500; margin-bottom: 4px; }
+    .p-sub { font-size: 12px; color: var(--ink-soft); margin-bottom: 16px; }
+    .cta-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-primary { flex: 1; min-width: 170px; border: 0; background: var(--ink); color: #F8F4ED; font-size: 13px; font-weight: 500; padding: 13px 18px; border-radius: 999px; cursor: pointer; text-align: center; text-decoration: none; }
+    .btn-ghost { border: 1px solid var(--line-strong); background: var(--bg-raised); color: var(--ink); font-size: 12.5px; font-weight: 500; padding: 13px 16px; border-radius: 999px; cursor: pointer; text-decoration: none; }
+
+    /* Interactive Festkage & Kagemand Builder */
+    .section-block { margin-top: 42px; }
+    .sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 18px; }
+    .sec-head h2 { font-family: var(--font-serif); font-size: clamp(24px, 2.8vw, 32px); font-weight: 400; }
+    .sec-head span { font-size: 12px; color: var(--ink-soft); }
+
+    .builder-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+    @media (min-width: 900px) { .builder-grid { grid-template-columns: 1.15fr 0.85fr; } }
+
+    .card-box { background: var(--bg-raised); border: 1px solid var(--line); border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 14px; }
+    .chip-wrap { display: flex; flex-wrap: wrap; gap: 7px; }
+    .chip {
+      border: 1px solid var(--line-strong); background: var(--bg); color: var(--ink-muted);
+      font-size: 12px; font-weight: 500; padding: 8px 13px; border-radius: 12px; cursor: pointer;
+    }
+    .chip[aria-pressed="true"] { background: var(--ink); color: #F8F4ED; border-color: var(--ink); }
+
+    /* Lørdagslugen Dark Architectural Feature */
+    .luge-card {
+      background: #1D1713; color: #F5EDE1; border-radius: 24px; padding: clamp(20px, 4vw, 32px);
+      display: grid; grid-template-columns: 1fr; gap: 20px; align-items: center;
+    }
+    @media (min-width: 820px) { .luge-card { grid-template-columns: 1.15fr 0.85fr; } }
+    .luge-item { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid rgba(245,237,225,0.12); font-size: 13.5px; }
+    .luge-item strong { color: #E2B887; }
+
+    /* Ugens 7 Tilbud */
+    .deals-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 12px; }
+    .deal-c { background: var(--bg-raised); border: 1px solid var(--line); border-radius: 16px; padding: 14px; }
+    .deal-c.today { border-color: var(--accent); box-shadow: 0 8px 24px rgba(165,114,66,0.12); }
+    .deal-day { font-size: 10px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 5px; }
+    .deal-txt { font-family: var(--font-serif); font-size: 15.5px; line-height: 1.25; margin-bottom: 6px; }
+    .deal-pr { font-size: 12.5px; font-weight: 600; color: var(--ink); }
+
+    /* Complete Searchable Product & Price Directory */
+    .price-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+    .p-row-card {
+      background: var(--bg-raised); border: 1px solid var(--line); border-radius: 16px; padding: 13px 15px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; cursor: pointer;
+    }
+    .p-row-card:hover { border-color: var(--line-strong); }
+    .prc-name { font-family: var(--font-serif); font-size: 16px; line-height: 1.2; }
+    .prc-meta { font-size: 11px; color: var(--ink-soft); margin-top: 2px; }
+    .prc-val { font-size: 13px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+
+    /* Calm Living Side-Stream Rail */
+    .stream-rail {
+      position: fixed; top: 96px; bottom: 14px; right: 10px; width: var(--rail-w); z-index: 45;
+      border-radius: 24px; background: rgba(255,255,255,0.72); backdrop-filter: blur(18px);
+      border: 1px solid var(--line); box-shadow: 0 18px 46px rgba(36,28,22,0.08);
+      transition: transform 300ms cubic-bezier(.22,1,.36,1);
+    }
+    body.stream-off .stream-rail { transform: translateX(calc(100% + 16px)); }
+    .rail-tab {
+      position: absolute; top: 50%; left: -13px; width: 24px; height: 42px; transform: translateY(-50%);
+      border-radius: 999px; border: 1px solid var(--line-strong); background: var(--bg-raised); color: var(--ink-muted); cursor: pointer; z-index: 20;
+    }
+    body.stream-off .rail-tab { left: -34px; }
+    .rail-vp {
+      position: absolute; inset: 22px 0 22px; overflow: visible;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%);
+    }
+    .s-node {
+      position: absolute; left: 50%; top: 0; width: 66px; height: 66px; margin-left: -33px;
+      border: 0; background: none; padding: 0; cursor: pointer; display: grid; place-items: center; will-change: transform;
+    }
+    @media (max-width: 640px) { .s-node { width: 48px; height: 48px; margin-left: -24px; } }
+    .s-node img { max-width: 84%; max-height: 84%; object-fit: contain; pointer-events: none; filter: drop-shadow(0 8px 12px rgba(36,28,22,0.2)); transition: transform 240ms ease; }
+    .s-node:hover img { transform: scale(1.45) translateX(-10px); }
+
+    .toast {
+      position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 16px);
+      background: var(--ink); color: #F8F4ED; font-size: 12.5px; padding: 10px 18px; border-radius: 999px;
+      opacity: 0; pointer-events: none; transition: opacity 220ms ease, transform 220ms ease; z-index: 90;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 11.5px; color: var(--ink-soft); }
+  </style>
+</head>
+<body>
+  <div class="trust-bar">
+    Nørregade 66, 9640 Farsø · 40 år siden 1986 · 4,9★ på Facebook &amp; 4,7★ på Google · Bestil på tlf. 98 63 22 44
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="https://xn--nrregadesbageri-5tb.dk/kager/" target="_blank" rel="noopener">
+      <span class="brand-name">Nørregades Bageri</span>
+      <span class="brand-sub">Bageren i Farsø siden 1986</span>
+    </a>
+    <div class="top-acts">
+      <button class="pill" id="toggleStream" type="button">Side-Stream: Til</button>
+      <a class="pill dark" href="tel:+4598632244">Ring 98 63 22 44</a>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <nav class="cat-bar" id="catBar" aria-label="Kategorier"></nav>
+
+    <!-- 1. 30-Degree Architectural Bakery Orbit -->
+    <section class="hero-grid">
+      <div class="stage" id="stage" aria-label="Nørregades Bageri 30 graders kage-orbit">
+        <div class="ring"><div class="detent"></div></div>
+        <div class="hub">
+          <div class="hub-ey">UD AF OVNEN KL. 05:00</div>
+          <div class="hub-ti" id="hubTi">Morgenkager &amp; Snitter</div>
+        </div>
+        <div class="orbit-layer" id="orbitLayer"></div>
+        <div class="hud">
+          <span class="hud-pill" id="hudCnt">01 / 38</span>
+          <div style="display:flex;gap:6px">
+            <button class="arr" id="prevBtn" type="button" aria-label="Forrige">&#8592;</button>
+            <button class="arr" id="nextBtn" type="button" aria-label="Næste">&#8594;</button>
+          </div>
+        </div>
+      </div>
+
+      <aside>
+        <div class="eyebrow" id="pCat">Morgenkager</div>
+        <h1 class="p-title" id="pTitle">Spandauer m. syltetøj</h1>
+        <p class="p-note" id="pNote"></p>
+        <div class="p-price" id="pPrice">15 kr.</div>
+        <div class="p-sub" id="pSub">Klar i butikken kl. 06:00 · Nørregade 66, Farsø</div>
+        <div class="cta-row">
+          <button class="btn-primary" id="addListBtn" type="button">Tilføj til huskeliste (<span id="listCnt">0</span>)</button>
+          <a class="btn-ghost" href="tel:+4598632244">Ring &amp; bestil</a>
+        </div>
+      </aside>
+    </section>
+
+    <!-- 2. Interactive Festkage & Kagemand Prisberegner (Exact Real Prices) -->
+    <section class="section-block">
+      <div class="sec-head">
+        <h2>Interaktiv Festkage- &amp; Kagemandsbygger</h2>
+        <span>Præcise priser fra Nørregades Bageri — klar til telefonbestilling på 98 63 22 44</span>
+      </div>
+      <div class="builder-grid">
+        <div class="card-box">
+          <div class="eyebrow" style="margin:0">1. Vælg kagetype &amp; størrelse</div>
+          <div class="chip-wrap" id="cakeChips"></div>
+
+          <div class="eyebrow" style="margin:4px 0 0">2. Tilvalg &amp; pynt</div>
+          <div class="chip-wrap" id="addonChips"></div>
+        </div>
+
+        <div class="card-box" style="justify-content:space-between">
+          <div>
+            <div class="eyebrow" style="margin-bottom:6px">Din bestillingsoversigt</div>
+            <h3 style="font-family:var(--font-serif);font-size:24px;font-weight:400;margin-bottom:6px" id="fkName">Brunsviger Kagemand (15 pers.)</h3>
+            <p style="font-size:13px;color:var(--ink-muted);line-height:1.5" id="fkDesc">Inkl. friskbagt bund fra kl. 03:00 på Nørregade 66. Bestilles i god tid på telefonen.</p>
+          </div>
+          <div style="border-top:1px solid var(--line);padding-top:14px">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px">
+              <span style="font-size:12px;color:var(--ink-soft)">Samlet vejledende pris</span>
+              <span style="font-family:var(--font-serif);font-size:30px;font-weight:500" id="fkTotal">185 kr.</span>
+            </div>
+            <div class="cta-row">
+              <a class="btn-primary" href="tel:+4598632244">Ring og bestil: 98 63 22 44</a>
+              <button class="btn-ghost" id="copyOrderBtn" type="button">Kopiér tekst</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Lørdag Aften i Lugen (20:50–06:00) -->
+    <section class="section-block">
+      <div class="luge-card">
+        <div>
+          <div class="eyebrow" style="color:#E2B887">Farsø-tradition siden 1986 · Hver lørdag 20:50–06:00</div>
+          <h2 style="font-family:var(--font-serif);font-size:clamp(24px,3vw,34px);font-weight:400;margin-bottom:10px">Lørdag aften i lugen — direkte ud af ovnen.</h2>
+          <p style="font-size:14px;line-height:1.6;color:rgba(245,237,225,0.8)">Når resten af byen holder fri, tænder Allan ovnene på Nørregade 66. Varme rundstykker der kom ud af ovnen 1–10 minutter før, du står med dem i hånden.</p>
+        </div>
+        <div>
+          <div class="luge-item"><span>Varme rundstykker (flere slags)</span><strong>6 kr./stk.</strong></div>
+          <div class="luge-item"><span>Birkes &amp; skagenslapper</span><strong>7 kr./stk.</strong></div>
+          <div class="luge-item"><span>Smørkager &amp; snegle (m/u creme)</span><strong>15 kr./stk.</strong></div>
+          <div class="luge-item"><span>Pizzastykker (skinke / pepperoni)</span><strong>18 kr./stk.</strong></div>
+          <div class="luge-item" style="border:0"><span>Pølsehorn m. en smule ketchup</span><strong>18 kr./stk.</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Ugens 7 Faste Tilbud -->
+    <section class="section-block">
+      <div class="sec-head">
+        <h2>Ugens 7 Faste Tilbud</h2>
+        <span>Et godt tilbud hver eneste dag — 365 dage om året</span>
+      </div>
+      <div class="deals-grid" id="dealsGrid"></div>
+    </section>
+
+    <!-- 5. Komplet Udvalg & Prisoversigt -->
+    <section class="section-block">
+      <div class="sec-head">
+        <h2>Komplet Sortiment &amp; Priser</h2>
+        <span>Tryk på en kage for at se den i 30° Orbit ovenfor</span>
+      </div>
+      <div class="price-grid" id="priceGrid"></div>
+    </section>
+
+    <footer>
+      <span>Nørregades Bageri · Nørregade 66, 9640 Farsø · Tlf. 98 63 22 44 · Allanbager9640@hotmail.com · Hverdage 06–17 · Lør–Søn 06–15 · Lugen Lør 20:50–06:00</span>
+      <span>Play Brand Living Showcase</span>
+    </footer>
+  </main>
+
+  <aside class="stream-rail" id="streamRail" aria-label="Nørregades Bageri produktstrøm">
+    <button class="rail-tab" id="railTab" type="button" aria-label="Skjul eller vis produktstrøm">&#8250;</button>
+    <div class="rail-vp" id="railVp"></div>
+  </aside>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    (function () {
+      const IMG = {
+        spandauer: "assets/noerregade/spandauer.webp",
+        hindbaer: "assets/noerregade/hindbaersnitte.webp",
+        student: "assets/noerregade/studenterbroed.webp",
+        othello: "assets/noerregade/othello.webp",
+        snegl: "assets/masters/cardamom.webp",
+        wiener: "assets/masters/croissant.webp",
+        broed: "assets/masters/sourdough.webp"
+      };
+
+      const ALL_ITEMS = [
+        // Morgenkager (ud af ovnen kl. 05:00)
+        { cat: "Morgenkager", name: "Spandauer m. syltetøj", price: "15 kr.", sub: "Ud af ovnen kl. 05:00 · Klar kl. 06:00", note: "Sprødt wienerbrød bagt fra bunden med hindbærsyltetøj og glasur.", img: IMG.spandauer },
+        { cat: "Morgenkager", name: "Spandauer m. creme", price: "15 kr.", sub: "Ud af ovnen kl. 05:00 · Klar kl. 06:00", note: "Klassisk gylden spandauer fyldt med blød vaniljecreme.", img: IMG.spandauer },
+        { cat: "Morgenkager", name: "Kongesnegl", price: "19 kr.", sub: "Onsdagstilbud: 3 stk. for 50 kr.", note: "Stor, saftig remoncesnegl — en favorit hver onsdag og i weekenden.", img: IMG.snegl },
+        { cat: "Morgenkager", name: "Snegl (hvid / brun glasur)", price: "15 kr.", sub: "Også frisk i lørdagslugen kl. 20:50", note: "Med eller uden creme, hvid eller brun glasur — bagt efter opskrift fra 1986.", img: IMG.snegl },
+        { cat: "Morgenkager", name: "Hanekam", price: "15 kr.", sub: "Ud af ovnen kl. 05:00", note: "Sprød klassisk hanekam med remonce og perlesukker.", img: IMG.wiener },
+        { cat: "Morgenkager", name: "Smørkage", price: "15 kr.", sub: "Også frisk i lørdagslugen", note: "Blød smørkage med rigelig remonce og glasur til morgenkaffen.", img: IMG.snegl },
+        { cat: "Morgenkager", name: "Valnøddedrømme", price: "16 kr.", sub: "Tirsdagstilbud: 3 stk. for 40 kr.", note: "Tirsdagens faste hit på Nørregade 66.", img: IMG.wiener },
+
+        // Hjemmelavede Snitter (alle 12 fra /kager/)
+        { cat: "Snitter", name: "Hindbærsnitte", price: "Fra 18 kr. (hel plade 500 kr.)", sub: "Hjemmelavet på Nørregade · 12 slags snitter", note: "Sprød mørdej, syrlig hindbærmarmelade og hvid glasur — også som hel/halv plade.", img: IMG.hindbaer },
+        { cat: "Snitter", name: "Studenterbrød", price: "Fra 18 kr. (hel plade 500 kr.)", sub: "Hjemmelavet trøffelmasse · Også som kagemand 400 kr.", note: "Rig kakaotrøffel på mørdejsbund med glasur og krymmel.", img: IMG.student },
+        { cat: "Snitter", name: "Nürnbergsnitte", price: "Fra 18 kr.", sub: "Hjemmelavet eftermiddagskage", note: "Klassisk bager-snitte lavet af de bedste råvarer.", img: IMG.student },
+        { cat: "Snitter", name: "Jordbærsnitte", price: "Fra 18 kr.", sub: "Hjemmelavet snitte", note: "Frisk, sød jordbærsnitte til eftermiddagskaffen.", img: IMG.hindbaer },
+        { cat: "Snitter", name: "Pistaciesnitte", price: "Fra 18 kr.", sub: "Hjemmelavet snitte", note: "Aromatisk pistaciesnitte med fin glasur.", img: IMG.hindbaer },
+        { cat: "Snitter", name: "Fransk vaffel", price: "Fra 18 kr.", sub: "Hjemmelavet snitte", note: "Sprøde lag med blød smørcreme i midten.", img: IMG.wiener },
+        { cat: "Snitter", name: "Havregrynskage", price: "Fra 18 kr.", sub: "Hjemmelavet kage", note: "Gammeldags bager-havregrynskage med god tyngde.", img: IMG.student },
+        { cat: "Snitter", name: "Toscasnitte", price: "Fra 18 kr.", sub: "Hjemmelavet snitte", note: "Karamelliseret mandeltop på blød mazarinbund.", img: IMG.wiener },
+        { cat: "Snitter", name: "Øretæve", price: "Fra 18 kr.", sub: "Nordjysk bagerklassiker", note: "Elsket klassiker hos Nørregades Bageri i Farsø.", img: IMG.student },
+        { cat: "Snitter", name: "Chokolade-kokos", price: "Fra 18 kr.", sub: "Hjemmelavet snitte", note: "Fyldig chokolade og ristet kokos.", img: IMG.student },
+        { cat: "Snitter", name: "Makronsnitte", price: "Fra 18 kr.", sub: "Hjemmelavet snitte", note: "Sprød makrontop og blød bund.", img: IMG.hindbaer },
+        { cat: "Snitter", name: "Nat & dag", price: "Fra 18 kr.", sub: "Hjemmelavet snitte", note: "Halv lys, halv mørk glasur — klassisk kage til kaffen.", img: IMG.student },
+
+        // Festkager, Lagkager & Kranse (exact prices from /fest-kager/)
+        { cat: "Festkager", name: "Othellolagkage (12 pers.)", price: "275 kr.", sub: "Lille (6 pers.) 135 kr. · Hindbær, creme, makroner & marcipan", note: "Klassisk dansk festlagkage med brun glasur, flødetoppe og marcipanbånd.", img: IMG.othello },
+        { cat: "Festkager", name: "Flødelagkage (12 pers.)", price: "275 kr.", sub: "Hindbær, creme & makroner", note: "Friskpisket fløde og bagerens egen lagkagebund — kan bestilles med billede.", img: IMG.othello },
+        { cat: "Festkager", name: "Brunsviger Kagemand", price: "185 kr. / 225 kr.", sub: "15 pers. 185 kr. · 25 pers. 225 kr.", note: "Fødselsdagsklassiker med blød dej og rigelig brun farin-remonce.", img: IMG.snegl },
+        { cat: "Festkager", name: "Wienerbrød Kagemand (20 pers.)", price: "275 kr.", sub: "Plade wienerbrød kagemand 350 kr. (m. tekst 375 kr.)", note: "Sprød wienerbrødskagemand til fødselsdag og jubilæum.", img: IMG.spandauer },
+        { cat: "Festkager", name: "Studenterbrød / Hindbærsnitte Kagemand", price: "400 kr.", sub: "25 personer · Også i snegle, chokolade, trøffel & trøffelelefant", note: "Kæmpe kagemand til 25 personer — laves på bestilling.", img: IMG.student },
+        { cat: "Festkager", name: "Brownie Kagemand (25 pers.)", price: "575 kr.", sub: "25 personer", note: "Intens, konfektagtig brownie formet som festkage.", img: IMG.student },
+        { cat: "Festkager", name: "Oval Wienerkrans / Kaffekrans", price: "130 kr.", sub: "12 personer", note: "Perfekt til mødet, eftermiddagskaffen eller foreningen.", img: IMG.wiener },
+        { cat: "Festkager", name: "Svesketærte (12 pers.)", price: "300 kr.", sub: "Sukkerfri udgave 325 kr.", note: "Traditionel bager-svesketærte lavet fra bunden.", img: IMG.othello },
+        { cat: "Festkager", name: "Walesstang / Roulade m. fløde", price: "65 kr. / 75 kr.", sub: "Oval brunsviger m. fløde 75 kr.", note: "Hurtig klassiker til weekendgæsterne.", img: IMG.othello },
+        { cat: "Festkager", name: "Skærekager (Gulerod, Drømme, Citron, Choko)", price: "275 kr. / 500 kr.", sub: "Halv (25 pers.) 275 kr. · Hel (50 pers.) 500 kr.", note: "Gulerodskage m. ostecreme, Chokoladekage, Præstegårdskage, Citronkage eller Drømmekage.", img: IMG.hindbaer },
+
+        // Lørdagslugen & Brød (exact prices from /loerdag-aften/ & /daglige-tilbud/)
+        { cat: "Lørdag & Brød", name: "Friskbagte Rundstykker", price: "6 kr./stk.", sub: "Birkes & skagenslapper 7 kr. · Over 10 slags hver dag", note: "Bages hver morgen — og rygende varme direkte fra lørdagslugen kl. 20:50.", img: IMG.broed },
+        { cat: "Lørdag & Brød", name: "Herregårdsbrød & Franskbrød", price: "25 kr. / 2 for 50 kr.", sub: "Onsdag: Herregårdsbrød 25 kr. · Torsdag: 2 franskbrød 50 kr.", note: "Bagt med hjertet af Allan og holdet på Nørregade 66.", img: IMG.broed },
+        { cat: "Lørdag & Brød", name: "Pizzastykker & Pølsehorn (Lugen)", price: "18 kr./stk.", sub: "Kun lørdag aften kl. 20:50–06:00", note: "Pizzastykker m. skinke eller pepperoni og pølsehorn m. ketchup lige fra ovnen.", img: IMG.wiener },
+        { cat: "Lørdag & Brød", name: "Weekendpakke (Fre–Søn)", price: "65 kr.", sub: "6 rundstykker + leverpostej eller 3 morgenkager", note: "Farsøs faste weekendtilbud fredag, lørdag og søndag.", img: IMG.spandauer }
+      ];
+
+      const DEALS = [
+        { d: 1, day: "Mandag", txt: "Mange slags rundstykker", pr: "6 kr. · birkes/skagens 7 kr." },
+        { d: 2, day: "Tirsdag", txt: "Valnøddedrømme", pr: "3 stk. 40 kr. (1 stk. 16 kr.)" },
+        { d: 3, day: "Onsdag", txt: "Onsdagssnegle + Herregårdsbrød", pr: "3 snegle 50 kr. · Brød 25 kr." },
+        { d: 4, day: "Torsdag", txt: "To franskbrød", pr: "2 stk. for 50 kr." },
+        { d: 5, day: "Fredag", txt: "6 rundstykker + leverpostej el. 3 kager", pr: "Kun 65 kr." },
+        { d: 6, day: "Lørdag", txt: "6 rundstykker + leverpostej el. 3 kager", pr: "Kun 65 kr." },
+        { d: 0, day: "Søndag", txt: "6 rundstykker + leverpostej el. 3 kager", pr: "Kun 65 kr." }
+      ];
+
+      const CAKES = [
+        { id: "br15", label: "Brunsviger Kagemand (15 pers.)", base: 185, desc: "Klassisk brunsviger kagemand til 15 personer." },
+        { id: "br25", label: "Brunsviger Kagemand (25 pers.)", base: 225, desc: "Stor brunsviger kagemand til 25 personer." },
+        { id: "vb15", label: "Vandbakkelse Kagemand (15 pers.)", base: 185, desc: "Let vandbakkelse kagemand til 15 personer." },
+        { id: "wb20", label: "Wienerbrød Kagemand (20 pers.)", base: 275, desc: "Sprød wienerbrødskagemand til 20 personer." },
+        { id: "st25", label: "Studenterbrød / Hindbær Kagemand (25 pers.)", base: 400, desc: "Kæmpe kagemand til 25 personer (også trøffel/snegle)." },
+        { id: "bw25", label: "Brownie Kagemand (25 pers.)", base: 575, desc: "Fyldig brownie kagemand til 25 personer." },
+        { id: "oth12", label: "Othellolagkage (12 pers.)", base: 275, desc: "Hindbær, creme, makroner, brun glasur og marcipan." },
+        { id: "pl40", label: "Hel plade Hindbær / Studenterbrød (40 pers.)", base: 500, desc: "Hel bagerplade til 40–50 personer." },
+        { id: "pl20", label: "Halv plade Hindbær / Studenterbrød (20 pers.)", base: 275, desc: "Halv bagerplade til 20 personer." },
+        { id: "kr12", label: "Oval Wienerkrans / Kaffekrans (12 pers.)", base: 130, desc: "Perfekt til 12 personer ved kaffebordet." }
+      ];
+      const ADDONS = [
+        { id: "txt", label: "Personlig tekst (+25 kr.)", price: 25 },
+        { id: "smor", label: "Smørcreme & gelé (+35 kr.)", price: 35 },
+        { id: "flode", label: "Ekstra fløde (+125 kr.)", price: 125 },
+        { id: "marc", label: "Marcipanovertræk (+125 kr.)", price: 125 }
+      ];
+
+      let activeCat = "Alle";
+      let items = ALL_ITEMS.slice();
+      let listItems = [];
+      let selCake = CAKES[0];
+      let selAddons = new Set();
+      let streamOn = true;
+
+      let pos = 0, targetPos = 0, vel = 0, dragging = false, dragX = 0, dragPos = 0, lastX = 0, lastT = 0, lastFront = -1, hovering = false;
+
+      const stage = document.getElementById("stage");
+      const orbitLayer = document.getElementById("orbitLayer");
+      const railVp = document.getElementById("railVp");
+      const toast = document.getElementById("toast");
+
+      function showToast(m) {
+        toast.textContent = m; toast.classList.add("show");
+        clearTimeout(showToast._t); showToast._t = setTimeout(() => toast.classList.remove("show"), 2400);
+      }
+      function mod(n, m) { return ((n % m) + m) % m; }
+
+      // 8 Virtualised Orbit Slots
+      const SLOTS = 8, slots = [];
+      for (let i = 0; i < SLOTS; i++) {
+        const b = document.createElement("button"); b.type = "button"; b.className = "slot";
+        const im = document.createElement("img"); im.decoding = "async";
+        const sh = document.createElement("div"); sh.className = "sh";
+        b.appendChild(im); b.appendChild(sh);
+        b.addEventListener("click", () => { const v = Number(b.dataset.vidx); if (!Number.isNaN(v)) { targetPos = v; vel = 0; } });
+        orbitLayer.appendChild(b);
+        slots.push({ el: b, img: im, src: "" });
+      }
+
+      // Side-Stream Rail Nodes
+      const S_NODES = 10, sNodes = [];
+      let sScroll = 0, sSpd = 0.45, sHover = false;
+      for (let i = 0; i < S_NODES; i++) {
+        const b = document.createElement("button"); b.type = "button"; b.className = "s-node";
+        const im = document.createElement("img"); im.decoding = "async";
+        b.appendChild(im);
+        b.addEventListener("pointerenter", () => { sHover = true; });
+        b.addEventListener("pointerleave", () => { sHover = false; });
+        b.addEventListener("click", () => { if (b._idx != null) { targetPos = b._idx; vel = 0; window.scrollTo({ top: 0, behavior: "smooth" }); } });
+        railVp.appendChild(b);
+        sNodes.push({ el: b, img: im, src: "" });
+      }
+
+      function updatePlinth(idx) {
+        const it = items[mod(idx, items.length)];
+        document.getElementById("pCat").textContent = it.cat;
+        document.getElementById("pTitle").textContent = it.name;
+        document.getElementById("pNote").textContent = it.note;
+        document.getElementById("pPrice").textContent = it.price;
+        document.getElementById("pSub").textContent = it.sub;
+        document.getElementById("hudCnt").textContent = String(mod(idx, items.length) + 1).padStart(2, "0") + " / " + String(items.length).padStart(2, "0");
+      }
+
+      function tick() {
+        if (!document.hidden) {
+          if (!dragging) {
+            if (Math.abs(vel) > 0.002) { pos += vel; vel *= 0.92; targetPos = Math.round(pos + vel * 5); }
+            else if (!hovering) { pos += 0.0022; targetPos = Math.round(pos); }
+            else { const df = targetPos - pos; pos += df * 0.14; if (Math.abs(df) < 0.001) pos = targetPos; }
+          }
+          const r = stage.getBoundingClientRect();
+          const rx = Math.min(r.width * 0.39, 310), ry = rx * 0.5;
+          const ci = Math.round(pos);
+          if (ci !== lastFront) { lastFront = ci; updatePlinth(ci); }
+          for (let s = 0; s < SLOTS; s++) {
+            const vIdx = ci + (s - 3), d = vIdx - pos, a = (d / SLOTS) * Math.PI * 2;
+            const sa = Math.sin(a), ca = Math.cos(a), dep = (ca + 1) * 0.5;
+            const x = sa * rx, y = ca * ry * 0.78 - (1 - dep) * 14, sc = 0.54 + dep * 0.62;
+            const ef = Math.max(0, Math.min(1, (3.85 - Math.abs(d)) / 0.85));
+            const nd = slots[s], it = items[mod(vIdx, items.length)];
+            if (nd.src !== it.img) { nd.src = it.img; nd.img.src = it.img; nd.img.alt = it.name; }
+            nd.el.dataset.vidx = String(vIdx);
+            nd.el.style.zIndex = String(Math.round(dep * 100) + 10);
+            nd.el.style.opacity = ((0.35 + dep * 0.65) * ef).toFixed(3);
+            nd.el.style.filter = dep < 0.45 ? "blur(" + ((0.45 - dep) * 3).toFixed(1) + "px)" : "none";
+            nd.el.style.transform = "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0) scale(" + sc.toFixed(3) + ")";
+          }
+          if (streamOn) {
+            sSpd += ((sHover ? 0 : 0.45) - sSpd) * 0.1;
+            sScroll += sSpd;
+            const sp = window.innerWidth <= 640 ? 64 : 84;
+            const bi = Math.floor(sScroll / sp), frac = sScroll - bi * sp;
+            for (let i = 0; i < S_NODES; i++) {
+              const vIdx = bi - i, y = i * sp + frac - sp;
+              const itIdx = mod(vIdx, items.length), it = items[itIdx], nd = sNodes[i];
+              if (nd.src !== it.img) { nd.src = it.img; nd.img.src = it.img; nd.img.alt = it.name; }
+              nd.el._idx = itIdx;
+              nd.el.style.transform = "translate3d(" + (Math.sin(y * 0.012 + i) * 3).toFixed(1) + "px," + y.toFixed(1) + "px,0)";
+            }
+          }
+        }
+        requestAnimationFrame(tick);
+      }
+
+      stage.addEventListener("pointerenter", () => { hovering = true; });
+      stage.addEventListener("pointerleave", () => { hovering = false; });
+      stage.addEventListener("pointerdown", (e) => {
+        if (e.target.closest(".hud")) return;
+        dragging = true; vel = 0; dragX = e.clientX; dragPos = pos; lastX = e.clientX; lastT = performance.now();
+        stage.setPointerCapture(e.pointerId);
+      });
+      stage.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        const sens = Math.max(115, stage.clientWidth * 0.25);
+        pos = dragPos - (e.clientX - dragX) / sens; targetPos = Math.round(pos);
+        const now = performance.now(), dt = Math.max(8, now - lastT);
+        vel = -((e.clientX - lastX) / sens) * (16 / dt); lastX = e.clientX; lastT = now;
+      });
+      const up = () => { if (!dragging) return; dragging = false; targetPos = Math.round(pos + vel * 4); };
+      stage.addEventListener("pointerup", up); stage.addEventListener("pointercancel", up);
+      document.getElementById("prevBtn").addEventListener("click", () => { hovering = true; targetPos = Math.round(targetPos) - 1; vel = 0; });
+      document.getElementById("nextBtn").addEventListener("click", () => { hovering = true; targetPos = Math.round(targetPos) + 1; vel = 0; });
+
+      function buildCats() {
+        const cats = ["Alle", "Morgenkager", "Snitter", "Festkager", "Lørdag & Brød"];
+        const bar = document.getElementById("catBar"); bar.innerHTML = "";
+        cats.forEach((c) => {
+          const b = document.createElement("button"); b.type = "button"; b.className = "cat-btn";
+          const cnt = c === "Alle" ? ALL_ITEMS.length : ALL_ITEMS.filter((x) => x.cat === c).length;
+          b.textContent = c + " (" + cnt + ")";
+          b.setAttribute("aria-pressed", c === activeCat ? "true" : "false");
+          b.addEventListener("click", () => {
+            activeCat = c;
+            items = c === "Alle" ? ALL_ITEMS.slice() : ALL_ITEMS.filter((x) => x.cat === c);
+            pos = 0; targetPos = 0; lastFront = -1;
+            document.getElementById("hubTi").textContent = c === "Alle" ? "Hele Sortimentet (" + items.length + ")" : c;
+            buildCats(); renderPriceGrid(); updatePlinth(0);
+          });
+          bar.appendChild(b);
+        });
+      }
+
+      function renderPriceGrid() {
+        const grid = document.getElementById("priceGrid"); grid.innerHTML = "";
+        items.forEach((it, idx) => {
+          const d = document.createElement("div"); d.className = "p-row-card";
+          d.innerHTML = '<div><div class="prc-name">' + it.name + '</div><div class="prc-meta">' + it.cat + ' · ' + it.sub + '</div></div><div class="prc-val">' + it.price + '</div>';
+          d.addEventListener("click", () => { hovering = true; targetPos = idx; vel = 0; window.scrollTo({ top: 0, behavior: "smooth" }); });
+          grid.appendChild(d);
+        });
+      }
+
+      function renderBuilder() {
+        const cc = document.getElementById("cakeChips"); cc.innerHTML = "";
+        CAKES.forEach((c) => {
+          const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = c.label;
+          b.setAttribute("aria-pressed", c.id === selCake.id ? "true" : "false");
+          b.addEventListener("click", () => { selCake = c; renderBuilder(); });
+          cc.appendChild(b);
+        });
+        const ac = document.getElementById("addonChips"); ac.innerHTML = "";
+        let extra = 0;
+        ADDONS.forEach((a) => {
+          const on = selAddons.has(a.id); if (on) extra += a.price;
+          const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = a.label;
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+          b.addEventListener("click", () => { if (on) selAddons.delete(a.id); else selAddons.add(a.id); renderBuilder(); });
+          ac.appendChild(b);
+        });
+        document.getElementById("fkName").textContent = selCake.label;
+        const addNames = ADDONS.filter((a) => selAddons.has(a.id)).map((a) => a.label.split(" (")[0]);
+        document.getElementById("fkDesc").textContent = selCake.desc + (addNames.length ? " Tilvalg: " + addNames.join(", ") + "." : "");
+        document.getElementById("fkTotal").textContent = (selCake.base + extra) + " kr.";
+      }
+
+      // Deals strip (highlight today)
+      const todayDow = new Date().getDay();
+      const dg = document.getElementById("dealsGrid");
+      DEALS.forEach((dl) => {
+        const el = document.createElement("div"); el.className = "deal-c" + (dl.d === todayDow ? " today" : "");
+        el.innerHTML = '<div class="deal-day">' + dl.day + (dl.d === todayDow ? " · I DAG" : "") + '</div><div class="deal-txt">' + dl.txt + '</div><div class="deal-pr">' + dl.pr + '</div>';
+        dg.appendChild(el);
+      });
+
+      document.getElementById("addListBtn").addEventListener("click", () => {
+        const it = items[mod(Math.round(pos), items.length)];
+        listItems.push(it.name + " (" + it.price + ")");
+        document.getElementById("listCnt").textContent = String(listItems.length);
+        showToast("Tilføjet til huskeliste: " + it.name);
+      });
+
+      document.getElementById("copyOrderBtn").addEventListener("click", () => {
+        const txt = "Hej Nørregades Bageri — jeg vil gerne bestille: " + document.getElementById("fkName").textContent + " (" + document.getElementById("fkTotal").textContent + ").";
+        if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+        showToast("Bestillingstekst kopieret — klar til opkald eller besked");
+      });
+
+      function setStream(on) {
+        streamOn = on; document.body.classList.toggle("stream-off", !streamOn);
+        document.getElementById("toggleStream").textContent = streamOn ? "Side-Stream: Til" : "Side-Stream: Fra";
+        document.getElementById("railTab").innerHTML = streamOn ? "&#8250;" : "&#8249;";
+      }
+      document.getElementById("toggleStream").addEventListener("click", () => setStream(!streamOn));
+      document.getElementById("railTab").addEventListener("click", () => setStream(!streamOn));
+
+      buildCats();
+      renderPriceGrid();
+      renderBuilder();
+      updatePlinth(0);
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>
