@@ -1183,30 +1183,32 @@
     }
 
     document.getElementById('btnBriefing3').addEventListener('click', openLast3Briefing);
-    document.getElementById('briefCloseBtn').addEventListener('click', () => {
-      stopBriefingTimer();
-      document.getElementById('briefModal').classList.remove('open');
-    });
-    document.getElementById('briefNextBtn').addEventListener('click', () => {
-      briefIdx = (briefIdx + 1) % briefSlides.length;
-      renderBriefSlide();
-    });
-    document.getElementById('briefPrevBtn').addEventListener('click', () => {
-      briefIdx = (briefIdx - 1 + briefSlides.length) % briefSlides.length;
-      renderBriefSlide();
-    });
-    document.getElementById('briefPlayBtn').addEventListener('click', () => {
-      briefPlaying = !briefPlaying;
-      document.getElementById('briefPlayBtn').textContent = briefPlaying ? 'Pause' : 'Afspil';
-      if (!briefPlaying) stopBriefingTimer();
-      else startBriefAutoPlay();
-    });
-    document.getElementById('briefVoiceBtn').addEventListener('click', (e) => {
-      briefVoice = !briefVoice;
-      e.target.classList.toggle('active', briefVoice);
-      e.target.textContent = briefVoice ? 'Dansk stemme: TIL' : 'Dansk stemme: FRA';
-      if (briefVoice) renderBriefSlide();
-      else try { window.speechSynthesis.cancel(); } catch {}
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('briefCloseBtn').addEventListener('click', () => {
+        stopBriefingTimer();
+        document.getElementById('briefModal').classList.remove('open');
+      });
+      document.getElementById('briefNextBtn').addEventListener('click', () => {
+        briefIdx = (briefIdx + 1) % briefSlides.length;
+        renderBriefSlide();
+      });
+      document.getElementById('briefPrevBtn').addEventListener('click', () => {
+        briefIdx = (briefIdx - 1 + briefSlides.length) % briefSlides.length;
+        renderBriefSlide();
+      });
+      document.getElementById('briefPlayBtn').addEventListener('click', () => {
+        briefPlaying = !briefPlaying;
+        document.getElementById('briefPlayBtn').textContent = briefPlaying ? 'Pause' : 'Afspil';
+        if (!briefPlaying) stopBriefingTimer();
+        else startBriefAutoPlay();
+      });
+      document.getElementById('briefVoiceBtn').addEventListener('click', (e) => {
+        briefVoice = !briefVoice;
+        e.target.classList.toggle('active', briefVoice);
+        e.target.textContent = briefVoice ? 'Dansk stemme: TIL' : 'Dansk stemme: FRA';
+        if (briefVoice) renderBriefSlide();
+        else try { window.speechSynthesis.cancel(); } catch {}
+      });
     });
 
     // Wire voice / text commands for "sidste 3 projekter" & "pakkeliste"
