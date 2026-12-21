@@ -275,6 +275,206 @@
     }
     .ai-analysis strong { color: #E3B98A; }
 
+    /* SonHøj AI Bot Quick Commands, Mic & Packing Checklist */
+    .ai-quick-rail {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+    .ai-quick-rail::-webkit-scrollbar { display: none; }
+    .ai-qchip {
+      flex: 0 0 auto;
+      padding: 7px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(227, 185, 138, 0.35);
+      background: rgba(227, 185, 138, 0.10);
+      color: #F6E4CB;
+      font-family: var(--sans);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .ai-qchip.is-primary {
+      background: var(--red);
+      border-color: var(--red);
+      color: #FFFFFF;
+    }
+    .mic-btn {
+      padding: 0 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .mic-btn.is-listening {
+      background: var(--red);
+      border-color: var(--red);
+    }
+    .pack-box {
+      display: none;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(227, 185, 138, 0.28);
+      border-radius: 12px;
+      padding: 12px;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .pack-box.open { display: flex; }
+    .pack-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #E3B98A;
+    }
+    .pack-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .pack-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 10px;
+      border-radius: 9px;
+      background: rgba(0, 0, 0, 0.26);
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+    .pack-item input { accent-color: var(--red); width: 15px; height: 15px; }
+    .pack-item.done { opacity: 0.55; text-decoration: line-through; }
+
+    /* Cinema Visual & Spoken Project Briefing Player Modal */
+    .brief-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 950;
+      background: rgba(15, 16, 18, 0.84);
+      backdrop-filter: blur(8px);
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .brief-bg.open { display: flex; }
+    .brief-player {
+      width: min(760px, 100%);
+      max-height: 92vh;
+      overflow-y: auto;
+      background: #141518;
+      color: #F6F4F0;
+      border: 1px solid rgba(227, 185, 138, 0.34);
+      border-radius: 22px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 32px 72px rgba(0, 0, 0, 0.6);
+    }
+    .brief-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .brief-bars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .b-bar {
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      overflow: hidden;
+    }
+    .b-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--red);
+      transition: width 0.25s linear;
+    }
+    .brief-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #0D0E10;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .brief-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      animation: kenBurns 6.5s ease-in-out infinite alternate;
+    }
+    @keyframes kenBurns {
+      from { transform: scale(1); }
+      to { transform: scale(1.07); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .brief-stage img { animation: none !important; }
+    }
+    .brief-caption {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      padding: 28px 16px 14px;
+      background: linear-gradient(180deg, transparent 0%, rgba(15, 16, 18, 0.92) 82%);
+    }
+    .brief-kicker { font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #E3B98A; }
+    .brief-name { font-family: var(--serif); font-size: clamp(22px, 3vw, 28px); font-weight: 500; line-height: 1.12; margin-top: 2px; }
+    .brief-scores {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .b-score {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .b-score-val { font-family: var(--serif); font-size: 19px; font-weight: 600; color: #E3B98A; }
+    .b-score-lbl { font-size: 10.5px; color: rgba(246, 244, 240, 0.68); margin-top: 2px; }
+    .brief-summary {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.90);
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .brief-ctrls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .b-btn {
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.06);
+      color: #FFFFFF;
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .b-btn.active { background: var(--red); border-color: var(--red); }
+
     /* Active Project Folder Card */
     .folder-card {
       background: var(--surface);
@@ -452,17 +652,27 @@
 
       <!-- RIGHT: ENCRYPTED PROJECT AI ANALYST + ACTIVE PROJECT FOLDER -->
       <div class="side-col">
-        <!-- 1. Private AI Analyst Connected to All Project Folders -->
-        <section class="ai-card" aria-label="Krypteret Projekt-AI">
+        <!-- 1. Private SonHøj AI Bot Connected to All Project Folders -->
+        <section class="ai-card" aria-label="SonHøj AI Bot">
           <div class="ai-eyebrow">
-            <span>Krypteret Projekt-AI · Egne historiske data</span>
+            <span>SonHøj AI Bot · Krypteret internt</span>
             <span>AES-256 · Privat</span>
           </div>
-          <h2 class="ai-title" id="aiHeading">Samlet analyse &amp; forslag til næste opgave</h2>
-          <div class="ai-ask-row">
-            <input type="text" id="aiQuery" placeholder="Spørg f.eks.: “Ny 45 m² terrasse i Farsø — timer &amp; materialer?”" />
-            <button type="button" class="btn-red" id="aiAskBtn">Analysér</button>
+          <h2 class="ai-title" id="aiHeading">Briefing, pakkeliste &amp; projekt-analyse</h2>
+
+          <!-- 1-Tap AI Bot Commands -->
+          <div class="ai-quick-rail">
+            <button type="button" class="ai-qchip is-primary" id="btnBriefing3">Vis sidste 3 projekter (Briefing)</button>
+            <button type="button" class="ai-qchip" id="btnPackTerrasse">Morgenbriefing: Terrasse</button>
+            <button type="button" class="ai-qchip" id="btnPackTag">Pakkeliste: Tagarbejde</button>
           </div>
+
+          <div class="ai-ask-row">
+            <input type="text" id="aiQuery" placeholder="Sig eller skriv: “Vis sidste 3 projekter” eller “Pakkeliste 45 m² terrasse”" />
+            <button type="button" class="mic-btn" id="aiMicBtn" title="Tal dansk til SonHøj AI Bot">Tal</button>
+            <button type="button" class="btn-red" id="aiAskBtn">Kør</button>
+          </div>
+
           <div class="ai-metrics">
             <div class="ai-m">
               <div class="ai-m-val" id="mCount">6</div>
@@ -477,7 +687,17 @@
               <div class="ai-m-lbl">Snit kr. / m²</div>
             </div>
           </div>
+
           <div class="ai-analysis" id="aiOutput"></div>
+
+          <!-- Interactive Pre-Job Material & Tool Packing Checklist -->
+          <div class="pack-box" id="packBox">
+            <div class="pack-head">
+              <span id="packTitle">Pakkeliste til bilen</span>
+              <span id="packCount">0 / 6 pakket</span>
+            </div>
+            <div class="pack-list" id="packList"></div>
+          </div>
         </section>
 
         <!-- 2. Selected Project Folder (Photos, Videos & Job Specs) -->
@@ -819,6 +1039,256 @@
     renderMarkers(true);
     renderFolder();
     runAiAnalysis('');
+
+    // =========================================================================
+    // SONHØJ AI BOT PHASE 1: VISUAL BRIEFING PLAYER + PACKING CHECKLIST + VOICE
+    // =========================================================================
+    const PACK_TEMPLATES = {
+      terrasse: (m2) => [
+        `${Math.round(m2 * 7.2)} lbm douglasgran / hårdttræsbrædder (inkl. 8% spild)`,
+        `${Math.round(m2 * 2.2)} lbm trykimprægnerede strøer (c/c 45 cm)`,
+        `${Math.round(m2 * 26)} stk. A4 rustfri terrasseskruer / skjulte clips`,
+        `${Math.round(m2 * 1.1)} m² ukrudtsdug + ${Math.max(12, Math.round(m2 * 0.6))} stk. stolpesko`,
+        'Værktøj: Kap-/geringssav, dyksav, skruemaskine, forbor & 2m vaterpas',
+        'Husk fra Farsø & Sjørup: Forbor alle brædder ved ender for 0 revner'
+      ],
+      tag: (m2) => [
+        `${Math.round(m2 * 1.08)} m² matsort ståltag / tagplader + rygning`,
+        `${Math.round(m2 * 1.15)} m² diffusionsåbent undertag + klemlister`,
+        `${Math.round(m2 * 0.25)} lbm zinktagrender + nedløb & rendejern`,
+        'Ekstra stormklamper & forstærkede vindskeder (vestjysk/kystnær vind)',
+        'Værktøj: Sømpistol, faldsele, stilladskontrol & pladesaks',
+        'Tjek vejrudsigt & afdækning før gammelt tag tages af'
+      ],
+      default: (m2) => [
+        `Materialepakke beregnet til ca. ${m2} m² inkl. 10% skærespild`,
+        'A4 skruer, fugemasse, kiler & beslag til hele opgaven',
+        'Afdækningsfilt, støvsuger & affaldssække til pæn aflevering',
+        'Opmålingslaser, vaterpas & mobil klar til Før/Efter-fotos i sagsmappen'
+      ]
+    };
+
+    function showPackingChecklist(cat, m2) {
+      const box = document.getElementById('packBox');
+      const listEl = document.getElementById('packList');
+      const titleEl = document.getElementById('packTitle');
+      const countEl = document.getElementById('packCount');
+      const items = (PACK_TEMPLATES[cat] || PACK_TEMPLATES.default)(m2 || 45);
+      titleEl.textContent = `Pakkeliste til bilen · ${cat === 'terrasse' ? 'Terrasse' : cat === 'tag' ? 'Tagarbejde' : 'Opgave'} (${m2 || 45} m²)`;
+      listEl.innerHTML = '';
+      box.classList.add('open');
+
+      function updatePackCount() {
+        const checked = listEl.querySelectorAll('input:checked').length;
+        countEl.textContent = `${checked} / ${items.length} pakket`;
+      }
+      items.forEach((txt) => {
+        const lbl = document.createElement('label');
+        lbl.className = 'pack-item';
+        lbl.innerHTML = `<input type="checkbox" /><span>${txt}</span>`;
+        lbl.querySelector('input').addEventListener('change', (e) => {
+          lbl.classList.toggle('done', e.target.checked);
+          updatePackCount();
+        });
+        listEl.appendChild(lbl);
+      });
+      updatePackCount();
+    }
+
+    document.getElementById('btnPackTerrasse').addEventListener('click', () => {
+      activeCat = 'terrasse';
+      document.querySelectorAll('#catRail .f-chip').forEach((b) => b.classList.toggle('active', b.dataset.cat === 'terrasse'));
+      const first = projects.find((p) => p.cat === 'terrasse');
+      if (first) selectedId = first.id;
+      renderMarkers(true);
+      renderFolder();
+      runAiAnalysis('45 m² terrasse');
+      showPackingChecklist('terrasse', 45);
+    });
+
+    document.getElementById('btnPackTag').addEventListener('click', () => {
+      activeCat = 'tag';
+      document.querySelectorAll('#catRail .f-chip').forEach((b) => b.classList.toggle('active', b.dataset.cat === 'tag'));
+      const first = projects.find((p) => p.cat === 'tag');
+      if (first) selectedId = first.id;
+      renderMarkers(true);
+      renderFolder();
+      runAiAnalysis('140 m² tag');
+      showPackingChecklist('tag', 140);
+    });
+
+    // Cinema Visual & Spoken "Last 3 Projects" Briefing Player
+    let briefSlides = [], briefIdx = 0, briefTimer = null, briefPlaying = true, briefVoice = false;
+
+    function speakDanish(text) {
+      if (!briefVoice || !('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'da-DK';
+        u.rate = 1.02;
+        window.speechSynthesis.speak(u);
+      } catch {}
+    }
+
+    function stopBriefingTimer() {
+      if (briefTimer) { clearInterval(briefTimer); briefTimer = null; }
+      try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch {}
+    }
+
+    function renderBriefSlide() {
+      const p = briefSlides[briefIdx];
+      if (!p) return;
+      const img = (p.media && p.media[0] && p.media[0].src) || 'assets/sonhoej/project-1.webp';
+      document.getElementById('briefImg').src = img;
+      document.getElementById('briefKicker').textContent = `Projekt ${briefIdx + 1} af ${briefSlides.length} · ${p.catLabel} · ${p.town} (${p.year})`;
+      document.getElementById('briefName').textContent = p.title;
+      document.getElementById('briefTime').textContent = briefIdx === 0 ? '0 dages forsinkelse' : (briefIdx === 1 ? '2 dage (planlagt)' : '1 dag før tid');
+      document.getElementById('briefEff').textContent = `${p.hours} t (${p.m2} m²)`;
+      document.getElementById('briefQual').textContent = '5,0 / 5 · Høj kvalitet';
+      const narration = `Projekt ${briefIdx + 1}: ${p.title}. Udført i ${p.town} på ${p.hours} timer for ${p.m2} kvadratmeter. ${p.note}`;
+      document.getElementById('briefSummary').innerHTML = `<strong>Kvalitets- &amp; procesvurdering:</strong> ${p.note}<br /><span style="color:#E3B98A;">Materialer:</span> ${p.materials}.`;
+
+      // Update progress bars
+      for (let i = 0; i < 3; i++) {
+        const fill = document.getElementById('bFill' + i);
+        if (fill) fill.style.width = i < briefIdx ? '100%' : (i === briefIdx ? '100%' : '0%');
+      }
+
+      // Live map fly-to matching pin in background!
+      selectedId = p.id;
+      map.flyTo([p.lat, p.lng], 13, { duration: 0.9 });
+      renderFolder();
+      renderMarkers(false);
+      speakDanish(narration);
+    }
+
+    function startBriefAutoPlay() {
+      stopBriefingTimer();
+      briefPlaying = true;
+      document.getElementById('briefPlayBtn').textContent = 'Pause';
+      briefTimer = setInterval(() => {
+        if (!briefPlaying) return;
+        briefIdx = (briefIdx + 1) % briefSlides.length;
+        renderBriefSlide();
+      }, 6000);
+    }
+
+    function openLast3Briefing() {
+      briefSlides = projects.slice(0, 3);
+      briefIdx = 0;
+      document.getElementById('briefModal').classList.add('open');
+      renderBriefSlide();
+      startBriefAutoPlay();
+    }
+
+    document.getElementById('btnBriefing3').addEventListener('click', openLast3Briefing);
+    document.getElementById('briefCloseBtn').addEventListener('click', () => {
+      stopBriefingTimer();
+      document.getElementById('briefModal').classList.remove('open');
+    });
+    document.getElementById('briefNextBtn').addEventListener('click', () => {
+      briefIdx = (briefIdx + 1) % briefSlides.length;
+      renderBriefSlide();
+    });
+    document.getElementById('briefPrevBtn').addEventListener('click', () => {
+      briefIdx = (briefIdx - 1 + briefSlides.length) % briefSlides.length;
+      renderBriefSlide();
+    });
+    document.getElementById('briefPlayBtn').addEventListener('click', () => {
+      briefPlaying = !briefPlaying;
+      document.getElementById('briefPlayBtn').textContent = briefPlaying ? 'Pause' : 'Afspil';
+      if (!briefPlaying) stopBriefingTimer();
+      else startBriefAutoPlay();
+    });
+    document.getElementById('briefVoiceBtn').addEventListener('click', (e) => {
+      briefVoice = !briefVoice;
+      e.target.classList.toggle('active', briefVoice);
+      e.target.textContent = briefVoice ? 'Dansk stemme: TIL' : 'Dansk stemme: FRA';
+      if (briefVoice) renderBriefSlide();
+      else try { window.speechSynthesis.cancel(); } catch {}
+    });
+
+    // Wire voice / text commands for "sidste 3 projekter" & "pakkeliste"
+    const origHandleAsk = handleAsk;
+    handleAsk = function () {
+      const q = (document.getElementById('aiQuery').value || '').toLowerCase();
+      if (q.includes('sidste 3') || q.includes('tre projekter') || q.includes('video') || q.includes('briefing')) {
+        openLast3Briefing();
+        return;
+      }
+      origHandleAsk();
+      if (q.includes('pakke') || q.includes('material') || q.includes('terrasse') || q.includes('tag')) {
+        const m = q.match(/(\d+)\s*m/i);
+        showPackingChecklist(activeCat === 'alle' ? 'terrasse' : activeCat, m ? Number(m[1]) : 45);
+      }
+    };
+    document.getElementById('aiAskBtn').onclick = handleAsk;
+
+    // Hands-Free Danish Voice Mic (da-DK)
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const micBtn = document.getElementById('aiMicBtn');
+    micBtn.addEventListener('click', () => {
+      if (!SR) {
+        document.getElementById('aiQuery').focus();
+        return;
+      }
+      const rec = new SR();
+      rec.lang = 'da-DK';
+      rec.onstart = () => { micBtn.classList.add('is-listening'); micBtn.textContent = 'Lytter…'; };
+      rec.onresult = (e) => {
+        const t = e.results[0][0].transcript;
+        document.getElementById('aiQuery').value = t;
+        handleAsk();
+      };
+      rec.onend = () => { micBtn.classList.remove('is-listening'); micBtn.textContent = 'Tal'; };
+      rec.start();
+    });
   </script>
+
+  <!-- CINEMA VISUAL & SPOKEN "LAST 3 PROJECTS" BRIEFING PLAYER MODAL -->
+  <div class="brief-bg" id="briefModal" role="dialog" aria-label="SonHøj Visuel Projektbriefing">
+    <div class="brief-player">
+      <div class="brief-top">
+        <span style="font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#E3B98A;">SonHøj AI Bot · Visuel Briefing (Sidste 3 projekter)</span>
+        <button type="button" class="b-btn" id="briefCloseBtn">Luk</button>
+      </div>
+      <div class="brief-bars">
+        <div class="b-bar"><div class="b-fill" id="bFill0"></div></div>
+        <div class="b-bar"><div class="b-fill" id="bFill1"></div></div>
+        <div class="b-bar"><div class="b-fill" id="bFill2"></div></div>
+      </div>
+      <div class="brief-stage">
+        <img id="briefImg" src="assets/sonhoej/project-1.webp" alt="Projektfoto" />
+        <div class="brief-caption">
+          <div class="brief-kicker" id="briefKicker"></div>
+          <div class="brief-name" id="briefName"></div>
+        </div>
+      </div>
+      <div class="brief-scores">
+        <div class="b-score">
+          <div class="b-score-val" id="briefTime">0 dages forsinkelse</div>
+          <div class="b-score-lbl">Tidsplan</div>
+        </div>
+        <div class="b-score">
+          <div class="b-score-val" id="briefEff">42 t</div>
+          <div class="b-score-lbl">Forbrug &amp; omfang</div>
+        </div>
+        <div class="b-score">
+          <div class="b-score-val" id="briefQual">5,0 / 5</div>
+          <div class="b-score-lbl">Kvalitet &amp; tilfredshed</div>
+        </div>
+      </div>
+      <div class="brief-summary" id="briefSummary"></div>
+      <div class="brief-ctrls">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="b-btn" id="briefPrevBtn">Forrige</button>
+          <button type="button" class="b-btn active" id="briefPlayBtn">Pause</button>
+          <button type="button" class="b-btn" id="briefNextBtn">Næste</button>
+        </div>
+        <button type="button" class="b-btn" id="briefVoiceBtn">Dansk stemme: FRA</button>
+      </div>
+    </div>
+  </div>
 </body>
 </html>
