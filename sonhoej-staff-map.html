@@ -600,10 +600,41 @@
     }
     .modal-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
+    /* Floating SonHøj AI Bot Button (Staff App Only) */
+    .sonhoej-bot-fab {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 15px 10px 10px;
+      border-radius: 999px;
+      border: 2px solid var(--red);
+      background: #151618;
+      color: #FFFFFF;
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 14px 32px rgba(21, 22, 24, 0.42);
+    }
+    .sonhoej-bot-fab img {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      padding: 3px;
+      object-fit: contain;
+      display: block;
+    }
+
     @media (max-width: 960px) {
       .main-grid { grid-template-columns: 1fr; }
-      #projectMap { height: 340px; }
-      .wrap { padding: 14px 12px 48px; }
+      .side-col { order: -1; }
+      #projectMap { height: 320px; }
+      .wrap { padding: 14px 12px 84px; }
       .ai-metrics { grid-template-columns: repeat(3, 1fr); }
       .ai-m-val { font-size: 17px; }
     }
@@ -1292,5 +1323,19 @@
       </div>
     </div>
   </div>
+
+  <!-- Floating SonHøj AI Bot Button (Staff App Only) -->
+  <button type="button" class="sonhoej-bot-fab" id="sonhoejFabBtn" aria-label="Åbn SonHøj AI Bot">
+    <img src="assets/staff-map/logo-mark.png" alt="SonHøj" />
+    <span>SonHøj AI Bot</span>
+  </button>
+  <script>
+    document.getElementById('sonhoejFabBtn').addEventListener('click', () => {
+      const card = document.querySelector('.ai-card');
+      if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const inp = document.getElementById('aiQuery');
+      if (inp) setTimeout(() => inp.focus(), 350);
+    });
+  </script>
 </body>
 </html>
