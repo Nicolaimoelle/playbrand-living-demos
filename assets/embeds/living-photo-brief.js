@@ -58,6 +58,7 @@
         }
         .pill.active { background: #151412; color: #F7F5F0; border-color: #151412; }
         .drop {
+          display: block; width: 100%;
           border: 1px solid rgba(21,20,18,0.16); background: #F7F5F0; border-radius: 16px;
           padding: 20px; text-align: center; cursor: pointer; transition: border-color 0.2s ease;
         }
