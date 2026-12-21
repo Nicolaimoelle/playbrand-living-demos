@@ -429,8 +429,8 @@
         <div class="metric-label">Global Masters</div>
       </div>
       <div class="metric">
-        <div class="metric-val">4</div>
-        <div class="metric-label">3D &amp; Living Engines</div>
+        <div class="metric-val">6</div>
+        <div class="metric-label">Problem-Solving Embeds</div>
       </div>
       <div class="metric">
         <div class="metric-val">5</div>
@@ -640,17 +640,47 @@
       </div>
     </section>
 
-    <!-- SECTION 3: CORE FLAGSHIP 3D & LIVING ENGINES -->
+    <!-- SECTION 3: CORE FLAGSHIP 3D & PROBLEM-SOLVING EMBEDS -->
     <section class="hub-section" data-group="engines">
       <div class="section-head">
-        <h2 class="section-title">Flagship 3D &amp; Living Embed Engines</h2>
-        <span class="section-note">Drop-in Shadow DOM modules for Shopify, WooCommerce &amp; custom sites</span>
+        <h2 class="section-title">Problem-Solving Embeds &amp; 3D Engines</h2>
+        <span class="section-note">Drop-in Shadow DOM modules for new or existing websites — each tied to hours saved or DKK lift</span>
       </div>
-      <div class="grid">
+      <div class="grid-3">
+        <article class="card">
+          <div class="thumb">
+            <img src="assets/craft/terrace.webp" alt="30-Second Price and Scope Estimator" loading="lazy" />
+            <span class="badge badge-brass">Saves 4–6 hrs/wk</span>
+          </div>
+          <div class="card-body">
+            <div class="card-kicker">living-estimator.js · Trades &amp; Services</div>
+            <h3 class="card-title">30-Second Price Estimator</h3>
+            <p class="card-desc">Instant DKK range inkl. moms for Tømrer, VVS, Maler, Bilpleje &amp; Rengøring, ending phone-tag with pre-qualified SMS briefs.</p>
+            <div class="card-actions">
+              <a class="btn-open" href="estimator-demo.html">Launch Estimator</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb">
+            <img src="assets/masters/clinic-studio.webp" alt="3-Step Slot Booker and Auto-Calendar" loading="lazy" />
+            <span class="badge badge-brass">30–50% Fewer No-Shows</span>
+          </div>
+          <div class="card-body">
+            <div class="card-kicker">living-booker.js · Clinics, Salons &amp; Auto</div>
+            <h3 class="card-title">3-Step Booker + .ics Calendar</h3>
+            <p class="card-desc">Captures after-hours bookings with real Apple/Outlook .ics downloads, automatic 24h &amp; 2h reminders, and 0 kr./md. fee.</p>
+            <div class="card-actions">
+              <a class="btn-open" href="booker-demo.html">Launch Booker</a>
+            </div>
+          </div>
+        </article>
+
         <article class="card">
           <div class="thumb">
             <img src="assets/ritual-f4.webp" alt="30-Degree Architectural Product Orbit" loading="lazy" />
-            <span class="badge">Flagship 01</span>
+            <span class="badge">2–3x Product Views</span>
           </div>
           <div class="card-body">
             <div class="card-kicker">living-orbit.js · 15.3 KB</div>
@@ -665,7 +695,7 @@
         <article class="card">
           <div class="thumb">
             <img src="assets/ritual-f-matcha.webp" alt="Calm Living Side-Stream" loading="lazy" />
-            <span class="badge">Flagship 02</span>
+            <span class="badge">Zero-Popup Discovery</span>
           </div>
           <div class="card-body">
             <div class="card-kicker">living-stream.js · 12.4 KB</div>
@@ -680,10 +710,10 @@
         <article class="card">
           <div class="thumb">
             <img src="assets/ritual-f-crema.webp" alt="Cinema-Smooth Scroll Stage" loading="lazy" />
-            <span class="badge">Flagship 03</span>
+            <span class="badge">60fps Storytelling</span>
           </div>
           <div class="card-body">
-            <div class="card-kicker">60fps Inertial Damping</div>
+            <div class="card-kicker">Inertial Scroll Damping</div>
             <h3 class="card-title">Cinema Scroll Stage</h3>
             <p class="card-desc">Scroll-driven ritual assembly with 7 studio frames, choreographed pouches, brass stirring spoon &amp; Auto-play.</p>
             <div class="card-actions">
@@ -695,7 +725,7 @@
         <article class="card">
           <div class="thumb">
             <img src="assets/studio-stage.webp" alt="True 3D WebGL PBR Stage" loading="lazy" />
-            <span class="badge">Flagship 04</span>
+            <span class="badge">Showroom 3D</span>
           </div>
           <div class="card-body">
             <div class="card-kicker">Three.js HDRI Studio PBR</div>
@@ -715,6 +745,17 @@
         <h2 class="section-title">Top 5 Holstebro Trade Leads (7500)</h2>
         <span class="section-note">Local tømrere &amp; VVS without a modern website · Robinson-listen flagged leads excluded</span>
       </div>
+
+      <div style="background:#151412;color:#F7F5F0;border-radius:16px;padding:18px 20px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;">
+        <div style="max-width:760px;">
+          <div style="font-size:10.5px;letter-spacing:0.14em;text-transform:uppercase;color:#D6BC8B;font-weight:600;margin-bottom:4px;">20-Second Danish Outreach Script (SMS / Cold Call)</div>
+          <div id="pitchText" style="font-size:13.5px;color:rgba(247,245,240,0.9);line-height:1.5;">
+            Hej [Navn], jeg er fra Holstebro og så at I ikke har en moderne hjemmeside endnu. Jeg har lavet et uforpligtende udkast med en 30-sekunders prisberegner og Før/Efter-visning, der sparer ca. 4–5 timer om ugen på uforpligtende telefon-tilbud. Må jeg sende dig linket, så du kan se det på 20 sekunder?
+          </div>
+        </div>
+        <button type="button" id="copyPitchBtn" style="padding:10px 16px;border-radius:999px;border:none;background:#B08D57;color:#151412;font-size:12.5px;font-weight:600;cursor:pointer;">Kopiér dansk pitch</button>
+      </div>
+
       <div class="leads-grid">
         <article class="lead-card">
           <div class="lead-rank">Lead 01 · Tømrer</div>
@@ -725,7 +766,7 @@
             Listed only on Håndværker.dk
           </div>
           <span class="lead-tag">No modern website</span>
-          <a class="btn-sec" href="craft-slider.html">Preview Pitch Template</a>
+          <a class="btn-sec" href="estimator-demo.html">Open Estimator Pitch</a>
         </article>
 
         <article class="lead-card">
@@ -737,7 +778,7 @@
             Listed only on CVRbase
           </div>
           <span class="lead-tag">No modern website</span>
-          <a class="btn-sec" href="craft-slider.html">Preview Pitch Template</a>
+          <a class="btn-sec" href="estimator-demo.html">Open Estimator Pitch</a>
         </article>
 
         <article class="lead-card">
@@ -749,7 +790,7 @@
             Listed only on De Gule Sider
           </div>
           <span class="lead-tag">No modern website</span>
-          <a class="btn-sec" href="craft-slider.html">Preview Pitch Template</a>
+          <a class="btn-sec" href="craft-slider.html">Open Craft Pitch</a>
         </article>
 
         <article class="lead-card">
@@ -761,7 +802,7 @@
             Listed only on De Gule Sider
           </div>
           <span class="lead-tag">No modern website</span>
-          <a class="btn-sec" href="craft-slider.html">Preview Pitch Template</a>
+          <a class="btn-sec" href="craft-slider.html">Open Craft Pitch</a>
         </article>
 
         <article class="lead-card">
@@ -773,7 +814,7 @@
             Listed only on VORES Holstebro
           </div>
           <span class="lead-tag">No modern website</span>
-          <a class="btn-sec" href="craft-slider.html">Preview Pitch Template</a>
+          <a class="btn-sec" href="craft-slider.html">Open Craft Pitch</a>
         </article>
       </div>
     </section>
@@ -797,6 +838,17 @@
         });
       });
     });
+    const copyPitchBtn = document.getElementById('copyPitchBtn');
+    if (copyPitchBtn) {
+      copyPitchBtn.addEventListener('click', async () => {
+        const txt = document.getElementById('pitchText').textContent.trim();
+        try {
+          await navigator.clipboard.writeText(txt);
+          copyPitchBtn.textContent = 'Kopieret — klar til SMS';
+          setTimeout(() => { copyPitchBtn.textContent = 'Kopiér dansk pitch'; }, 2200);
+        } catch {}
+      });
+    }
   </script>
 </body>
 </html>
