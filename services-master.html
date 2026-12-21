@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Master 08 · Home &amp; Lifestyle Services (Før/Efter Clean Slider + Instant Service Builder) × Play Brand</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F6F4EF; --bg-raised: #FFFFFF; --surface: #ECE8DF;
+      --ink: #1E221F; --ink-muted: #565E58; --ink-soft: #818A84;
+      --brass: #9E825E; --line: rgba(30, 34, 31, 0.10); --line-strong: rgba(30, 34, 31, 0.22);
+      --font-serif: "Newsreader", Georgia, serif; --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { min-height: 100%; background: var(--bg); color: var(--ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+    .trust-bar { background: #1E221F; color: #F6F4EF; font-size: 11px; text-align: center; padding: 8px 14px; letter-spacing: 0.04em; }
+    .topbar {
+      position: sticky; top: 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px clamp(14px, 4vw, 48px); background: rgba(246, 244, 239, 0.90); backdrop-filter: blur(16px); border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: baseline; gap: 10px; text-decoration: none; color: var(--ink); }
+    .brand-name { font-family: var(--font-serif); font-size: 22px; font-weight: 500; }
+    .brand-tag { font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--brass); display: none; }
+    @media (min-width: 720px) { .brand-tag { display: inline; } }
+    .loc-switch { display: inline-flex; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 2px; }
+    .loc-btn { border: 0; background: transparent; color: var(--ink-muted); font-size: 11px; font-weight: 600; padding: 5px 10px; border-radius: 999px; cursor: pointer; }
+    .loc-btn[aria-pressed="true"] { background: var(--bg-raised); color: var(--ink); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+
+    .shell { max-width: 1280px; margin: 0 auto; padding: 24px clamp(14px, 4vw, 48px) 64px; }
+    .hero-grid { display: grid; grid-template-columns: 1fr; gap: 24px; align-items: center; }
+    @media (min-width: 960px) { .hero-grid { grid-template-columns: minmax(0, 1.24fr) minmax(350px, 0.76fr); gap: 44px; } }
+
+    .ba-stage {
+      position: relative; width: 100%; aspect-ratio: 4/3; border-radius: 26px; overflow: hidden;
+      border: 1px solid var(--line); box-shadow: 0 26px 64px rgba(30, 34, 31, 0.10);
+      touch-action: none; user-select: none; cursor: ew-resize;
+    }
+    .ba-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+    .ba-clip { position: absolute; inset: 0; overflow: hidden; clip-path: inset(0 0 0 50%); will-change: clip-path; }
+    .ba-line {
+      position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px; z-index: 12; pointer-events: none;
+      background: linear-gradient(to bottom, rgba(207,169,116,.3), #CFA974 20%, #FFF2DC 50%, #CFA974 80%, rgba(207,169,116,.3));
+    }
+    .ba-knob {
+      position: absolute; top: 50%; left: 50%; width: 42px; height: 42px; transform: translate(-50%,-50%); border-radius: 50%;
+      background: linear-gradient(145deg, #E4C9A0, #9E7B4F); color: #1E221F; border: 2px solid rgba(255,255,255,0.88);
+      display: grid; place-items: center; font-size: 13px; font-weight: 600; box-shadow: 0 8px 22px rgba(0,0,0,0.28);
+    }
+    .ba-tag {
+      position: absolute; top: 16px; z-index: 10; font-size: 10px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+      padding: 6px 12px; border-radius: 999px; background: rgba(24,26,25,0.62); backdrop-filter: blur(8px); color: #F6F4EF;
+    }
+    .ba-tag.b { left: 16px; } .ba-tag.a { right: 16px; }
+
+    .eyebrow { font-size: 10.5px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--brass); margin-bottom: 6px; }
+    h1 { font-family: var(--font-serif); font-size: clamp(28px, 3.4vw, 40px); font-weight: 400; line-height: 1.08; margin-bottom: 12px; }
+    .lead { font-size: 14px; line-height: 1.6; color: var(--ink-muted); margin-bottom: 18px; }
+
+    .comp { background: var(--bg-raised); border: 1px solid var(--line); border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 13px; }
+    .size-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+    .sz-btn { border: 1px solid var(--line-strong); background: var(--bg); color: var(--ink-muted); font-size: 12px; font-weight: 500; padding: 9px 6px; border-radius: 12px; cursor: pointer; }
+    .sz-btn[aria-pressed="true"] { background: var(--ink); color: #F6F4EF; border-color: var(--ink); }
+
+    .addon-list { display: flex; flex-direction: column; gap: 7px; }
+    .addon {
+      border: 1px solid var(--line); background: var(--bg); border-radius: 12px; padding: 10px 13px;
+      display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-size: 13px;
+    }
+    .addon[aria-pressed="true"] { background: #FFFFFF; border-color: var(--ink); font-weight: 500; }
+
+    .sum-row { display: flex; justify-content: space-between; align-items: baseline; padding-top: 8px; border-top: 1px solid var(--line); }
+    .btn-primary { width: 100%; border: 0; background: var(--ink); color: #F6F4EF; font-size: 13.5px; font-weight: 500; padding: 14px 20px; border-radius: 999px; cursor: pointer; }
+    .toast {
+      position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 16px);
+      background: var(--ink); color: #F6F4EF; font-size: 12.5px; padding: 10px 18px; border-radius: 999px;
+      opacity: 0; pointer-events: none; transition: opacity 220ms ease, transform 220ms ease; z-index: 90;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 11.5px; color: var(--ink-soft); }
+    footer a { color: var(--ink-muted); text-decoration: none; margin-left: 14px; }
+  </style>
+</head>
+<body>
+  <div class="trust-bar" id="trustBar">Fast team · Svanemærkede produkter · Servicefradrag &amp; fuld tilfredshedsgaranti</div>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-name" id="brandName">Rent Hjem Studio</span>
+      <span class="brand-tag">Master 08 · Home &amp; Lifestyle Services</span>
+    </a>
+    <div class="loc-switch" role="group" aria-label="Country preset">
+      <button class="loc-btn" data-loc="dk" aria-pressed="true">DK</button>
+      <button class="loc-btn" data-loc="uk" aria-pressed="false">UK</button>
+      <button class="loc-btn" data-loc="us" aria-pressed="false">US</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero-grid">
+      <div class="ba-stage" id="baStage" aria-label="Before and after home cleaning slider">
+        <img class="ba-img" src="assets/masters/home-before.webp" alt="Before home clean" />
+        <div class="ba-clip" id="baClip"><img class="ba-img" src="assets/masters/home-after.webp" alt="After spotless Nordic home clean" /></div>
+        <div class="ba-line" id="baLine"><div class="ba-knob">&#8596;</div></div>
+        <span class="ba-tag b" id="tagBefore">Før besøg</span>
+        <span class="ba-tag a" id="tagAfter">Efter 2 timer</span>
+      </div>
+
+      <aside>
+        <div class="eyebrow" id="eyebrow">PRIVATRENGØRING · HOVEDRENGØRING · VINDUER</div>
+        <h1 id="headline">Kom hjem til ro, rene gulve og duften af frisk luft.</h1>
+        <p class="lead" id="lead">Vælg boligstørrelse og eventuelle tilvalg herunder — så ser du din faste pris på 15 sekunder uden at skulle ringe først.</p>
+
+        <div class="comp">
+          <div style="font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-soft)" id="compTitle">Beregn din faste pris</div>
+          <div class="size-row" id="sizeRow"></div>
+          <div class="addon-list" id="addonList"></div>
+          <div class="sum-row">
+            <span style="font-size:12px;color:var(--ink-muted)" id="sumSub">Fast pris inkl. miljøvenlige midler</span>
+            <span style="font-family:var(--font-serif);font-size:26px;font-weight:500" id="sumPrice">795 kr.</span>
+          </div>
+          <button class="btn-primary" id="bookBtn" type="button">Book tid på 30 sek.</button>
+        </div>
+      </aside>
+    </section>
+
+    <footer>
+      <span>Play Brand Master 08 (Home &amp; Lifestyle Services) — Før/Efter Slider + Instant Service Builder · DK, UK &amp; US ready.</span>
+      <div>
+        <a href="clinic-master.html">Master 06 · Clinic</a>
+        <a href="realestate-master.html">Master 07 · Real Estate</a>
+        <a href="index.html">Feedback Hub</a>
+      </div>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    (function () {
+      const LOC = {
+        dk: {
+          trust: "Fast team · Svanemærkede produkter · Servicefradrag & fuld tilfredshedsgaranti",
+          brand: "Rent Hjem Studio", before: "Før besøg", after: "Efter 2 timer",
+          eyebrow: "PRIVATRENGØRING · HOVEDRENGØRING · VINDUER",
+          headline: "Kom hjem til ro, rene gulve og duften af frisk luft.",
+          lead: "Vælg boligstørrelse og eventuelle tilvalg herunder — så ser du din faste pris på 15 sekunder uden at skulle ringe først.",
+          compTitle: "Beregn din faste pris", sub: "Fast pris inkl. svanemærkede midler", cta: "Book tid på 30 sek.",
+          toast: "Tid reserveret — fast team bekræftes på SMS (Demo)",
+          fmt: (v) => v.toLocaleString("da-DK") + " kr.",
+          sizes: [{ id: "s", label: "Lejlighed", price: 595 }, { id: "m", label: "Hus (140 m²)", price: 795 }, { id: "l", label: "Stor Villa", price: 1095 }],
+          addons: [{ id: "win", label: "Indvendig vinduespudsning", price: 245 }, { id: "oven", label: "Grundig ovn- & køleskabsrens", price: 295 }]
+        },
+        uk: {
+          trust: "Vetted local team · Eco-friendly products · 100% happiness guarantee",
+          brand: "Pure Home Studio", before: "Before", after: "After 2 Hours",
+          eyebrow: "HOME CLEANING · DEEP CLEAN · WINDOWS",
+          headline: "Come home to calm, spotless rooms every week.",
+          lead: "Pick your home size and optional extras below for an instant fixed GBP quote in 15 seconds.",
+          compTitle: "Instant Fixed Quote", sub: "Includes eco-friendly supplies & insurance", cta: "Book Slot in 30s",
+          toast: "Booking slot reserved — confirmation text sent (Demo)",
+          fmt: (v) => "£" + v,
+          sizes: [{ id: "s", label: "1–2 Bed Flat", price: 68 }, { id: "m", label: "3 Bed House", price: 95 }, { id: "l", label: "4+ Bed Home", price: 135 }],
+          addons: [{ id: "win", label: "Interior Window Polish", price: 28 }, { id: "oven", label: "Deep Oven & Fridge Clean", price: 38 }]
+        },
+        us: {
+          trust: "Background-checked pros · Non-toxic supplies · 5.0 Google rated · 100% guarantee",
+          brand: "Pure Home Co.", before: "Before", after: "After 2 Hours",
+          eyebrow: "RESIDENTIAL CLEANING · DEEP CLEAN · MOVE-IN",
+          headline: "Walk into a spotless, calm home without lifting a finger.",
+          lead: "Choose your home size and add-ons below for an instant flat-rate price and 30-second booking.",
+          compTitle: "Instant Flat-Rate Price", sub: "Non-toxic supplies included · Insured", cta: "Book in 30 Seconds",
+          toast: "Cleaning slot reserved — SMS confirmation sent (Demo)",
+          fmt: (v) => "$" + v,
+          sizes: [{ id: "s", label: "1–2 Bed Apt", price: 119 }, { id: "m", label: "3 Bed Home", price: 169 }, { id: "l", label: "4+ Bed Home", price: 229 }],
+          addons: [{ id: "win", label: "Interior Glass & Windows", price: 45 }, { id: "oven", label: "Inside Oven & Fridge Detail", price: 55 }]
+        }
+      };
+
+      let curLoc = "dk", curSize = "m", pickedAddons = new Set();
+      const stage = document.getElementById("baStage"), clip = document.getElementById("baClip"), line = document.getElementById("baLine"), toast = document.getElementById("toast");
+
+      let target = 50, cur = 50, drag = false;
+      function setX(cx) { const r = stage.getBoundingClientRect(); target = Math.max(4, Math.min(96, ((cx - r.left) / r.width) * 100)); }
+      stage.addEventListener("pointerdown", (e) => { drag = true; stage.setPointerCapture(e.pointerId); setX(e.clientX); });
+      stage.addEventListener("pointermove", (e) => { if (drag) setX(e.clientX); });
+      stage.addEventListener("pointerup", () => { drag = false; }); stage.addEventListener("pointercancel", () => { drag = false; });
+      (function tick() {
+        if (!document.hidden) { cur += (target - cur) * 0.18; clip.style.clipPath = "inset(0 0 0 " + cur.toFixed(2) + "%)"; line.style.left = cur.toFixed(2) + "%"; }
+        requestAnimationFrame(tick);
+      })();
+
+      function render() {
+        const L = LOC[curLoc];
+        document.getElementById("trustBar").textContent = L.trust;
+        document.getElementById("brandName").textContent = L.brand;
+        document.getElementById("tagBefore").textContent = L.before;
+        document.getElementById("tagAfter").textContent = L.after;
+        document.getElementById("eyebrow").textContent = L.eyebrow;
+        document.getElementById("headline").textContent = L.headline;
+        document.getElementById("lead").textContent = L.lead;
+        document.getElementById("compTitle").textContent = L.compTitle;
+        document.getElementById("sumSub").textContent = L.sub;
+        document.getElementById("bookBtn").textContent = L.cta;
+
+        const szRow = document.getElementById("sizeRow");
+        szRow.innerHTML = "";
+        let total = 0;
+        L.sizes.forEach((s) => {
+          if (s.id === curSize) total += s.price;
+          const b = document.createElement("button");
+          b.type = "button"; b.className = "sz-btn"; b.textContent = s.label;
+          b.setAttribute("aria-pressed", s.id === curSize ? "true" : "false");
+          b.addEventListener("click", () => { curSize = s.id; render(); });
+          szRow.appendChild(b);
+        });
+
+        const aList = document.getElementById("addonList");
+        aList.innerHTML = "";
+        L.addons.forEach((a) => {
+          const on = pickedAddons.has(a.id);
+          if (on) total += a.price;
+          const b = document.createElement("button");
+          b.type = "button"; b.className = "addon"; b.setAttribute("aria-pressed", on ? "true" : "false");
+          b.innerHTML = '<span>' + a.label + '</span><span>+ ' + L.fmt(a.price) + "</span>";
+          b.addEventListener("click", () => { if (on) pickedAddons.delete(a.id); else pickedAddons.add(a.id); render(); });
+          aList.appendChild(b);
+        });
+        document.getElementById("sumPrice").textContent = L.fmt(total);
+      }
+
+      document.querySelectorAll(".loc-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          document.querySelectorAll(".loc-btn").forEach((x) => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+          curLoc = b.dataset.loc; render();
+        });
+      });
+      document.getElementById("bookBtn").addEventListener("click", () => {
+        toast.textContent = LOC[curLoc].toast; toast.classList.add("show");
+        clearTimeout(render._t); render._t = setTimeout(() => toast.classList.remove("show"), 2500);
+      });
+      render();
+    })();
+  </script>
+</body>
+</html>

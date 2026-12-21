@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Master 06 · Health, Dental &amp; Physio Clinic (First-Visit Plan Composer) × Play Brand</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F6F4EF; --bg-raised: #FFFFFF; --surface: #ECE8DF;
+      --ink: #1C2320; --ink-muted: #525E58; --ink-soft: #7E8A84;
+      --accent: #6E8276; --brass: #9E825E;
+      --line: rgba(28, 35, 32, 0.10); --line-strong: rgba(28, 35, 32, 0.22);
+      --font-serif: "Newsreader", Georgia, serif; --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { min-height: 100%; background: var(--bg); color: var(--ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+    .trust-bar { background: #1C2320; color: #F4F1EA; font-size: 11px; text-align: center; padding: 8px 14px; letter-spacing: 0.04em; }
+    .topbar {
+      position: sticky; top: 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px clamp(14px, 4vw, 48px); background: rgba(246, 244, 239, 0.90); backdrop-filter: blur(16px); border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: baseline; gap: 10px; text-decoration: none; color: var(--ink); }
+    .brand-name { font-family: var(--font-serif); font-size: 22px; font-weight: 500; }
+    .brand-tag { font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--brass); display: none; }
+    @media (min-width: 720px) { .brand-tag { display: inline; } }
+    .loc-switch { display: inline-flex; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 2px; }
+    .loc-btn { border: 0; background: transparent; color: var(--ink-muted); font-size: 11px; font-weight: 600; padding: 5px 10px; border-radius: 999px; cursor: pointer; }
+    .loc-btn[aria-pressed="true"] { background: var(--bg-raised); color: var(--ink); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+
+    .shell { max-width: 1280px; margin: 0 auto; padding: 24px clamp(14px, 4vw, 48px) 64px; }
+    .hero-grid { display: grid; grid-template-columns: 1fr; gap: 24px; align-items: center; }
+    @media (min-width: 960px) { .hero-grid { grid-template-columns: minmax(0, 1.18fr) minmax(360px, 0.82fr); gap: 44px; } }
+
+    .studio-frame {
+      position: relative; width: 100%; aspect-ratio: 4/3; border-radius: 26px; overflow: hidden;
+      border: 1px solid var(--line); box-shadow: 0 26px 64px rgba(28, 35, 32, 0.09);
+      transition: transform 240ms cubic-bezier(.22,1,.36,1);
+    }
+    .studio-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .studio-pill {
+      position: absolute; left: 16px; bottom: 16px; background: rgba(255,255,255,0.90); backdrop-filter: blur(10px);
+      border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; font-size: 11px; font-weight: 500; color: var(--ink);
+    }
+
+    .eyebrow { font-size: 10.5px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--brass); margin-bottom: 6px; }
+    h1 { font-family: var(--font-serif); font-size: clamp(28px, 3.4vw, 40px); font-weight: 400; line-height: 1.08; margin-bottom: 12px; }
+    .lead { font-size: 14px; line-height: 1.6; color: var(--ink-muted); margin-bottom: 18px; }
+
+    .comp { background: var(--bg-raised); border: 1px solid var(--line); border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+    .goal-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .g-btn { border: 1px solid var(--line-strong); background: transparent; color: var(--ink-muted); font-size: 12px; font-weight: 500; padding: 7px 13px; border-radius: 999px; cursor: pointer; }
+    .g-btn[aria-pressed="true"] { background: var(--ink); color: #F6F4EF; border-color: var(--ink); }
+
+    .steps-box { background: var(--bg); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 9px; }
+    .st-row { display: flex; gap: 10px; font-size: 13px; line-height: 1.45; color: var(--ink-muted); }
+    .st-num { font-size: 10.5px; font-weight: 600; color: var(--brass); width: 20px; flex-shrink: 0; padding-top: 2px; }
+
+    .sum-row { display: flex; justify-content: space-between; align-items: baseline; padding-top: 8px; border-top: 1px solid var(--line); }
+    .btn-primary { width: 100%; border: 0; background: var(--ink); color: #F6F4EF; font-size: 13.5px; font-weight: 500; padding: 14px 20px; border-radius: 999px; cursor: pointer; }
+    .toast {
+      position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 16px);
+      background: var(--ink); color: #F6F4EF; font-size: 12.5px; padding: 10px 18px; border-radius: 999px;
+      opacity: 0; pointer-events: none; transition: opacity 220ms ease, transform 220ms ease; z-index: 90;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 11.5px; color: var(--ink-soft); }
+    footer a { color: var(--ink-muted); text-decoration: none; margin-left: 14px; }
+  </style>
+</head>
+<body>
+  <div class="trust-bar" id="trustBar">Autoriserede behandlere · Tilskud fra Sygeforsikringen “danmark” · Tid inden for 48 timer</div>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-name" id="brandName">Nordisk Klinik &amp; Fys</span>
+      <span class="brand-tag">Master 06 · Health, Dental &amp; Physio</span>
+    </a>
+    <div class="loc-switch" role="group" aria-label="Country preset">
+      <button class="loc-btn" data-loc="dk" aria-pressed="true">DK</button>
+      <button class="loc-btn" data-loc="uk" aria-pressed="false">UK</button>
+      <button class="loc-btn" data-loc="us" aria-pressed="false">US</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero-grid">
+      <div class="studio-frame" id="studioCard">
+        <img src="assets/masters/clinic-studio.webp" alt="Calm Nordic clinic treatment studio" />
+        <span class="studio-pill" id="studioPill">Rolige rammer · Ingen ventetid · Gratis parkering</span>
+      </div>
+
+      <aside>
+        <div class="eyebrow" id="eyebrow">FYSIOTERAPI · TANDPLEJE · VELVÆRE</div>
+        <h1 id="headline">Tryg behandling i rolige omgivelser — uden ventetid.</h1>
+        <p class="lead" id="lead">Vælg dit fokus herunder og se præcis, hvad der sker ved første besøg, samlet varighed og pris inkl. tilskud.</p>
+
+        <div class="comp">
+          <div style="font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-soft)" id="compTitle">Vælg dit første besøg</div>
+          <div class="goal-pills" id="goalPills"></div>
+          <div class="steps-box" id="stepsBox"></div>
+          <div class="sum-row">
+            <span style="font-size:12px;color:var(--ink-muted)" id="sumNote">45 min. · Tilskud fra “danmark”</span>
+            <span style="font-family:var(--font-serif);font-size:26px;font-weight:500" id="sumPrice">585 kr.</span>
+          </div>
+          <button class="btn-primary" id="bookBtn" type="button">Book første tid online</button>
+        </div>
+      </aside>
+    </section>
+
+    <footer>
+      <span>Play Brand Master 06 (Health, Dental &amp; Physio) — Calm Studio + First-Visit Plan Composer · DK, UK &amp; US ready.</span>
+      <div>
+        <a href="realestate-master.html">Master 07 · Real Estate</a>
+        <a href="services-master.html">Master 08 · Home Services</a>
+        <a href="index.html">Feedback Hub</a>
+      </div>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    (function () {
+      const LOC = {
+        dk: {
+          trust: "Autoriserede behandlere · Tilskud fra Sygeforsikringen “danmark” · Tid inden for 48 timer",
+          brand: "Nordisk Klinik & Fys", pill: "Rolige rammer · Ingen ventetid · Gratis parkering",
+          eyebrow: "FYSIOTERAPI · TANDPLEJE · VELVÆRE", headline: "Tryg behandling i rolige omgivelser — uden ventetid.",
+          lead: "Vælg dit fokus herunder og se præcis, hvad der sker ved første besøg, samlet varighed og pris inkl. tilskud.",
+          compTitle: "Vælg dit første besøg", cta: "Book første tid online",
+          toast: "Behandlingsplan klar — åbner ledige tider inden for 48 timer (Demo)",
+          plans: [
+            { id: "back", label: "Ryg & Nakke", price: "585 kr.", note: "45 min. · Tilskud fra “danmark”", steps: ["Grundig 15 min. undersøgelse & bevægelsesscan", "25 min. målrettet manuel behandling & afspænding", "Personligt 5-minutters øvelsesprogram på telefonen"] },
+            { id: "dental", label: "Skånsom Tandblegning", price: "1.895 kr.", note: "60 min. · Autoriseret tandplejer", steps: ["Farvemåling & skånsom tandrensning", "Klinik-blegning uden isninger", "Efterkontrol og personlig plejeguide"] },
+            { id: "rehab", label: "1-til-1 Genoptræning", price: "645 kr.", note: "50 min. · Privat træningsrum", steps: ["Kortlægning af skade eller overbelastning", "Individuel styrke- og mobilitetssession", "Klar 4-ugers plan tilbage til smertefri hverdag"] }
+          ]
+        },
+        uk: {
+          trust: "HCPC & GDC registered clinicians · Bupa & AXA accepted · Appointments within 48 hours",
+          brand: "Nordic Health & Physio", pill: "Calm private rooms · Zero waiting · Free parking",
+          eyebrow: "PHYSIOTHERAPY · DENTAL · WELLNESS", headline: "Calm, unhurried care with clear first-visit pricing.",
+          lead: "Select your focus below to see exactly what happens in Session 1, transparent GBP fees, and insurer coverage.",
+          compTitle: "Choose Your First Visit", cta: "Book First Appointment",
+          toast: "First-visit plan ready — opening live 48-hour calendar (Demo)",
+          plans: [
+            { id: "back", label: "Back & Neck Relief", price: "£75", note: "45 mins · Bupa / AXA eligible", steps: ["15-min diagnostic posture & mobility assessment", "25-min hands-on release & joint mobilisation", "Simple 5-minute daily recovery plan on your phone"] },
+            { id: "dental", label: "Gentle Whitening", price: "£245", note: "60 mins · GDC registered clinician", steps: ["Shade match & air-flow polish", "Sensitivity-free boutique whitening treatment", "Take-home care kit & follow-up check"] },
+            { id: "rehab", label: "1-on-1 Rehab", price: "£85", note: "50 mins · Private studio", steps: ["Injury root-cause biomechanics check", "Guided strength & mobility session", "Clear 4-week roadmap back to full movement"] }
+          ]
+        },
+        us: {
+          trust: "Board-certified specialists · HSA / FSA & major insurance · Same-week appointments",
+          brand: "Nordic Wellness Clinic", pill: "Private studio suites · Zero rush · On-site parking",
+          eyebrow: "PHYSICAL THERAPY · DENTAL · RECOVERY", headline: "Unhurried specialist care without the clinical stress.",
+          lead: "Pick your goal below to preview your exact Session 1 walkthrough, transparent upfront pricing, and instant booking.",
+          compTitle: "Select Your First Visit", cta: "Reserve Appointment",
+          toast: "Session 1 plan ready — opening live same-week schedule (Demo)",
+          plans: [
+            { id: "back", label: "Back & Neck Relief", price: "$115", note: "45 mins · HSA / FSA eligible", steps: ["15-min full mobility & root-cause evaluation", "25-min targeted manual therapy & decompression", "Custom 5-minute mobile recovery routine"] },
+            { id: "dental", label: "Enamel-Safe Whitening", price: "$295", note: "60 mins · Licensed specialist", steps: ["Digital shade scan & gentle polish", "Zero-sensitivity boutique whitening session", "Maintenance serum & 14-day check-in"] },
+            { id: "rehab", label: "1-on-1 Recovery", price: "$130", note: "50 mins · Private suite", steps: ["Sports or injury movement screening", "Guided mobility & strength calibration", "4-week milestone plan sent to your phone"] }
+          ]
+        }
+      };
+
+      let curLoc = "dk", curPlan = "back";
+      const toast = document.getElementById("toast");
+
+      function render() {
+        const L = LOC[curLoc];
+        document.getElementById("trustBar").textContent = L.trust;
+        document.getElementById("brandName").textContent = L.brand;
+        document.getElementById("studioPill").textContent = L.pill;
+        document.getElementById("eyebrow").textContent = L.eyebrow;
+        document.getElementById("headline").textContent = L.headline;
+        document.getElementById("lead").textContent = L.lead;
+        document.getElementById("compTitle").textContent = L.compTitle;
+        document.getElementById("bookBtn").textContent = L.cta;
+
+        const pills = document.getElementById("goalPills");
+        pills.innerHTML = "";
+        L.plans.forEach((p) => {
+          const b = document.createElement("button");
+          b.type = "button"; b.className = "g-btn"; b.textContent = p.label;
+          b.setAttribute("aria-pressed", p.id === curPlan ? "true" : "false");
+          b.addEventListener("click", () => { curPlan = p.id; render(); });
+          pills.appendChild(b);
+        });
+
+        const active = L.plans.find((p) => p.id === curPlan) || L.plans[0];
+        document.getElementById("stepsBox").innerHTML = active.steps.map((s, i) =>
+          '<div class="st-row"><span class="st-num">0' + (i + 1) + '</span><span>' + s + '</span></div>'
+        ).join("");
+        document.getElementById("sumNote").textContent = active.note;
+        document.getElementById("sumPrice").textContent = active.price;
+      }
+
+      document.querySelectorAll(".loc-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          document.querySelectorAll(".loc-btn").forEach((x) => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+          curLoc = b.dataset.loc; render();
+        });
+      });
+
+      document.getElementById("bookBtn").addEventListener("click", () => {
+        toast.textContent = LOC[curLoc].toast;
+        toast.classList.add("show");
+        clearTimeout(render._t);
+        render._t = setTimeout(() => toast.classList.remove("show"), 2500);
+      });
+      render();
+    })();
+  </script>
+</body>
+</html>

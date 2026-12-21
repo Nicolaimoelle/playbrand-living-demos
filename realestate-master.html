@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Master 07 · Real Estate &amp; Architecture (Day / Dusk Slider + Private Viewing) × Play Brand</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F4F2ED; --bg-raised: #FFFFFF; --surface: #E9E5DC;
+      --ink: #181A19; --ink-muted: #585D5A; --ink-soft: #848986;
+      --brass: #9E7B4F; --line: rgba(24, 26, 25, 0.10); --line-strong: rgba(24, 26, 25, 0.22);
+      --font-serif: "Newsreader", Georgia, serif; --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { min-height: 100%; background: var(--bg); color: var(--ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+    .trust-bar { background: #181A19; color: #F4F2ED; font-size: 11px; text-align: center; padding: 8px 14px; letter-spacing: 0.04em; }
+    .topbar {
+      position: sticky; top: 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px clamp(14px, 4vw, 48px); background: rgba(244, 242, 237, 0.90); backdrop-filter: blur(16px); border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: baseline; gap: 10px; text-decoration: none; color: var(--ink); }
+    .brand-name { font-family: var(--font-serif); font-size: 22px; font-weight: 500; }
+    .brand-tag { font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--brass); display: none; }
+    @media (min-width: 720px) { .brand-tag { display: inline; } }
+    .loc-switch { display: inline-flex; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 2px; }
+    .loc-btn { border: 0; background: transparent; color: var(--ink-muted); font-size: 11px; font-weight: 600; padding: 5px 10px; border-radius: 999px; cursor: pointer; }
+    .loc-btn[aria-pressed="true"] { background: var(--bg-raised); color: var(--ink); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+
+    .shell { max-width: 1280px; margin: 0 auto; padding: 24px clamp(14px, 4vw, 48px) 64px; }
+    .hero-grid { display: grid; grid-template-columns: 1fr; gap: 24px; align-items: center; }
+    @media (min-width: 960px) { .hero-grid { grid-template-columns: minmax(0, 1.32fr) minmax(340px, 0.68fr); gap: 44px; } }
+
+    .ba-stage {
+      position: relative; width: 100%; aspect-ratio: 4/3; border-radius: 26px; overflow: hidden;
+      border: 1px solid var(--line); box-shadow: 0 28px 68px rgba(0, 0, 0, 0.14);
+      touch-action: none; user-select: none; cursor: ew-resize;
+    }
+    .ba-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+    .ba-clip { position: absolute; inset: 0; overflow: hidden; clip-path: inset(0 0 0 50%); will-change: clip-path; }
+    .ba-line {
+      position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px; z-index: 12; pointer-events: none;
+      background: linear-gradient(to bottom, rgba(207,169,116,.3), #CFA974 20%, #FFF2DC 50%, #CFA974 80%, rgba(207,169,116,.3));
+    }
+    .ba-knob {
+      position: absolute; top: 50%; left: 50%; width: 42px; height: 42px; transform: translate(-50%,-50%); border-radius: 50%;
+      background: linear-gradient(145deg, #E4C9A0, #9E7B4F); color: #181A19; border: 2px solid rgba(255,255,255,0.88);
+      display: grid; place-items: center; font-size: 13px; font-weight: 600; box-shadow: 0 8px 22px rgba(0,0,0,0.32);
+    }
+    .ba-tag {
+      position: absolute; top: 16px; z-index: 10; font-size: 10px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+      padding: 6px 12px; border-radius: 999px; background: rgba(18,20,19,0.66); backdrop-filter: blur(8px); color: #F4F2ED;
+    }
+    .ba-tag.b { left: 16px; } .ba-tag.a { right: 16px; }
+
+    .eyebrow { font-size: 10.5px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--brass); margin-bottom: 6px; }
+    h1 { font-family: var(--font-serif); font-size: clamp(28px, 3.4vw, 40px); font-weight: 400; line-height: 1.08; margin-bottom: 10px; }
+    .lead { font-size: 14px; line-height: 1.6; color: var(--ink-muted); margin-bottom: 18px; }
+
+    .spec-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
+    .spec-c { background: var(--bg-raised); border: 1px solid var(--line); border-radius: 14px; padding: 11px; }
+    .sk { font-size: 9.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); }
+    .sv { font-family: var(--font-serif); font-size: 18px; margin-top: 2px; }
+
+    .card-box { background: var(--bg-raised); border: 1px solid var(--line); border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+    .mode-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .m-btn { border: 1px solid var(--line-strong); background: transparent; color: var(--ink-muted); font-size: 12px; font-weight: 500; padding: 10px; border-radius: 12px; cursor: pointer; }
+    .m-btn[aria-pressed="true"] { background: var(--ink); color: #F4F2ED; border-color: var(--ink); }
+    .btn-primary { width: 100%; border: 0; background: var(--ink); color: #F4F2ED; font-size: 13.5px; font-weight: 500; padding: 14px 20px; border-radius: 999px; cursor: pointer; }
+
+    .toast {
+      position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 16px);
+      background: var(--ink); color: #F4F2ED; font-size: 12.5px; padding: 10px 18px; border-radius: 999px;
+      opacity: 0; pointer-events: none; transition: opacity 220ms ease, transform 220ms ease; z-index: 90;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 11.5px; color: var(--ink-soft); }
+    footer a { color: var(--ink-muted); text-decoration: none; margin-left: 14px; }
+  </style>
+</head>
+<body>
+  <div class="trust-bar" id="trustBar">Arkitekttegnede boliger · Personlig fremvisning · Diskret salgsvurdering i hele landet</div>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-name" id="brandName">Nordic Estates &amp; Arkitektur</span>
+      <span class="brand-tag">Master 07 · Real Estate &amp; Architecture</span>
+    </a>
+    <div class="loc-switch" role="group" aria-label="Country preset">
+      <button class="loc-btn" data-loc="dk" aria-pressed="true">DK</button>
+      <button class="loc-btn" data-loc="uk" aria-pressed="false">UK</button>
+      <button class="loc-btn" data-loc="us" aria-pressed="false">US</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero-grid">
+      <div class="ba-stage" id="baStage" aria-label="Day and Dusk architectural slider">
+        <img class="ba-img" src="assets/masters/villa-day.webp" alt="Nordic villa in daylight" />
+        <div class="ba-clip" id="baClip"><img class="ba-img" src="assets/masters/villa-dusk.webp" alt="Nordic villa at blue hour dusk" /></div>
+        <div class="ba-line" id="baLine"><div class="ba-knob">&#8596;</div></div>
+        <span class="ba-tag b" id="tagDay">Daglys</span>
+        <span class="ba-tag a" id="tagDusk">Aftenstemning</span>
+      </div>
+
+      <aside>
+        <div class="eyebrow" id="eyebrow">NYOPFØRT ARKITEKTVILLA · A2020</div>
+        <h1 id="headline">Skovbrynet 14 — tegl, røget eg og fuldt lysindfald.</h1>
+        <p class="lead" id="lead">Træk i messing-linjen for at opleve arkitekturen i både nordisk dagslys og varm aftenbelysning.</p>
+
+        <div class="spec-grid">
+          <div class="spec-c"><div class="sk" id="sk1">Bolig</div><div class="sv" id="sv1">248 m²</div></div>
+          <div class="spec-c"><div class="sk" id="sk2">Grund</div><div class="sv" id="sv2">1.120 m²</div></div>
+          <div class="spec-c"><div class="sk" id="sk3">Pris</div><div class="sv" id="sv3">6,45 mio.</div></div>
+        </div>
+
+        <div class="card-box">
+          <div class="mode-row">
+            <button class="m-btn" data-m="view" aria-pressed="true" id="mView">Book Fremvisning</button>
+            <button class="m-btn" data-m="val" aria-pressed="false" id="mVal">Gratis Vurdering</button>
+          </div>
+          <button class="btn-primary" id="ctaBtn" type="button">Anmod om privat fremvisning</button>
+        </div>
+      </aside>
+    </section>
+
+    <footer>
+      <span>Play Brand Master 07 (Real Estate &amp; Architecture) — Day / Dusk Slider + Private Viewing · DK, UK &amp; US ready.</span>
+      <div>
+        <a href="clinic-master.html">Master 06 · Clinic</a>
+        <a href="services-master.html">Master 08 · Home Services</a>
+        <a href="index.html">Feedback Hub</a>
+      </div>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    (function () {
+      const LOC = {
+        dk: {
+          trust: "Arkitekttegnede boliger · Personlig fremvisning · Diskret salgsvurdering i hele landet",
+          brand: "Nordic Estates & Arkitektur", day: "Daglys", dusk: "Aftenstemning",
+          eyebrow: "NYOPFØRT ARKITEKTVILLA · A2020", headline: "Skovbrynet 14 — tegl, røget eg og fuldt lysindfald.",
+          lead: "Træk i messing-linjen for at opleve arkitekturen i både nordisk dagslys og varm aftenbelysning.",
+          sk: ["Bolig", "Grund", "Pris"], sv: ["248 m²", "1.120 m²", "6,45 mio."],
+          mView: "Book Fremvisning", mVal: "Gratis Vurdering",
+          ctaView: "Anmod om privat fremvisning", ctaVal: "Bestil gratis salgsvurdering",
+          toast: "Forespørgsel modtaget — mægler kontakter dig i dag (Demo)"
+        },
+        uk: {
+          trust: "Architectural homes · Private viewings 7 days · Discreet market valuations",
+          brand: "Nordic Estates UK", day: "Daylight", dusk: "Twilight",
+          eyebrow: "ARCHITECT-DESIGNED RESIDENCE · EPC A", headline: "14 Birchwood Rise — brick, smoked oak & glass.",
+          lead: "Slide across the facade to experience the residence in crisp daylight and warm evening lighting.",
+          sk: ["Internal", "Plot", "Guide Price"], sv: ["2,670 sq ft", "0.28 Acres", "£1.25m"],
+          mView: "Private Viewing", mVal: "Free Valuation",
+          ctaView: "Request Private Viewing", ctaVal: "Book Free Valuation",
+          toast: "Enquiry received — partner agent will call today (Demo)"
+        },
+        us: {
+          trust: "Architectural real estate · Private tours · Instant home equity valuation",
+          brand: "Nordic Modern Realty", day: "Daylight", dusk: "Blue Hour",
+          eyebrow: "CUSTOM ARCHITECTURAL HOME · 4 BED", headline: "14 Birchwood Lane — brick, white oak & steel glass.",
+          lead: "Drag the brass divider to compare daylight architecture with evening ambient lighting.",
+          sk: ["Living Area", "Lot", "List Price"], sv: ["2,670 sq ft", "0.28 Acres", "$1,495,000"],
+          mView: "Private Tour", mVal: "Home Valuation",
+          ctaView: "Schedule Private Tour", ctaVal: "Get Instant Valuation",
+          toast: "Tour request sent — listing advisor will text shortly (Demo)"
+        }
+      };
+
+      let curLoc = "dk", curMode = "view";
+      const stage = document.getElementById("baStage"), clip = document.getElementById("baClip"), line = document.getElementById("baLine"), toast = document.getElementById("toast");
+
+      let target = 50, cur = 50, drag = false;
+      function setX(cx) { const r = stage.getBoundingClientRect(); target = Math.max(4, Math.min(96, ((cx - r.left) / r.width) * 100)); }
+      stage.addEventListener("pointerdown", (e) => { drag = true; stage.setPointerCapture(e.pointerId); setX(e.clientX); });
+      stage.addEventListener("pointermove", (e) => { if (drag) setX(e.clientX); });
+      stage.addEventListener("pointerup", () => { drag = false; }); stage.addEventListener("pointercancel", () => { drag = false; });
+      (function tick() {
+        if (!document.hidden) { cur += (target - cur) * 0.18; clip.style.clipPath = "inset(0 0 0 " + cur.toFixed(2) + "%)"; line.style.left = cur.toFixed(2) + "%"; }
+        requestAnimationFrame(tick);
+      })();
+
+      function render() {
+        const L = LOC[curLoc];
+        document.getElementById("trustBar").textContent = L.trust;
+        document.getElementById("brandName").textContent = L.brand;
+        document.getElementById("tagDay").textContent = L.day;
+        document.getElementById("tagDusk").textContent = L.dusk;
+        document.getElementById("eyebrow").textContent = L.eyebrow;
+        document.getElementById("headline").textContent = L.headline;
+        document.getElementById("lead").textContent = L.lead;
+        for (let i = 0; i < 3; i++) { document.getElementById("sk" + (i + 1)).textContent = L.sk[i]; document.getElementById("sv" + (i + 1)).textContent = L.sv[i]; }
+        document.getElementById("mView").textContent = L.mView;
+        document.getElementById("mVal").textContent = L.mVal;
+        document.getElementById("ctaBtn").textContent = curMode === "view" ? L.ctaView : L.ctaVal;
+      }
+
+      document.querySelectorAll(".m-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          document.querySelectorAll(".m-btn").forEach((x) => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+          curMode = b.dataset.m; render();
+        });
+      });
+      document.querySelectorAll(".loc-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          document.querySelectorAll(".loc-btn").forEach((x) => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+          curLoc = b.dataset.loc; render();
+        });
+      });
+      document.getElementById("ctaBtn").addEventListener("click", () => {
+        toast.textContent = LOC[curLoc].toast; toast.classList.add("show");
+        clearTimeout(render._t); render._t = setTimeout(() => toast.classList.remove("show"), 2500);
+      });
+      render();
+    })();
+  </script>
+</body>
+</html>
