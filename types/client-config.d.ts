@@ -271,5 +271,19 @@ export interface ClientConfig {
     products: SimpleProductItem[];
     defaultShortlist: number[];
   };
+  wheel30?: {
+    pageTitle: string;
+    eyebrow: string;
+    headline: string;
+    lead: string;
+    stageHint: string;
+    defaultSurface: SurfaceMode;
+    stepDegrees: 30;
+    baseMarginPct: number;
+    featuredLabel: string;
+    featuredIds: string[];
+    zoneBLabel: string;
+    zoneBItems: CatalogProduct[];
+  };
   commercialOffer: CommercialOfferConfig;
 }

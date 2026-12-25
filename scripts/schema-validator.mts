@@ -217,6 +217,52 @@ export function validateClientConfig(raw: unknown, label: string, rootDir: strin
     cfg.ideas100.products.forEach((p, i) => checkLocalAsset(errors, rootDir, p.img, `${label}.ideas100.products[${i}]`));
   }
 
+  // wheel30 (optional, strictly validated when present)
+  if (cfg.wheel30 !== undefined) {
+    if (!isRecord(cfg.wheel30)) {
+      errors.push(`${label}.wheel30 must be an object`);
+    } else {
+      const w30 = cfg.wheel30 as unknown as Record<string, unknown>;
+      for (const k of ["pageTitle", "eyebrow", "headline", "lead", "stageHint", "featuredLabel", "zoneBLabel"]) {
+        assertString(errors, w30, k, `${label}.wheel30`);
+      }
+      if (w30.defaultSurface !== "obsidian" && w30.defaultSurface !== "titanium") {
+        errors.push(`${label}.wheel30.defaultSurface must be "obsidian" or "titanium"`);
+      }
+      if (w30.stepDegrees !== 30) {
+        errors.push(`${label}.wheel30.stepDegrees must equal 30`);
+      }
+      assertNumber(errors, w30, "baseMarginPct", `${label}.wheel30`);
+      if (!Array.isArray(w30.featuredIds) || w30.featuredIds.length < 4) {
+        errors.push(`${label}.wheel30.featuredIds must contain at least 4 SKU IDs`);
+      }
+      if (!Array.isArray(w30.zoneBItems)) {
+        errors.push(`${label}.wheel30.zoneBItems must be an array`);
+      } else {
+        w30.zoneBItems.forEach((item, i) => {
+          const ctx = `${label}.wheel30.zoneBItems[${i}]`;
+          if (!isRecord(item)) {
+            errors.push(`${ctx} must be an object`);
+            return;
+          }
+          const rec = item as Record<string, unknown>;
+          assertString(errors, rec, "id", ctx);
+          assertString(errors, rec, "name", ctx);
+          assertString(errors, rec, "category", ctx);
+          assertNumber(errors, rec, "price", ctx);
+          assertString(errors, rec, "img", ctx);
+          assertString(errors, rec, "note", ctx);
+          assertString(errors, rec, "origin", ctx);
+          assertString(errors, rec, "url", ctx);
+          if (rec.externalUseOnly !== true) {
+            errors.push(`${ctx}.externalUseOnly must be true for Zone B items`);
+          }
+          checkLocalAsset(errors, rootDir, rec.img, `${ctx}.img`);
+        });
+      }
+    }
+  }
+
   // commercialOffer
   if (!isRecord(cfg.commercialOffer)) {
     errors.push(`${label}.commercialOffer must be an object`);
