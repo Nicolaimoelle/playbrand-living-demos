@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/pb-industrial.css" />
+  <link rel="stylesheet" href="assets/motion/pb-motion.css" />
   <style>
     .top-strip {
       background: var(--pb-graphite);
@@ -99,7 +100,7 @@
     </div>
     <div class="regions" id="regionTabs"></div>
 
-    <div class="stage" id="stage">
+    <div class="stage" id="stage" data-pb-depth="0.10">
       <header class="hud">
         <span class="brand" id="hudBrand">Storefront</span>
         <span id="dropCounter" class="counter">Delivered: 0 · EXAMPLE DATA</span>
@@ -123,6 +124,7 @@
   </div>
 
   <script src="assets/js/client-config.js"></script>
+  <script src="assets/motion/pb-motion.js"></script>
   <script src="assets/js/regional-drop.js"></script>
 </body>
 </html>

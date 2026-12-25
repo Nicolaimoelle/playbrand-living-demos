@@ -8,8 +8,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/pb-industrial.css" />
+  <link rel="stylesheet" href="assets/motion/pb-motion.css" />
   <style>
-    body { padding-bottom: 92px; }
+    body { padding-bottom: 24px; }
 
     .ann {
       background: var(--pb-obsidian);
@@ -74,7 +75,7 @@
     .container {
       max-width: 1160px;
       margin: 0 auto;
-      padding: 28px 20px 44px;
+      padding: 20px 20px 44px;
       transition: padding-right 280ms ease;
     }
     body.stream-on .container { padding-right: 112px; }
@@ -84,16 +85,16 @@
       border-radius: var(--pb-radius-lg);
       background: var(--pb-surface);
       border: 1px solid var(--pb-hairline);
-      padding: 32px 24px;
+      padding: 28px 24px;
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 28px;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
       align-items: center;
       position: relative;
       overflow: hidden;
     }
     @media (min-width: 820px) {
-      .hero { grid-template-columns: 1fr 1.15fr; padding: 48px; }
+      .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); padding: 34px 40px; }
     }
     .eyebrow {
       font-size: 10.5px;
@@ -122,13 +123,15 @@
 
     .hero-visual {
       position: relative;
-      height: 360px;
+      height: 332px;
       border-radius: var(--pb-radius-md);
       background: var(--pb-surface-alt);
       border: 1px solid var(--pb-hairline);
       overflow: hidden;
       user-select: none;
-      touch-action: none;
+    }
+    body.orbit-on .hero-visual {
+      height: auto;
     }
     .static-hero {
       display: flex;
@@ -146,71 +149,120 @@
       display: none;
       position: relative;
       width: 100%;
-      height: 100%;
-      cursor: grab;
     }
-    .orbit-stage:active { cursor: grabbing; }
     body.orbit-on .static-hero { display: none; }
-    body.orbit-on .orbit-stage { display: block; }
-
-    .orbit-ring {
-      position: absolute;
-      left: 50%;
-      top: 56%;
-      width: 280px;
-      height: 230px;
-      border-radius: 50%;
-      border: 1px solid var(--pb-hairline-strong);
-      transform: translate(-50%, -50%) perspective(820px) rotateX(60deg);
-      pointer-events: none;
-    }
-    .orbit-hub {
-      position: absolute;
-      left: 50%;
-      top: 30%;
-      z-index: 25;
-      width: 88px;
-      height: 88px;
-      transform: translate(-50%, -50%);
-      border-radius: 50%;
-      border: 1px solid var(--pb-hairline-strong);
-      background: rgba(255, 255, 255, 0.94);
-      color: var(--pb-ink);
-      cursor: pointer;
+    body.orbit-on .orbit-stage {
       display: flex;
       flex-direction: column;
+      align-items: stretch;
+      padding: 10px 12px 12px;
+      gap: 4px;
+    }
+    body:not(.orbit-on):not(.stream-on):not(.snow-on) .pb-runway-band { display: none; }
+
+    .orbit-wheel-host {
+      position: relative;
+      width: 100%;
+      height: 242px;
+      flex: 0 0 auto;
+      overflow: hidden;
+    }
+    .orbit-wheel-host.pb-wheel {
+      perspective-origin: 50% 35%;
+    }
+    .orbit-wheel-host .pb-wheel-plinth {
+      top: 43%;
+    }
+    .orbit-wheel-host .pb-wheel-ring {
+      top: 37%;
+    }
+    .orbit-hub {
+      position: relative;
+      z-index: 38;
+      align-self: center;
+      flex-shrink: 0;
+      height: 28px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1px solid var(--pb-hairline-strong);
+      background: var(--pb-surface);
+      color: var(--pb-ink);
+      font-family: var(--pb-font);
+      cursor: pointer;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
     }
-    .orbit-item {
-      position: absolute;
-      left: 50%;
-      top: 56%;
-      width: 106px;
-      height: 106px;
-      object-fit: contain;
-      will-change: transform, opacity;
-      cursor: pointer;
+    .orbit-hub:hover {
+      border-color: var(--shop-accent);
     }
     .orbit-caption {
-      position: absolute;
-      bottom: 12px;
-      left: 14px;
-      right: 14px;
-      z-index: 45;
+      position: relative;
+      z-index: 5;
+      flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      background: rgba(255, 255, 255, 0.92);
+      background: var(--pb-surface);
       border: 1px solid var(--pb-hairline);
       border-radius: 10px;
       padding: 8px 12px;
       font-size: 12px;
     }
+    .orbit-caption-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      column-gap: 7px;
+      row-gap: 2px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+    .orbit-caption-name {
+      color: var(--pb-ink);
+      min-width: 0;
+      white-space: normal;
+      overflow-wrap: break-word;
+      line-height: 1.26;
+    }
+    .orbit-caption-price {
+      color: var(--pb-ink-muted);
+      flex-shrink: 0;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .orbit-caption-btn {
+      flex-shrink: 0;
+      white-space: nowrap;
+      border: 1px solid var(--pb-hairline-strong);
+      background: var(--pb-obsidian);
+      color: #F4F5F7;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-family: var(--pb-font);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    @media (max-width: 819px) {
+      .container { padding: 12px 14px 36px; }
+      .hero { padding: 12px; gap: 12px; }
+      .hero-visual { order: -1; height: 236px; }
+      body.orbit-on .orbit-stage { padding: 8px 10px 10px; gap: 4px; }
+      .orbit-wheel-host { height: 164px; }
+      .hero h1 { font-size: clamp(22px, 5.6vw, 29px); margin: 6px 0 6px; }
+      .hero p.lead { font-size: 13px; line-height: 1.46; margin: 0 0 12px; }
+      .hero-ctas .pb-btn-cta,
+      .hero-ctas .pb-btn-ghost { min-height: 36px; padding: 0 14px; font-size: 12px; }
+      .static-hero img { height: 176px; }
+    }
 
     .sec-head {
-      margin: 44px 0 18px;
+      margin: 28px 0 18px;
+      scroll-margin-top: 80px;
       display: flex;
       align-items: baseline;
       justify-content: space-between;
@@ -319,7 +371,7 @@
     .stream-rail {
       position: fixed;
       top: 68px;
-      bottom: 78px;
+      bottom: 20px;
       right: 0;
       width: 102px;
       z-index: 25;
@@ -432,21 +484,21 @@
     }
 
     .pb-dock {
-      position: fixed;
-      bottom: 14px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 50;
-      width: calc(100% - 24px);
+      position: relative;
+      z-index: 20;
+      margin: 14px auto 0;
+      width: 100%;
       max-width: 680px;
       background: rgba(13, 14, 16, 0.94);
       backdrop-filter: blur(14px);
       color: #F4F5F7;
       border: 1px solid rgba(244, 245, 247, 0.14);
       border-radius: 14px;
-      padding: 8px 10px;
+      box-shadow: 0 12px 28px rgba(13, 14, 16, 0.14);
+      padding: 7px 10px;
       display: flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
       overflow-x: auto;
     }
@@ -461,7 +513,7 @@
     }
     .pb-tog {
       flex-shrink: 0;
-      min-height: 36px;
+      min-height: 34px;
       border-radius: 8px;
       border: 1px solid rgba(244, 245, 247, 0.16);
       background: rgba(255, 255, 255, 0.04);
@@ -482,13 +534,19 @@
       font-weight: 600;
     }
     @media (max-width: 520px) {
-      body { padding-bottom: 132px; }
+      .orbit-caption {
+        min-height: 48px;
+        padding: 6px 10px;
+        font-size: 11.5px;
+        gap: 8px;
+      }
       .pb-dock {
+        margin-top: 12px;
         flex-wrap: wrap;
         justify-content: center;
         overflow-x: visible;
-        row-gap: 6px;
-        padding: 8px;
+        row-gap: 5px;
+        padding: 7px 8px;
       }
       .pb-lbl {
         flex: 1 0 100%;
@@ -496,6 +554,7 @@
         padding: 1px 0 0;
       }
       .pb-tog {
+        min-height: 31px;
         padding: 0 10px;
         font-size: 11px;
       }
@@ -532,7 +591,7 @@
 
   <main class="container">
     <section class="hero">
-      <div>
+      <div data-pb-depth="0.09">
         <p class="eyebrow" id="heroEyebrow">Loading...</p>
         <h1 id="heroTitle">Loading storefront...</h1>
         <p class="lead" id="heroLead"></p>
@@ -542,31 +601,79 @@
         </div>
       </div>
 
-      <div class="hero-visual">
+      <div class="hero-visual" data-pb-depth="0.16" data-pb-no-tilt="true">
         <div class="static-hero">
-          <img id="staticImg" src="" alt="Featured product" />
+          <img id="staticImg" data-pb-levitate="true" src="" alt="Featured product" />
         </div>
 
         <div id="orbitStage" class="orbit-stage">
-          <div class="orbit-ring"></div>
           <button id="hubBtn" class="orbit-hub" type="button">
-            <span style="font-size:8px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--shop-accent)">Range</span>
-            <span id="hubLbl" style="font-size:12px;font-weight:600;margin-top:2px">All</span>
-            <span style="font-size:8.5px;color:var(--pb-ink-soft);margin-top:1px">Tap hub</span>
+            <span style="font-size:8.5px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--shop-accent)">Range</span>
+            <span style="color:var(--pb-ink-soft);font-size:10px">&middot;</span>
+            <span id="hubLbl" style="font-size:11.5px;font-weight:600">All</span>
+            <span style="font-size:9px;color:var(--pb-ink-soft)">Filter</span>
           </button>
-          <div id="orbitItems"></div>
+          <div id="orbitItems" class="orbit-wheel-host" aria-label="30-degree circular 3D product wheel"></div>
           <div class="orbit-caption">
-            <div>
-              <strong id="orbName" style="color:var(--pb-ink)"></strong>
-              <span id="orbPrice" style="color:var(--pb-ink-muted);margin-left:6px;font-variant-numeric:tabular-nums"></span>
+            <div class="orbit-caption-meta">
+              <strong id="orbName" class="orbit-caption-name"></strong>
+              <span id="orbPrice" class="orbit-caption-price"></span>
             </div>
-            <button id="orbInspect" type="button" style="border:1px solid var(--pb-hairline-strong);background:var(--pb-obsidian);color:#F4F5F7;border-radius:999px;padding:5px 12px;font-size:11px;font-weight:600;cursor:pointer">Inspect</button>
+            <button id="orbInspect" class="orbit-caption-btn" type="button">Inspect</button>
           </div>
         </div>
       </div>
     </section>
 
-    <div id="range" class="sec-head">
+    <div class="pb-dock" role="toolbar" aria-label="Toggle Play Brand embedded layers">
+      <span class="pb-lbl">Play Brand</span>
+      <button id="tOff" class="pb-tog" type="button">Static 2D</button>
+      <button id="tOrbit" class="pb-tog on" type="button">30-Deg Orbit</button>
+      <button id="tStream" class="pb-tog" type="button">Side Stream</button>
+      <button id="tSnow" class="pb-tog on" type="button">Ambient Drift</button>
+      <a id="dockBlendLink" href="alchemist.html" class="pb-tog">Blend Lab</a>
+    </div>
+
+    <section id="runwayBand" class="pb-runway-band" aria-label="Layered cross-screen product glide">
+      <div class="pb-runway-head">
+        <div>
+          <p class="pb-runway-kicker">Layered Z-Depth Cross-Screen Motion</p>
+          <h2 class="pb-runway-title">Scroll to glide configured products across dual spatial planes</h2>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <div id="wheelChrono" class="pb-chrono" aria-label="30-degree wheel step dial">
+            <svg class="pb-chrono-svg" viewBox="0 0 36 36" aria-hidden="true">
+              <circle class="pb-chrono-track" cx="18" cy="18" r="14"></circle>
+              <circle class="pb-chrono-arc" cx="18" cy="18" r="14"></circle>
+              <line class="pb-chrono-needle" x1="18" y1="18" x2="18" y2="7"></line>
+              <circle class="pb-chrono-cap" cx="18" cy="18" r="2.1"></circle>
+            </svg>
+            <div class="pb-chrono-meta">
+              <span class="pb-chrono-lbl">30-Deg Index</span>
+              <span class="pb-chrono-val" id="wheelChronoVal">01 / 12</span>
+            </div>
+          </div>
+          <div id="deliveryChrono" class="pb-chrono" aria-label="Free delivery threshold gauge">
+            <svg class="pb-chrono-svg" viewBox="0 0 36 36" aria-hidden="true">
+              <circle class="pb-chrono-track" cx="18" cy="18" r="14"></circle>
+              <circle class="pb-chrono-arc" cx="18" cy="18" r="14"></circle>
+              <line class="pb-chrono-needle" x1="18" y1="18" x2="18" y2="7"></line>
+              <circle class="pb-chrono-cap" cx="18" cy="18" r="2.1"></circle>
+            </svg>
+            <div class="pb-chrono-meta">
+              <span class="pb-chrono-lbl">Free Delivery</span>
+              <span class="pb-chrono-val" id="deliveryChronoVal">0%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="pb-travel-viewport">
+        <div id="runwayFore" class="pb-travel-track" data-pb-travel="x" data-pb-travel-span="175" data-pb-depth="0.12"></div>
+        <div id="runwayMid" class="pb-travel-track pb-layer-mid" data-pb-travel="x" data-pb-travel-span="-145" data-pb-depth="0.06"></div>
+      </div>
+    </section>
+
+    <div id="range" class="sec-head" data-pb-depth="0.06">
       <h2 id="collectionHeading">Collection</h2>
       <span id="collectionMeta" style="font-size:12px;color:var(--pb-ink-muted)">EXAMPLE DATA</span>
     </div>
@@ -578,22 +685,15 @@
   <aside id="streamRail" class="stream-rail" aria-label="Living product cascade"></aside>
   <canvas id="snowCanvas"></canvas>
 
-  <div id="modalBg" class="modal-bg"><div id="modalCard" class="modal"></div></div>
+  <div id="modalBg" class="modal-bg"><div id="modalCard" class="modal" data-pb-tilt="stage"></div></div>
   <div id="toast" class="toast"></div>
 
-  <div class="pb-dock" role="toolbar" aria-label="Toggle Play Brand embedded layers">
-    <span class="pb-lbl">Play Brand</span>
-    <button id="tOff" class="pb-tog" type="button">Static 2D</button>
-    <button id="tOrbit" class="pb-tog on" type="button">30-Deg Orbit</button>
-    <button id="tStream" class="pb-tog" type="button">Side Stream</button>
-    <button id="tSnow" class="pb-tog on" type="button">Ambient Drift</button>
-    <a id="dockBlendLink" href="alchemist.html" class="pb-tog">Blend Lab</a>
-  </div>
-
   <script src="assets/js/client-config.js"></script>
+  <script src="assets/motion/pb-motion.js"></script>
   <script>
     (async function () {
       const PB = window.PBClientConfig;
+      const Motion = window.PBMotion;
       const config = await PB.loadClientConfig();
       const currency = (config.locale && config.locale.currency) || "GBP";
       const PRODS = (config.storefront && config.storefront.featuredProducts) || [];
@@ -629,7 +729,23 @@
       }
 
       let basket = 0;
+      const freeDeliveryThreshold = (config.locale && Number(config.locale.freeDeliveryThreshold)) || 35;
       document.getElementById("bagBtn").textContent = "Basket " + PB.formatMoney(0, currency);
+
+      function updateDeliveryChrono() {
+        const ratio = Math.min(1, basket / Math.max(1, freeDeliveryThreshold));
+        const dialEl = document.getElementById("deliveryChrono");
+        const valEl = document.getElementById("deliveryChronoVal");
+        if (Motion && dialEl) {
+          Motion.animateDial(dialEl, ratio, {
+            labelEl: valEl,
+            formatLabel: (r) => r >= 0.999 ? "Unlocked" : Math.round(r * 100) + "%"
+          });
+        } else if (valEl) {
+          valEl.textContent = ratio >= 1 ? "Unlocked" : Math.round(ratio * 100) + "%";
+        }
+      }
+      updateDeliveryChrono();
 
       function toast(m) {
         const t = document.getElementById("toast");
@@ -641,8 +757,15 @@
 
       function addBag(p, v) {
         const vr = v || p.variants[0];
+        const prevBasket = basket;
         basket += vr.price;
-        document.getElementById("bagBtn").textContent = "Basket " + PB.formatMoney(basket, currency);
+        const bagBtn = document.getElementById("bagBtn");
+        if (Motion) {
+          Motion.animateMoney(bagBtn, basket, currency, { from: prevBasket, prefix: "Basket " });
+        } else {
+          bagBtn.textContent = "Basket " + PB.formatMoney(basket, currency);
+        }
+        updateDeliveryChrono();
         toast("Added " + p.name + " (" + vr.size + ")");
       }
 
@@ -650,32 +773,50 @@
         let vi = 0;
         const bg = document.getElementById("modalBg");
         const card = document.getElementById("modalCard");
-        function draw() {
-          const vr = p.variants[vi];
-          const perServingHtml = p.perCup > 0
-            ? " · " + PB.formatMoney(p.perCup, currency) + " / serving"
-            : "";
-          card.innerHTML =
-            '<button id="mX" type="button" style="position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:50%;border:1px solid var(--pb-hairline-strong);background:var(--pb-surface-alt);font-size:16px;cursor:pointer">&times;</button>' +
-            '<img src="' + PB.escapeHtml(p.img) + '" alt="' + PB.escapeHtml(p.name) + '" />' +
-            '<p class="eyebrow" style="margin-top:10px">' + PB.escapeHtml(p.cat) + PB.escapeHtml(perServingHtml) + "</p>" +
-            '<h3 style="font-size:19px;font-weight:600;margin:6px 0">' + PB.escapeHtml(p.name) + "</h3>" +
-            (p.externalUseOnly ? '<div style="margin-bottom:8px">' + PB.externalUseBadgeHtml(p) + "</div>" : "") +
-            '<p style="font-size:12.5px;color:var(--pb-ink-muted);margin:0">' + PB.escapeHtml(p.blurb) + "</p>" +
-            '<div class="sizes">' +
-            p.variants.map((x, idx) =>
-              '<button type="button" class="sz ' + (idx === vi ? "on" : "") + '" data-i="' + idx + '">' +
-              PB.escapeHtml(x.size) + " · " + PB.escapeHtml(PB.formatMoney(x.price, currency)) + "</button>"
-            ).join("") +
-            "</div>" +
-            '<button id="mAdd" type="button" class="pb-btn-cta" style="width:100%">Add ' + PB.escapeHtml(vr.size) + " to basket — " + PB.escapeHtml(PB.formatMoney(vr.price, currency)) + "</button>";
-          card.querySelectorAll("[data-i]").forEach((b) => {
-            b.onclick = () => { vi = Number(b.dataset.i); draw(); };
-          });
-          document.getElementById("mX").onclick = () => bg.classList.remove("open");
-          document.getElementById("mAdd").onclick = () => { addBag(p, vr); bg.classList.remove("open"); };
-        }
-        draw();
+        const initialVr = p.variants[vi];
+        const perServingHtml = p.perCup > 0
+          ? " · " + PB.formatMoney(p.perCup, currency) + " / serving"
+          : "";
+        card.innerHTML =
+          '<button id="mX" type="button" style="position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:50%;border:1px solid var(--pb-hairline-strong);background:var(--pb-surface-alt);font-size:16px;cursor:pointer">&times;</button>' +
+          '<img data-pb-levitate="true" src="' + PB.escapeHtml(p.img) + '" alt="' + PB.escapeHtml(p.name) + '" />' +
+          '<p class="eyebrow" style="margin-top:10px">' + PB.escapeHtml(p.cat) + PB.escapeHtml(perServingHtml) + "</p>" +
+          '<h3 style="font-size:19px;font-weight:600;margin:6px 0">' + PB.escapeHtml(p.name) + "</h3>" +
+          (p.externalUseOnly ? '<div style="margin-bottom:8px">' + PB.externalUseBadgeHtml(p) + "</div>" : "") +
+          '<p style="font-size:12.5px;color:var(--pb-ink-muted);margin:0">' + PB.escapeHtml(p.blurb) + "</p>" +
+          '<div id="mPriceVal" class="pb-num" style="font-size:20px;font-weight:600;margin-top:12px;color:var(--pb-ink)">' + PB.escapeHtml(PB.formatMoney(initialVr.price, currency)) + "</div>" +
+          '<div class="sizes">' +
+          p.variants.map((x, idx) =>
+            '<button type="button" class="sz ' + (idx === vi ? "on" : "") + '" data-i="' + idx + '">' +
+            PB.escapeHtml(x.size) + " · " + PB.escapeHtml(PB.formatMoney(x.price, currency)) + "</button>"
+          ).join("") +
+          "</div>" +
+          '<button id="mAdd" type="button" class="pb-btn-cta" style="width:100%">Add ' + PB.escapeHtml(initialVr.size) + " to basket — " + PB.escapeHtml(PB.formatMoney(initialVr.price, currency)) + "</button>";
+
+        const priceEl = document.getElementById("mPriceVal");
+        const addEl = document.getElementById("mAdd");
+        card.querySelectorAll("[data-i]").forEach((b) => {
+          b.onclick = () => {
+            const nextIdx = Number(b.dataset.i);
+            if (nextIdx === vi) return;
+            const prevPrice = p.variants[vi].price;
+            vi = nextIdx;
+            const vr = p.variants[vi];
+            card.querySelectorAll("[data-i]").forEach((btn, k) => btn.classList.toggle("on", k === vi));
+            if (Motion) {
+              Motion.animateMoney(priceEl, vr.price, currency, { from: prevPrice });
+              Motion.animateMoney(addEl, vr.price, currency, {
+                from: prevPrice,
+                prefix: "Add " + vr.size + " to basket — "
+              });
+            } else {
+              priceEl.textContent = PB.formatMoney(vr.price, currency);
+              addEl.textContent = "Add " + vr.size + " to basket — " + PB.formatMoney(vr.price, currency);
+            }
+          };
+        });
+        document.getElementById("mX").onclick = () => bg.classList.remove("open");
+        addEl.onclick = () => { addBag(p, p.variants[vi]); bg.classList.remove("open"); };
         bg.classList.add("open");
       }
 
@@ -701,59 +842,85 @@
         el.onclick = () => addBag(PRODS[Number(el.dataset.add)]);
       });
 
-      // Layer 1: 30-Degree Hero Orbit
+      // Cross-screen layered horizontal product runway tracks (odd 7-item count so middle chip sits centred at rest)
+      const pickOddTrack = (startOffset) =>
+        PRODS.length
+          ? Array.from({ length: 7 }, (_, k) => PRODS[(startOffset + k) % PRODS.length])
+          : [];
+      const foreItems = pickOddTrack(0);
+      const midItems = pickOddTrack(Math.min(5, Math.floor(PRODS.length / 2)));
+      function renderRunwayTrack(trackEl, list) {
+        if (!trackEl) return;
+        trackEl.innerHTML = list.map((p, k) =>
+          '<button type="button" class="pb-travel-chip" data-runway-idx="' + k + '">' +
+          '<img src="' + PB.escapeHtml(p.img) + '" alt="' + PB.escapeHtml(p.name) + '" />' +
+          '<span class="pb-travel-chip-name">' + PB.escapeHtml(p.name) + "</span>" +
+          '<span class="pb-travel-chip-price">' + PB.escapeHtml(PB.formatMoney(p.price, currency)) + "</span>" +
+          "</button>"
+        ).join("");
+      }
+      renderRunwayTrack(document.getElementById("runwayFore"), foreItems);
+      renderRunwayTrack(document.getElementById("runwayMid"), midItems);
+      document.getElementById("runwayFore").querySelectorAll("[data-runway-idx]").forEach((btn, k) => {
+        btn.onclick = () => openInspect(foreItems[k]);
+      });
+      document.getElementById("runwayMid").querySelectorAll("[data-runway-idx]").forEach((btn, k) => {
+        btn.onclick = () => openInspect(midItems[k]);
+      });
+      if (Motion) {
+        Motion.scan(document.getElementById("runwayBand"));
+      }
+
+      // Layer 1: True 3D CSS 30-Degree Circular Product Wheel (PBMotion.createWheel)
       const orbitStage = document.getElementById("orbitStage");
       const orbitWrap = document.getElementById("orbitItems");
       const uniqueCats = ["All"].concat(Array.from(new Set(PRODS.map((p) => p.cat))));
-      let orbitCat = "All", orbitRot = 0, orbitVel = 0, orbitTarget = null, orbitDrag = false, lastX = 0, moved = false;
-      let orbitList = PRODS.slice(0, 8), orbitImgs = [], frontProd = PRODS[0];
+      let orbitCat = "All";
+      let orbitList = PRODS.slice();
+      let frontProd = PRODS[0] || null;
 
-      function buildOrbitNodes() {
-        orbitList = orbitCat === "All" ? PRODS.slice(0, 8) : PRODS.filter((p) => p.cat === orbitCat);
-        document.getElementById("hubLbl").textContent = orbitCat;
-        orbitWrap.innerHTML = orbitList.map((p, i) =>
-          '<img class="orbit-item" data-oi="' + i + '" draggable="false" src="' + PB.escapeHtml(p.img) + '" alt="' + PB.escapeHtml(p.name) + '" />'
-        ).join("");
-        orbitImgs = Array.from(orbitWrap.querySelectorAll(".orbit-item"));
-        orbitImgs.forEach((im, idx) => {
-          im.onclick = (e) => {
-            if (moved) return;
-            e.stopPropagation();
-            orbitVel = 0;
-            const des = -(idx / orbitList.length) * Math.PI * 2;
-            let d = (des - orbitRot) % (Math.PI * 2);
-            if (d > Math.PI) d -= Math.PI * 2;
-            if (d < -Math.PI) d += Math.PI * 2;
-            orbitTarget = orbitRot + d;
-          };
-        });
-      }
-      buildOrbitNodes();
+      const heroWheel = Motion
+        ? Motion.createWheel(orbitWrap, {
+            items: orbitList,
+            stepAngleDeg: (config.motion && config.motion.wheel && config.motion.wheel.stepAngleDeg) || 30,
+            slots: (config.motion && config.motion.wheel && config.motion.wheel.slots) || 12,
+            isPaused: () => !document.body.classList.contains("orbit-on"),
+            onSelect: (item) => {
+              if (item) openInspect(item);
+            },
+            onChange: (item, idx, meta) => {
+              if (!item) return;
+              const prevPrice = frontProd ? frontProd.price : item.price;
+              frontProd = item;
+              document.getElementById("orbName").textContent = item.name;
+              const orbPriceEl = document.getElementById("orbPrice");
+              Motion.animateMoney(orbPriceEl, item.price, currency, { from: prevPrice, durationMs: 320 });
+
+              const total = Math.max(1, (meta && meta.total) || orbitList.length || 1);
+              const ratio = (idx + 1) / total;
+              const wheelChronoEl = document.getElementById("wheelChrono");
+              const wheelChronoValEl = document.getElementById("wheelChronoVal");
+              Motion.animateDial(wheelChronoEl, ratio, {
+                labelEl: wheelChronoValEl,
+                formatLabel: () => String(idx + 1).padStart(2, "0") + " / " + String(total).padStart(2, "0")
+              });
+            }
+          })
+        : null;
 
       document.getElementById("hubBtn").onclick = () => {
-        orbitCat = uniqueCats[(uniqueCats.indexOf(orbitCat) + 1) % uniqueCats.length];
-        orbitRot = 0; orbitVel = 0; orbitTarget = null;
-        buildOrbitNodes();
+        const updateHub = () => {
+          orbitCat = uniqueCats[(uniqueCats.indexOf(orbitCat) + 1) % uniqueCats.length];
+          orbitList = orbitCat === "All" ? PRODS.slice() : PRODS.filter((p) => p.cat === orbitCat);
+          document.getElementById("hubLbl").textContent = orbitCat;
+          if (heroWheel) {
+            heroWheel.setItems(orbitList);
+          }
+        };
+        if (Motion) Motion.transitionView(updateHub, { target: orbitStage });
+        else updateHub();
       };
       document.getElementById("orbInspect").onclick = () => { if (frontProd) openInspect(frontProd); };
-
-      orbitStage.onpointerdown = (e) => {
-        if (e.target.closest("button")) return;
-        orbitDrag = true; moved = false; lastX = e.clientX; orbitVel = 0; orbitTarget = null;
-        try { orbitStage.setPointerCapture(e.pointerId); } catch {}
-      };
-      orbitStage.onpointermove = (e) => {
-        if (!orbitDrag) return;
-        const dx = e.clientX - lastX; lastX = e.clientX;
-        if (Math.abs(dx) > 2) moved = true;
-        orbitRot += dx * 0.011; orbitVel = dx * 0.011;
-      };
-      orbitStage.onpointerup = () => { orbitDrag = false; };
-      orbitStage.onwheel = (e) => {
-        e.preventDefault(); orbitTarget = null;
-        const d = (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * 0.004;
-        orbitRot -= d; orbitVel = -d * 0.35;
-      };
 
       // Layer 2: Calm Living Side-Stream
       const rail = document.getElementById("streamRail");
@@ -791,62 +958,33 @@
       }));
 
       function tick() {
-        if (document.body.classList.contains("orbit-on") && orbitList.length) {
-          if (!orbitDrag) {
-            if (orbitTarget !== null) {
-              const diff = orbitTarget - orbitRot;
-              orbitRot += diff * 0.14;
-              if (Math.abs(diff) < 0.002) { orbitRot = orbitTarget; orbitTarget = null; }
-            } else if (Math.abs(orbitVel) > 0.0007) {
-              orbitRot += orbitVel; orbitVel *= 0.92;
-            } else {
-              orbitRot += 0.0018;
-            }
-          }
-          let best = 0, bestZ = -9;
-          const tilt = 0.5;
-          for (let i = 0; i < orbitList.length; i++) {
-            const a = (i / orbitList.length) * Math.PI * 2 + orbitRot;
-            const x = Math.sin(a) * 124, z = Math.cos(a), y = z * 102 * tilt;
-            if (z > bestZ) { bestZ = z; best = i; }
-            const norm = (z + 1) / 2;
-            const scale = 0.56 + norm * 0.62;
-            const im = orbitImgs[i];
-            if (im) {
-              im.style.transform = "translate3d(calc(-50% + " + x.toFixed(1) + "px), calc(-50% + " + y.toFixed(1) + "px), 0) scale(" + scale.toFixed(3) + ")";
-              im.style.opacity = (0.36 + norm * 0.64).toFixed(2);
-              im.style.zIndex = String(Math.round(10 + norm * 30));
-              im.style.filter = z < -0.25 ? "blur(1.1px)" : "drop-shadow(0 14px 16px rgba(13,14,16,0.18))";
-            }
-          }
-          frontProd = orbitList[best];
-          document.getElementById("orbName").textContent = frontProd.name;
-          document.getElementById("orbPrice").textContent = PB.formatMoney(frontProd.price, currency);
-        }
+        const reduced = Motion ? !Motion.isMotionActive() : false;
 
         if (document.body.classList.contains("stream-on")) {
-          const targetSp = streamHover ? 0 : 0.65;
+          const targetSp = (streamHover || reduced) ? 0 : 0.65;
           streamSpeed += (targetSp - streamSpeed) * 0.12;
           const totalH = streamNodes.length * 96;
           streamNodes.forEach((n) => {
             n.y += streamSpeed;
             if (n.y > totalH - 96) n.y -= totalH;
-            const sw = Math.sin(n.y * 0.014 + n.ph) * 4;
+            const sw = reduced ? 0 : Math.sin(n.y * 0.014 + n.ph) * 4;
             n.el.style.transform = "translate3d(" + sw.toFixed(1) + "px, " + n.y.toFixed(1) + "px, 0)";
           });
         }
 
         if (document.body.classList.contains("snow-on")) {
           sctx.clearRect(0, 0, SW, SH);
-          flakes.forEach((f) => {
-            f.y += f.vy; f.ph += 0.012; f.x += Math.sin(f.ph) * 0.35;
-            if (f.y > SH + 8) { f.y = -8; f.x = Math.random() * SW; }
-            const g = sctx.createRadialGradient(f.x, f.y, 0.2, f.x, f.y, f.r * 1.4);
-            g.addColorStop(0, "rgba(255,255,255," + f.al.toFixed(2) + ")");
-            g.addColorStop(1, "rgba(255,255,255,0)");
-            sctx.fillStyle = g;
-            sctx.beginPath(); sctx.arc(f.x, f.y, f.r * 1.4, 0, Math.PI * 2); sctx.fill();
-          });
+          if (!reduced) {
+            flakes.forEach((f) => {
+              f.y += f.vy; f.ph += 0.012; f.x += Math.sin(f.ph) * 0.35;
+              if (f.y > SH + 8) { f.y = -8; f.x = Math.random() * SW; }
+              const g = sctx.createRadialGradient(f.x, f.y, 0.2, f.x, f.y, f.r * 1.4);
+              g.addColorStop(0, "rgba(255,255,255," + f.al.toFixed(2) + ")");
+              g.addColorStop(1, "rgba(255,255,255,0)");
+              sctx.fillStyle = g;
+              sctx.beginPath(); sctx.arc(f.x, f.y, f.r * 1.4, 0, Math.PI * 2); sctx.fill();
+            });
+          }
         }
 
         requestAnimationFrame(tick);
@@ -862,10 +1000,23 @@
         document.getElementById("tStream").classList.toggle("on", s);
         document.getElementById("tSnow").classList.toggle("on", w);
       }
-      document.getElementById("tOff").onclick = () => { document.body.classList.remove("orbit-on", "stream-on", "snow-on"); syncDock(); };
-      document.getElementById("tOrbit").onclick = () => { document.body.classList.toggle("orbit-on"); syncDock(); };
-      document.getElementById("tStream").onclick = () => { document.body.classList.toggle("stream-on"); syncDock(); };
-      document.getElementById("tSnow").onclick = () => { document.body.classList.toggle("snow-on"); syncDock(); };
+      function runDockToggle(fn) {
+        const exec = () => {
+          fn();
+          syncDock();
+          if (heroWheel) heroWheel.refresh();
+          if (Motion) Motion.scheduleParallax();
+        };
+        if (Motion) {
+          Motion.transitionView(exec);
+        } else {
+          exec();
+        }
+      }
+      document.getElementById("tOff").onclick = () => runDockToggle(() => { document.body.classList.remove("orbit-on", "stream-on", "snow-on"); });
+      document.getElementById("tOrbit").onclick = () => runDockToggle(() => { document.body.classList.toggle("orbit-on"); });
+      document.getElementById("tStream").onclick = () => runDockToggle(() => { document.body.classList.toggle("stream-on"); });
+      document.getElementById("tSnow").onclick = () => runDockToggle(() => { document.body.classList.toggle("snow-on"); });
       PB.propagateConfigLinks(document);
     })();
   </script>

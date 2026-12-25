@@ -23,6 +23,7 @@ const REFACTORED_HTML = [
 const JS_FILES = [
   "assets/js/client-config.js",
   "assets/js/regional-drop.js",
+  "assets/motion/pb-motion.js",
   "scripts/typecheck.mjs",
   "scripts/build.mjs",
   "tests/verify.test.mjs"
