@@ -21,14 +21,17 @@ const REFACTORED_HTML = [
   "gb.html",
   "alchemist.html",
   "studio-3d-stage.html",
-  "100-ideas.html"
+  "100-ideas.html",
+  "wheel-30.html"
 ];
 
 const SHARED_CODE_FILES = [
   ...REFACTORED_HTML,
   "assets/js/client-config.js",
   "assets/js/regional-drop.js",
+  "assets/js/wheel-30.js",
   "assets/css/pb-industrial.css",
+  "assets/css/wheel-30.css",
   "assets/data/100-ideas-templates.json"
 ];
 
@@ -166,3 +169,44 @@ test("(e) Strict UK compliance, zero emoji, zero nut-free, zero exploded, zero p
     assert.equal(txt.match(medicalClaimsRe), null, `Medical/health claim found in ${rel}: ${JSON.stringify(txt.match(medicalClaimsRe))}`);
   }
 });
+
+test("(f) Layered 30-degree product wheel geometry, front-to-back Z-sort, reduced-motion, and Zone B compliance", () => {
+  const W30 = require(path.join(ROOT, "assets/js/wheel-30.js"));
+  assert.equal(W30.SLOT_COUNT, 12);
+  assert.equal(W30.STEP_DEGREES, 30);
+  assert.equal(W30.EXTERNAL_USE_LABEL, "EXTERNAL USE ONLY - NOT A FOOD");
+
+  // Exact 30-degree snapping and wraparound
+  assert.equal(W30.snapToStep(14), 0);
+  assert.equal(W30.snapToStep(16), 30);
+  assert.equal(W30.snapToStep(-29), -30);
+  assert.equal(W30.shortestDelta(330, 0), 30);
+  assert.equal(W30.shortestDelta(30, 330), -60);
+
+  // Front-to-back layered Z-sort correctness at every 30-degree detent and mid-step angle
+  for (const rot of [0, 15, 30, 90, 145, 210, 330]) {
+    const poses = Array.from({ length: 12 }, (_, i) => W30.computeSlotPose(i, rot));
+    const front = poses.reduce((a, b) => (b.depth > a.depth ? b : a));
+    const back = poses.reduce((a, b) => (b.depth < a.depth ? b : a));
+    assert.ok(front.zIndex > back.zIndex, `Front zIndex (${front.zIndex}) must exceed back (${back.zIndex}) at ${rot} deg`);
+    assert.ok(front.scale > back.scale, `Front scale (${front.scale}) must exceed back (${back.scale}) at ${rot} deg`);
+    assert.ok(front.opacity > back.opacity, `Front opacity (${front.opacity}) must exceed back (${back.opacity}) at ${rot} deg`);
+    for (const p of poses) {
+      for (const q of poses) {
+        if (p.depth > q.depth + 1e-4) {
+          assert.ok(p.zIndex >= q.zIndex, `Z-sort inversion at ${rot} deg`);
+        }
+      }
+    }
+  }
+
+  // Reduced-motion CSS and HTML/JS wiring check
+  const wheelCss = fs.readFileSync(path.join(ROOT, "assets/css/wheel-30.css"), "utf8");
+  const wheelHtml = fs.readFileSync(path.join(ROOT, "wheel-30.html"), "utf8");
+  assert.ok(wheelCss.includes("prefers-reduced-motion: reduce"), "wheel-30.css must honour prefers-reduced-motion: reduce");
+  assert.ok(wheelHtml.includes("EXTERNAL USE ONLY - NOT A FOOD"), "wheel-30.html must include canonical Zone B label");
+  assert.ok(wheelHtml.includes("EXAMPLE DATA"), "wheel-30.html must include EXAMPLE DATA marker");
+  assert.ok(wheelHtml.includes("PROPOSED, requires UK solicitor review"), "wheel-30.html must include solicitor review marker");
+  assert.ok(wheelHtml.includes("assets/js/client-config.js"), "wheel-30.html must load shared client-config.js");
+});
+

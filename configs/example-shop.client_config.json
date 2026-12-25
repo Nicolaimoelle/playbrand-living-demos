@@ -663,6 +663,78 @@
     ],
     "defaultShortlist": [1, 4, 41]
   },
+  "wheel30": {
+    "pageTitle": "Layered 30-Degree Circular 3D Product Wheel",
+    "eyebrow": "Alder & Loom Studio · Layered 30-Degree Circular 3D Product Wheel",
+    "headline": "Twelve studio objects on a 30-degree layered turntable.",
+    "lead": "Drag, click, or use the arrow keys to rotate across 12 Alder & Loom Studio EXAMPLE DATA pieces spaced at 30 degrees with continuous front-to-back layered depth sorting. Switch between Matte Anodised Obsidian and Brushed Light Titanium surfaces, or view Zone B external-use home care separately.",
+    "stageHint": "Drag horizontally, click any cutout, or press Left / Right arrows to step 30 degrees.",
+    "defaultSurface": "titanium",
+    "stepDegrees": 30,
+    "baseMarginPct": 62.0,
+    "featuredLabel": "Featured 12",
+    "featuredIds": [
+      "highland-earl-grey",
+      "smoked-oolong-reserve",
+      "chamomile-blossom-leaf",
+      "darjeeling-first-flush",
+      "peppermint-garden-leaf",
+      "spiced-chai-blend",
+      "fluted-espresso-pair",
+      "pour-over-carafe",
+      "basalt-tea-canister",
+      "speckled-serving-bowl",
+      "ribbed-mixing-bowl",
+      "washed-flax-runner"
+    ],
+    "zoneBLabel": "Zone B · External Use Only",
+    "zoneBItems": [
+      {
+        "id": "botanical-hand-wash",
+        "name": "Botanical Hand Wash",
+        "category": "Studio Care",
+        "price": 18.0,
+        "img": "assets/example/botanical-hand-wash.svg",
+        "note": "Gentle plant-derived liquid hand wash in a refillable amber glass dispenser. EXTERNAL USE ONLY - NOT A FOOD.",
+        "origin": "EXTERNAL USE ONLY - NOT A FOOD · EXAMPLE DATA · UK Crafted",
+        "url": "https://example.com/shop/botanical-hand-wash",
+        "externalUseOnly": true
+      },
+      {
+        "id": "oat-shea-hand-balm",
+        "name": "Oat & Shea Hand Balm",
+        "category": "Studio Care",
+        "price": 16.5,
+        "img": "assets/example/oat-shea-hand-balm.svg",
+        "note": "Rich unscented cosmetic hand balm formulated for daily studio care. EXTERNAL USE ONLY - NOT A FOOD.",
+        "origin": "EXTERNAL USE ONLY - NOT A FOOD · EXAMPLE DATA · UK Crafted",
+        "url": "https://example.com/shop/oat-shea-hand-balm",
+        "externalUseOnly": true
+      },
+      {
+        "id": "cedar-fig-candle",
+        "name": "Cedar & Fig Soy Candle",
+        "category": "Home Fragrance",
+        "price": 28.0,
+        "img": "assets/example/cedar-fig-candle.svg",
+        "note": "Hand-poured soy wax room candle with cedarwood and green fig notes. EXTERNAL USE ONLY - NOT A FOOD.",
+        "origin": "EXTERNAL USE ONLY - NOT A FOOD · EXAMPLE DATA · UK Crafted",
+        "url": "https://example.com/shop/cedar-fig-candle",
+        "externalUseOnly": true
+      },
+      {
+        "id": "vetiver-reed-diffuser",
+        "name": "Vetiver Reed Diffuser",
+        "category": "Home Fragrance",
+        "price": 32.0,
+        "img": "assets/example/vetiver-reed-diffuser.svg",
+        "note": "Botanical room fragrance diffuser with charcoal rattan reeds. EXTERNAL USE ONLY - NOT A FOOD.",
+        "origin": "EXTERNAL USE ONLY - NOT A FOOD · EXAMPLE DATA · UK Crafted",
+        "url": "https://example.com/shop/vetiver-reed-diffuser",
+        "externalUseOnly": true
+      }
+    ]
+  },
   "commercialOffer": {
     "enabled": true,
     "eyebrow": "Play Brand · Commercial Deployment · EXAMPLE DATA",

@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Layered 30-Degree Circular 3D Product Wheel · Play Brand</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%230D0E10' stroke='%23C9A96E' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23F4F5F7'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="assets/css/pb-industrial.css" />
+  <link rel="stylesheet" href="assets/css/wheel-30.css" />
+</head>
+<body data-surface="obsidian" data-reduced-motion="false">
+  <header class="w30-topbar">
+    <a class="w30-brand" href="index.html">
+      <span class="w30-brand-name" id="w30BrandName">Play Brand</span>
+      <span class="w30-brand-sub" id="w30BrandSub">Layered 30-Degree Circular 3D Product Wheel</span>
+    </a>
+    <div class="w30-controls">
+      <div id="pbConfigSwitcher"></div>
+      <div class="w30-segmented" role="group" aria-label="Surface material">
+        <button type="button" class="w30-seg-btn" data-surface-btn="obsidian" aria-pressed="true">Obsidian</button>
+        <button type="button" class="w30-seg-btn" data-surface-btn="titanium" aria-pressed="false">Titanium</button>
+      </div>
+      <button type="button" class="w30-seg-btn" id="w30MotionBtn" aria-pressed="false" style="border:1px solid var(--pb-hairline-strong);">Motion: Alive</button>
+      <button type="button" class="w30-bag-btn" id="w30BagBtn" aria-label="Open sample basket">
+        <span>Basket</span>
+        <span class="w30-bag-count pb-num" id="w30BagCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="w30-main">
+    <section class="w30-head" aria-label="Wheel header and catalogue ring filters">
+      <div>
+        <p class="w30-eyebrow" id="w30Eyebrow">Layered 30-Degree Circular 3D Product Wheel · EXAMPLE DATA</p>
+        <h1 class="w30-title" id="w30Title">Layered 30-degree circular product wheel.</h1>
+        <p class="w30-lead" id="w30Lead">
+          Twelve circular positions spaced at 30 degrees with continuous front-to-back layered depth sorting, matte anodised obsidian and brushed light titanium surfaces, and strict prefers-reduced-motion support.
+        </p>
+      </div>
+      <div class="w30-ring-filters" id="w30RingFilters" role="group" aria-label="Filter wheel ring"></div>
+    </section>
+
+    <section class="w30-workspace" aria-label="Interactive 30-degree product wheel and inspector">
+      <div class="w30-stage-card">
+        <div class="w30-stage-hud-top">
+          <div class="w30-hud-group">
+            <span class="w30-hud-angle pb-num" id="w30HudAngle">000° · SLOT 1 / 12</span>
+            <span>30° STEP RING</span>
+          </div>
+          <div class="w30-hud-group">
+            <span id="w30HudMotion">60FPS LAYERED DEPTH</span>
+          </div>
+        </div>
+
+        <div class="w30-zone-banner" id="w30ZoneBanner" role="status">
+          <span>ZONE B · EXTERNAL USE ONLY - NOT A FOOD</span>
+          <span>SEPARATE FROM CULINARY CATALOGUE</span>
+        </div>
+
+        <div
+          class="w30-stage-viewport"
+          id="w30StageViewport"
+          tabindex="0"
+          role="region"
+          aria-roledescription="30-degree circular product wheel"
+          aria-label="Interactive 30-degree circular 3D product wheel. Use Left and Right arrow keys to rotate by 30 degrees."
+        >
+          <svg class="w30-turntable-svg" id="w30TurntableSvg" viewBox="0 0 720 240" aria-hidden="true">
+            <defs>
+              <radialGradient id="w30DiscGrad" cx="50%" cy="50%" r="55%">
+                <stop offset="0%" class="w30-disc-stop-0" />
+                <stop offset="62%" class="w30-disc-stop-1" />
+                <stop offset="100%" class="w30-disc-stop-2" />
+              </radialGradient>
+            </defs>
+            <ellipse class="w30-ring-disc" cx="360" cy="120" rx="328" ry="104" fill="url(#w30DiscGrad)" />
+            <ellipse class="w30-ring-inner" cx="360" cy="120" rx="228" ry="70" />
+            <g id="w30TicksGroup"></g>
+            <polygon class="w30-front-marker" points="360,224 354,234 366,234" />
+          </svg>
+          <div class="w30-slots-layer" id="w30SlotsLayer"></div>
+        </div>
+
+        <div class="w30-stage-footer">
+          <div class="w30-step-group">
+            <button type="button" class="w30-step-btn" id="w30PrevBtn" aria-label="Rotate 30 degrees previous">-30°</button>
+            <button type="button" class="w30-step-btn" id="w30NextBtn" aria-label="Rotate 30 degrees next">+30°</button>
+          </div>
+          <div class="w30-degree-dots" id="w30DegreeDots" role="tablist" aria-label="Select circular wheel slot"></div>
+          <span class="w30-stage-hint" id="w30StageHint">Drag horizontally, click any cutout, or use arrow keys.</span>
+        </div>
+      </div>
+
+      <aside class="w30-inspector" aria-label="Selected product details">
+        <div class="w30-inspector-top">
+          <span class="w30-cat-pill" id="w30CatPill">Catalogue</span>
+          <span class="pb-data-pill">EXAMPLE DATA</span>
+        </div>
+
+        <h2 class="w30-sku-name" id="w30SkuName">Loading product...</h2>
+        <div class="w30-ext-alert" id="w30ExtAlert" role="note">EXTERNAL USE ONLY - NOT A FOOD</div>
+        <p class="w30-sku-note" id="w30SkuNote"></p>
+        <p class="w30-sku-origin" id="w30SkuOrigin"></p>
+
+        <div>
+          <p class="w30-pack-label">Pack size multiplier (EXAMPLE DATA)</p>
+          <div class="w30-pack-row" id="w30PackRow" role="group" aria-label="Pack size"></div>
+        </div>
+
+        <div class="w30-economics">
+          <div>
+            <p class="w30-price-label">Illustrative Unit Price</p>
+            <p class="w30-price-value pb-num" id="w30PriceValue">GBP 0.00</p>
+            <p class="w30-price-sub" id="w30PriceSub">Standard pack · EXAMPLE DATA</p>
+          </div>
+          <div class="w30-chrono" aria-label="Illustrative margin indicator (EXAMPLE DATA)">
+            <svg class="w30-chrono-svg" viewBox="0 0 92 92" aria-hidden="true">
+              <circle class="w30-chrono-track" cx="46" cy="46" r="39" />
+              <circle class="w30-chrono-arc" id="w30ChronoArc" cx="46" cy="46" r="39" transform="rotate(-90 46 46)" />
+              <circle class="w30-chrono-marker" id="w30ChronoMarker" cx="85" cy="46" r="3" />
+            </svg>
+            <span class="w30-chrono-val pb-num" id="w30ChronoVal">64.0%</span>
+            <span class="w30-chrono-sub">MARGIN</span>
+          </div>
+        </div>
+
+        <div class="w30-actions">
+          <button type="button" class="pb-btn-cta" id="w30AddBtn">Add to Basket</button>
+          <a class="pb-btn-ghost" href="storefront.html">Back to Living Storefront</a>
+        </div>
+      </aside>
+    </section>
+
+    <section class="w30-legend" aria-label="Visual key and compliance legend">
+      <div class="w30-legend-items">
+        <span class="w30-legend-item"><span class="w30-swatch w30-swatch--accent"></span> Active shop accent &amp; front 0° focus</span>
+        <span class="w30-legend-item"><span class="w30-swatch w30-swatch--cta"></span> Champagne Gold primary basket CTA</span>
+        <span class="w30-legend-item"><span class="w30-swatch w30-swatch--zoneb"></span> Zone B external-use separation (EXTERNAL USE ONLY - NOT A FOOD)</span>
+      </div>
+      <span>100% config-driven via client_config.json · EXAMPLE DATA</span>
+    </section>
+
+    <div id="pbCommercialFooter"></div>
+  </main>
+
+  <div class="w30-drawer-backdrop" id="w30DrawerBackdrop"></div>
+  <aside class="w30-drawer" id="w30Drawer" aria-label="Sample basket drawer" aria-hidden="true">
+    <div class="w30-drawer-head">
+      <h2 class="w30-drawer-title">Sample Basket · EXAMPLE DATA</h2>
+      <button type="button" class="w30-step-btn" id="w30CloseDrawer" aria-label="Close basket">Close</button>
+    </div>
+    <div class="w30-drawer-body" id="w30DrawerBody"></div>
+    <div class="w30-drawer-foot">
+      <p class="w30-sku-origin" id="w30ShipNote"></p>
+      <div class="w30-total-row">
+        <span>Illustrative Subtotal</span>
+        <span class="pb-num" id="w30BagTotal">GBP 0.00</span>
+      </div>
+      <p class="w30-sku-origin">Commercial terms marked PROPOSED, requires UK solicitor review. Demo basket only; no live payment is processed.</p>
+    </div>
+  </aside>
+
+  <div class="w30-toast" id="w30Toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/client-config.js"></script>
+  <script src="assets/js/wheel-30.js"></script>
+</body>
+</html>
