@@ -479,3 +479,35 @@ test("(h) 30-degree circular 3D product wheel primitive (preserve-3d, rotateY, t
     PBMotion.configure({});
   }
 });
+
+test("(i) UI polish regression: normal-flow wheel captions, non-clipping dock, edge masks, non-truncated titles, and neutral Local Demos wording", () => {
+  const sfHtml = fs.readFileSync(path.join(ROOT, "storefront.html"), "utf8");
+  const idxHtml = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+  const bakeryHtml = fs.readFileSync(path.join(ROOT, "bakery-master.html"), "utf8");
+  const motionCss = fs.readFileSync(path.join(ROOT, MOTION_CSS_REL), "utf8");
+
+  // 1. Normal-flow captions and price flex-shrink: 0
+  const sfCaptionRule = sfHtml.match(/\.orbit-caption\s*\{[^}]*\}/);
+  assert.ok(sfCaptionRule && !sfCaptionRule[0].includes("position: absolute"), "storefront .orbit-caption must be in normal document flow");
+  const hubBarRule = motionCss.match(/\.pb-hub-wheel-bar\s*\{[^}]*\}/);
+  assert.ok(hubBarRule && !hubBarRule[0].includes("position: absolute"), "hub .pb-hub-wheel-bar must be in normal document flow");
+  assert.ok(sfHtml.includes("flex-shrink: 0"), "storefront caption price must stay flex-shrink: 0");
+  assert.ok(idxHtml.includes("flex-shrink:0"), "hub caption price must stay flex-shrink: 0");
+
+  // 2. Non-truncated mobile product titles (white-space: normal, no ellipsis on #orbName or #hubWheelName)
+  assert.ok(sfHtml.includes("white-space: normal"), "storefront .orbit-caption-name must wrap cleanly without truncation");
+  assert.ok(!/id="orbName"[^>]*text-overflow:\s*ellipsis/.test(sfHtml), "#orbName must not truncate with ellipsis");
+  assert.ok(!/id="hubWheelName"[^>]*text-overflow:\s*ellipsis/.test(idxHtml), "#hubWheelName must not truncate with ellipsis");
+
+  // 3. Dock never fixed over viewport content + runway edge masks present
+  const dockRule = sfHtml.match(/\.pb-dock\s*\{[^}]*\}/);
+  assert.ok(dockRule && !dockRule[0].includes("position: fixed"), "storefront .pb-dock must not be fixed over content");
+  assert.ok(motionCss.includes(".pb-travel-viewport::before") && motionCss.includes(".pb-travel-viewport::after"), "sideways chip strips must define left/right gradient edge masks");
+
+  // 4. Neutral client-safe Local Demos wording (no visible Lead/Leads copy on index.html or bakery-master.html)
+  assert.ok(idxHtml.includes('data-filter="leads">Local Demos<'), "index.html filter pill must display Local Demos");
+  assert.ok(idxHtml.includes("Top 5 Holstebro Local Demos (7500)"), "index.html section title must use Local Demos");
+  assert.ok(!idxHtml.includes("Holstebro Leads"), "index.html must not display Holstebro Leads");
+  assert.ok(!/Lead\s+0[1-5]/.test(idxHtml), "index.html card ranks must use Demo 01..05 instead of Lead 01..05");
+  assert.ok(!bakeryHtml.includes("US leads"), "bakery-master.html must not display leads wording");
+});
