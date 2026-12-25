@@ -481,6 +481,25 @@
       border-color: #F4F5F7;
       font-weight: 600;
     }
+    @media (max-width: 520px) {
+      body { padding-bottom: 132px; }
+      .pb-dock {
+        flex-wrap: wrap;
+        justify-content: center;
+        overflow-x: visible;
+        row-gap: 6px;
+        padding: 8px;
+      }
+      .pb-lbl {
+        flex: 1 0 100%;
+        text-align: center;
+        padding: 1px 0 0;
+      }
+      .pb-tog {
+        padding: 0 10px;
+        font-size: 11px;
+      }
+    }
     .toast {
       position: fixed;
       top: 76px;
