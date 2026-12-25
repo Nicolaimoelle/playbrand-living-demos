@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/pb-industrial.css" />
+  <link rel="stylesheet" href="assets/motion/pb-motion.css" />
   <style>
     html, body { min-height: 100%; transition: background 260ms ease, color 260ms ease; }
 
@@ -233,7 +234,7 @@
         </div>
       </div>
 
-      <aside class="plinth">
+      <aside class="plinth" id="stagePlinth" data-pb-depth="0.08">
         <div class="meta">
           <span class="eyebrow" id="mBrand">Studio Showcase</span>
           <span class="spec" id="mSpec">True 3D PBR · AR Ready</span>
@@ -270,6 +271,7 @@
   <div class="toast" id="toast" role="status"></div>
 
   <script src="assets/js/client-config.js"></script>
+  <script src="assets/motion/pb-motion.js"></script>
   <script type="importmap">
     {
       "imports": {
@@ -285,6 +287,7 @@
     import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
     const PB = window.PBClientConfig;
+    const Motion = window.PBMotion;
     const config = await PB.loadClientConfig();
     const stage3d = config.stage3d;
     const MODELS = stage3d.models;
@@ -496,7 +499,12 @@
       document.getElementById("mTitle").textContent = meta.title;
       document.getElementById("mExtBadge").innerHTML = PB.externalUseBadgeHtml(meta);
       document.getElementById("mNote").textContent = meta.note;
-      document.getElementById("mPrice").textContent = PB.formatMoney(meta.price, meta.currency);
+      const mPriceEl = document.getElementById("mPrice");
+      if (Motion) {
+        Motion.animateMoney(mPriceEl, meta.price, meta.currency);
+      } else {
+        mPriceEl.textContent = PB.formatMoney(meta.price, meta.currency);
+      }
       document.getElementById("sMat").textContent = meta.material;
       controls.target.set(0, meta.key === "tower" ? 0.95 : 0.72, 0);
     }
@@ -512,8 +520,13 @@
 
     tabsEl.querySelectorAll(".obj-btn").forEach((b) => {
       b.addEventListener("click", () => {
-        tabsEl.querySelectorAll(".obj-btn").forEach((x) => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
-        loadModel(b.dataset.model);
+        if (b.dataset.model === currentModel.key) return;
+        const switchModel = () => {
+          tabsEl.querySelectorAll(".obj-btn").forEach((x) => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+          loadModel(b.dataset.model);
+        };
+        if (Motion) Motion.transitionView(switchModel, { target: document.getElementById("stagePlinth") });
+        else switchModel();
       });
     });
 
@@ -529,11 +542,15 @@
 
     document.querySelectorAll(".t-dot").forEach((d) => {
       d.addEventListener("click", () => {
-        const surface = d.dataset.surfaceSet;
-        document.body.dataset.surface = surface;
-        document.querySelectorAll(".t-dot").forEach((x) => x.setAttribute("aria-pressed", x === d ? "true" : "false"));
-        scene.background = new THREE.Color(SURFACE_BG[surface].bg);
-        shadowMat.opacity = SURFACE_BG[surface].shadowOpacity;
+        const applySurface = () => {
+          const surface = d.dataset.surfaceSet;
+          document.body.dataset.surface = surface;
+          document.querySelectorAll(".t-dot").forEach((x) => x.setAttribute("aria-pressed", x === d ? "true" : "false"));
+          scene.background = new THREE.Color(SURFACE_BG[surface].bg);
+          shadowMat.opacity = SURFACE_BG[surface].shadowOpacity;
+        };
+        if (Motion) Motion.transitionView(applySurface);
+        else applySurface();
       });
     });
 

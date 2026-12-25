@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/pb-industrial.css" />
+  <link rel="stylesheet" href="assets/motion/pb-motion.css" />
   <style>
     .header {
       position: sticky;
@@ -120,9 +121,14 @@
       flex-wrap: wrap;
       margin-top: 22px;
     }
+    .hero-right {
+      flex: 1 1 320px;
+      max-width: 440px;
+      min-width: 260px;
+    }
     .hero-metrics {
       display: grid;
-      grid-template-columns: repeat(3, minmax(112px, 1fr));
+      grid-template-columns: repeat(3, minmax(96px, 1fr));
       gap: 12px;
     }
     .metric {
@@ -358,11 +364,23 @@
       .grid, .grid-3, .leads-grid { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 640px) {
-      .hero { padding: 32px 16px 24px; }
-      .hero-metrics { width: 100%; grid-template-columns: repeat(3, 1fr); }
+      .header-inner { padding: 9px 14px; gap: 6px; }
+      .header-controls { width: 100%; gap: 6px; }
+      .filter-bar { gap: 4px; width: 100%; }
+      .filter-btn { padding: 4px 9px; font-size: 10.5px; }
+      .hero { padding: 14px 14px 16px; gap: 12px; }
+      .eyebrow { margin-bottom: 5px; font-size: 9.5px; }
+      h1 { font-size: 24px; line-height: 1.12; margin: 0 0 7px; }
+      .hero-sub { font-size: 12.5px; line-height: 1.44; }
+      .hero-actions { margin-top: 10px; gap: 8px; }
+      .hero-actions .pb-btn-cta,
+      .hero-actions .pb-btn-ghost { min-height: 36px; padding: 0 13px; font-size: 12px; }
+      .hero-right { width: 100%; max-width: 100%; min-width: 0; }
+      .hero-metrics { width: 100%; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .metric { padding: 10px 9px; }
+      .metric-val { font-size: 20px; }
       .grid, .grid-3, .leads-grid { grid-template-columns: 1fr; }
-      .header-inner { padding: 12px 16px; }
-      main { padding: 12px 16px 56px; }
+      main { padding: 10px 14px 56px; }
     }
     @media (prefers-reduced-motion: reduce) {
       .card { transition: none; transform: none !important; }
@@ -391,7 +409,7 @@
   </header>
 
   <section class="hero" id="top">
-    <div class="hero-left">
+    <div class="hero-left" data-pb-depth="0.09">
       <div class="eyebrow">Bang &amp; Olufsen / Porsche Standard · DK · UK · US · EXAMPLE DATA</div>
       <h1>Config-driven living storefronts, 3D stages, and modular embeds.</h1>
       <p class="hero-sub">
@@ -402,23 +420,61 @@
         <a class="pb-btn-ghost" href="orbit.html">Open 30-Degree Orbit</a>
       </div>
     </div>
-    <div class="hero-metrics">
-      <div class="metric">
-        <div class="metric-val">10</div>
-        <div class="metric-label">Config-Driven Demos</div>
+    <div class="hero-right" data-pb-depth="0.16">
+      <div class="pb-hub-wheel-box" id="heroWheelBox" data-pb-no-tilt="true">
+        <div id="heroWheelMount" class="pb-hub-wheel-mount" aria-label="Configured 30-degree 3D product wheel"></div>
+        <div class="pb-hub-wheel-bar">
+          <div style="display:flex;align-items:baseline;gap:6px;min-width:0;flex:1">
+            <strong id="hubWheelName" style="color:var(--pb-ink);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Loading...</strong>
+            <span id="hubWheelPrice" class="pb-num" style="color:var(--pb-ink-muted);flex-shrink:0;white-space:nowrap"></span>
+          </div>
+          <a id="hubWheelOpen" href="storefront.html" style="flex-shrink:0;white-space:nowrap;font-weight:600;color:var(--shop-accent);text-decoration:none">Storefront</a>
+        </div>
       </div>
-      <div class="metric">
-        <div class="metric-val">8</div>
-        <div class="metric-label">Global Masters</div>
-      </div>
-      <div class="metric">
-        <div class="metric-val">0</div>
-        <div class="metric-label">Hard-Coded Clients</div>
+      <div class="hero-metrics">
+        <div class="metric">
+          <div class="metric-val" data-pb-counter="10">10</div>
+          <div class="metric-label">Config-Driven Demos</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val" data-pb-counter="8">8</div>
+          <div class="metric-label">Global Masters</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val" data-pb-counter="0">0</div>
+          <div class="metric-label">Hard-Coded Clients</div>
+        </div>
       </div>
     </div>
   </section>
 
   <main>
+    <!-- LAYERED CROSS-SCREEN PRODUCT RUNWAY & CHRONO TELEMETRY -->
+    <section id="hubRunwayBand" class="pb-runway-band" aria-label="Configured cross-screen product motion preview">
+      <div class="pb-runway-head">
+        <div>
+          <p class="pb-runway-kicker">30-Degree Spatial Wheel &amp; Cross-Screen Layered Glide</p>
+          <h2 class="pb-runway-title">Products move across dual layered Z-depth planes as you scroll</h2>
+        </div>
+        <div id="hubChrono" class="pb-chrono" aria-label="Active directory showcase gauge">
+          <svg class="pb-chrono-svg" viewBox="0 0 36 36" aria-hidden="true">
+            <circle class="pb-chrono-track" cx="18" cy="18" r="14"></circle>
+            <circle class="pb-chrono-arc" cx="18" cy="18" r="14"></circle>
+            <line class="pb-chrono-needle" x1="18" y1="18" x2="18" y2="7"></line>
+            <circle class="pb-chrono-cap" cx="18" cy="18" r="2.1"></circle>
+          </svg>
+          <div class="pb-chrono-meta">
+            <span class="pb-chrono-lbl">Visible Modules</span>
+            <span class="pb-chrono-val" id="hubChronoVal">32 / 32</span>
+          </div>
+        </div>
+      </div>
+      <div class="pb-travel-viewport">
+        <div id="hubRunwayFore" class="pb-travel-track" data-pb-travel="x" data-pb-travel-span="165" data-pb-depth="0.12"></div>
+        <div id="hubRunwayMid" class="pb-travel-track pb-layer-mid" data-pb-travel="x" data-pb-travel-span="-135" data-pb-depth="0.06"></div>
+      </div>
+    </section>
+
     <!-- SECTION 1: CONFIG-DRIVEN LIVING COMMERCE SUITE -->
     <section class="hub-section" data-group="config-demos">
       <div class="section-head">
@@ -933,19 +989,61 @@
   </footer>
 
   <script src="assets/js/client-config.js"></script>
+  <script src="assets/motion/pb-motion.js"></script>
   <script>
     (async function () {
       const PB = window.PBClientConfig;
+      const Motion = window.PBMotion;
+      const mainEl = document.querySelector("main");
       const buttons = document.querySelectorAll(".filter-btn");
       const sections = document.querySelectorAll(".hub-section");
+
+      function animateHeroCounters() {
+        if (!Motion) return;
+        document.querySelectorAll("[data-pb-counter]").forEach((el) => {
+          const target = Number(el.getAttribute("data-pb-counter") || 0);
+          Motion.animateNumber(el, target, { from: 0, decimals: 0 });
+        });
+      }
+
+      function updateHubChrono() {
+        const allCards = document.querySelectorAll(".hub-section .card, .hub-section .lead-card");
+        const totalCount = allCards.length || 1;
+        let visibleCount = 0;
+        sections.forEach((sec) => {
+          if (!sec.classList.contains("hidden")) {
+            visibleCount += sec.querySelectorAll(".card, .lead-card").length;
+          }
+        });
+        const dialEl = document.getElementById("hubChrono");
+        const valEl = document.getElementById("hubChronoVal");
+        const ratio = visibleCount / totalCount;
+        if (Motion && dialEl) {
+          Motion.animateDial(dialEl, ratio, {
+            labelEl: valEl,
+            formatLabel: () => visibleCount + " / " + totalCount
+          });
+        } else if (valEl) {
+          valEl.textContent = visibleCount + " / " + totalCount;
+        }
+      }
+
       buttons.forEach((btn) => {
         btn.addEventListener("click", () => {
-          buttons.forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
-          const filter = btn.dataset.filter;
-          sections.forEach((sec) => {
-            sec.classList.toggle("hidden", filter !== "all" && sec.dataset.group !== filter);
-          });
+          const applyFilter = () => {
+            buttons.forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            const filter = btn.dataset.filter;
+            sections.forEach((sec) => {
+              sec.classList.toggle("hidden", filter !== "all" && sec.dataset.group !== filter);
+            });
+            updateHubChrono();
+          };
+          if (Motion) {
+            Motion.transitionView(applyFilter, { target: mainEl });
+          } else {
+            applyFilter();
+          }
         });
       });
 
@@ -993,6 +1091,49 @@
           document.getElementById("cfgStoryImg").src = config.scrollStory.stageFrames[5].src;
           document.getElementById("cfgAlchemistImg").src = config.scrollStory.stageFrames[2].src;
         }
+
+        const currency = (config.locale && config.locale.currency) || "GBP";
+        const featured = (config.storefront && config.storefront.featuredProducts) || [];
+        const wheelMount = document.getElementById("heroWheelMount");
+        if (wheelMount && featured.length && Motion) {
+          let lastHubPrice = featured[0].price;
+          Motion.createWheel(wheelMount, {
+            items: featured,
+            radiusPx: 118,
+            slotSizePx: 74,
+            onSelect: () => {
+              window.location.href = PB.withActiveConfig("storefront.html");
+            },
+            onChange: (item) => {
+              if (!item) return;
+              document.getElementById("hubWheelName").textContent = item.name;
+              Motion.animateMoney(document.getElementById("hubWheelPrice"), item.price, currency, {
+                from: lastHubPrice,
+                durationMs: 300
+              });
+              lastHubPrice = item.price;
+            }
+          });
+        }
+
+        const foreTrack = document.getElementById("hubRunwayFore");
+        const midTrack = document.getElementById("hubRunwayMid");
+        if (foreTrack && midTrack && featured.length) {
+          const pickOdd = (offset) => Array.from({ length: 7 }, (_, k) => featured[(offset + k) % featured.length]);
+          const foreList = pickOdd(0);
+          const midList = pickOdd(Math.min(5, Math.floor(featured.length / 2)));
+          const chipHtml = (p) =>
+            '<a class="pb-travel-chip" href="storefront.html">' +
+            '<img src="' + PB.escapeHtml(p.img) + '" alt="' + PB.escapeHtml(p.name) + '" />' +
+            '<span class="pb-travel-chip-name">' + PB.escapeHtml(p.name) + "</span>" +
+            '<span class="pb-travel-chip-price">' + PB.escapeHtml(PB.formatMoney(p.price, currency)) + "</span>" +
+            "</a>";
+          foreTrack.innerHTML = foreList.map(chipHtml).join("");
+          midTrack.innerHTML = midList.map(chipHtml).join("");
+        }
+
+        animateHeroCounters();
+        updateHubChrono();
         PB.propagateConfigLinks(document);
       } catch (err) {
         console.error(err);

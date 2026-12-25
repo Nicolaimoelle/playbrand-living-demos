@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/pb-industrial.css" />
+  <link rel="stylesheet" href="assets/motion/pb-motion.css" />
   <style>
     html, body { transition: background 260ms ease, color 260ms ease; }
 
@@ -274,7 +275,7 @@
         <div class="cinema-progress"><div class="cinema-bar" id="cinemaBar"></div></div>
       </div>
 
-      <aside class="story-panel" aria-live="polite">
+      <aside class="story-panel" data-pb-depth="0.08" aria-live="polite">
         <div class="chapter-meta">
           <span class="ch-eyebrow" id="chEyebrow">Chapter I</span>
           <span class="ch-num" id="chNum">01 / 05</span>
@@ -283,7 +284,7 @@
         <p class="ch-body" id="chBody"></p>
 
         <div class="active-ingredient">
-          <img id="ingImg" src="" alt="" />
+          <img id="ingImg" data-pb-levitate="true" src="" alt="" />
           <div>
             <div class="ing-name" id="ingName"></div>
             <div class="ing-sub" id="ingSub"></div>
@@ -310,9 +311,11 @@
   <div class="toast" id="toast" role="status"></div>
 
   <script src="assets/js/client-config.js"></script>
+  <script src="assets/motion/pb-motion.js"></script>
   <script>
     (async function () {
       const PB = window.PBClientConfig;
+      const Motion = window.PBMotion;
       const config = await PB.loadClientConfig();
       const currency = (config.locale && config.locale.currency) || "GBP";
       const story = config.scrollStory;
@@ -476,8 +479,12 @@
 
       document.querySelectorAll(".t-dot").forEach((d) => {
         d.addEventListener("click", () => {
-          document.body.dataset.surface = d.dataset.setSurface;
-          document.querySelectorAll(".t-dot").forEach((x) => x.setAttribute("aria-pressed", x === d ? "true" : "false"));
+          const applySurface = () => {
+            document.body.dataset.surface = d.dataset.setSurface;
+            document.querySelectorAll(".t-dot").forEach((x) => x.setAttribute("aria-pressed", x === d ? "true" : "false"));
+          };
+          if (Motion) Motion.transitionView(applySurface);
+          else applySurface();
         });
       });
 

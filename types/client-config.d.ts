@@ -124,6 +124,25 @@ export interface CommercialOfferConfig {
   complianceNote: string;
 }
 
+export interface MotionWheelConfig {
+  stepAngleDeg?: number;
+  slots?: number;
+  radiusPx?: number;
+  tiltXDeg?: number;
+  autoOrbit?: boolean;
+  autoOrbitSecondsPerStep?: number;
+}
+
+export interface MotionConfig {
+  enabled?: boolean;
+  levitationAmplitudePx?: number;
+  levitationDurationSec?: number;
+  tiltMaxDeg?: number;
+  parallaxStrength?: number;
+  counterDurationMs?: number;
+  wheel?: MotionWheelConfig;
+}
+
 export interface ClientConfig {
   schemaVersion: string;
   configId: string;
@@ -272,4 +291,5 @@ export interface ClientConfig {
     defaultShortlist: number[];
   };
   commercialOffer: CommercialOfferConfig;
+  motion?: MotionConfig;
 }

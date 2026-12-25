@@ -215,6 +215,9 @@
     }
     const config = await response.json();
     applyThemeTokens(config);
+    if (globalScope && globalScope.PBMotion && typeof globalScope.PBMotion.configure === "function") {
+      globalScope.PBMotion.configure(config);
+    }
     if (typeof document !== "undefined") {
       document.documentElement.lang = (config.locale && config.locale.language) || "en-GB";
       propagateConfigLinks(document);

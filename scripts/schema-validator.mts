@@ -239,6 +239,50 @@ export function validateClientConfig(raw: unknown, label: string, rootDir: strin
     }
   }
 
+  // motion (optional config block)
+  if (cfg.motion !== undefined) {
+    if (!isRecord(cfg.motion)) {
+      errors.push(`${label}.motion must be an object when provided`);
+    } else {
+      const m = cfg.motion as Record<string, unknown>;
+      if (m.enabled !== undefined) {
+        assertBoolean(errors, m, "enabled", `${label}.motion`);
+      }
+      for (const numKey of [
+        "levitationAmplitudePx",
+        "levitationDurationSec",
+        "tiltMaxDeg",
+        "parallaxStrength",
+        "counterDurationMs"
+      ]) {
+        if (m[numKey] !== undefined) {
+          assertNumber(errors, m, numKey, `${label}.motion`);
+        }
+      }
+      if (m.wheel !== undefined) {
+        if (!isRecord(m.wheel)) {
+          errors.push(`${label}.motion.wheel must be an object when provided`);
+        } else {
+          const w = m.wheel as Record<string, unknown>;
+          if (w.autoOrbit !== undefined) {
+            assertBoolean(errors, w, "autoOrbit", `${label}.motion.wheel`);
+          }
+          for (const wNumKey of [
+            "stepAngleDeg",
+            "slots",
+            "radiusPx",
+            "tiltXDeg",
+            "autoOrbitSecondsPerStep"
+          ]) {
+            if (w[wNumKey] !== undefined) {
+              assertNumber(errors, w, wNumKey, `${label}.motion.wheel`);
+            }
+          }
+        }
+      }
+    }
+  }
+
   // Also validate the referenced catalog file if it exists
   if (isRecord(cfg.catalog) && typeof cfg.catalog.sourceUrl === "string") {
     const catPath = path.resolve(rootDir, cfg.catalog.sourceUrl);

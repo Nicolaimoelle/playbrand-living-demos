@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/pb-industrial.css" />
+  <link rel="stylesheet" href="assets/motion/pb-motion.css" />
   <style>
     .top-strip {
       background: var(--pb-graphite);
@@ -141,7 +142,7 @@
       </div>
     </header>
 
-    <section class="player">
+    <section class="player" data-pb-depth="0.08">
       <div class="stage-box">
         <canvas id="cine"></canvas>
         <div class="beat-pill">
@@ -177,9 +178,11 @@
   <div id="toast" class="toast"></div>
 
   <script src="assets/js/client-config.js"></script>
+  <script src="assets/motion/pb-motion.js"></script>
   <script>
     (async function () {
       const PB = window.PBClientConfig;
+      const Motion = window.PBMotion;
       const config = await PB.loadClientConfig();
       const currency = (config.locale && config.locale.currency) || "GBP";
       const cfg = config.ideas100;
@@ -260,7 +263,12 @@
         sb.className = inS ? "btn on" : "pb-btn-cta";
         sb.style.flex = "1";
         sb.style.minHeight = "40px";
-        document.getElementById("exportBtn").textContent = "Shortlist (" + shortlist.size + ")";
+        const exportBtnEl = document.getElementById("exportBtn");
+        if (Motion) {
+          Motion.animateNumber(exportBtnEl, shortlist.size, { prefix: "Shortlist (", suffix: ")" });
+        } else {
+          exportBtnEl.textContent = "Shortlist (" + shortlist.size + ")";
+        }
       }
 
       function renderCats() {
@@ -269,7 +277,13 @@
           '<button type="button" class="cat ' + (filterCat === pair[0] ? "on" : "") + '" data-c="' + pair[0] + '">' + PB.escapeHtml(pair[1]) + "</button>"
         ).join("");
         el.querySelectorAll("button").forEach((b) => {
-          b.onclick = () => { filterCat = Number(b.dataset.c); renderCats(); renderList(); };
+          b.onclick = () => {
+            const nextC = Number(b.dataset.c);
+            if (nextC === filterCat) return;
+            const applyCat = () => { filterCat = nextC; renderCats(); renderList(); };
+            if (Motion) Motion.transitionView(applyCat, { target: document.getElementById("ideaList") });
+            else applyCat();
+          };
         });
       }
 
@@ -322,10 +336,14 @@
       };
       document.getElementById("devSeg").onclick = (e) => {
         const b = e.target.closest("button"); if (!b) return;
-        document.querySelectorAll("#devSeg button").forEach((x) => x.classList.remove("on"));
-        b.classList.add("on");
-        document.getElementById("wrap").className = "wrap " + (b.dataset.dev === "mobile" ? "" : b.dataset.dev);
-        setTimeout(resize, 280);
+        const switchDev = () => {
+          document.querySelectorAll("#devSeg button").forEach((x) => x.classList.remove("on"));
+          b.classList.add("on");
+          document.getElementById("wrap").className = "wrap " + (b.dataset.dev === "mobile" ? "" : b.dataset.dev);
+          setTimeout(resize, 280);
+        };
+        if (Motion) Motion.transitionView(switchDev, { target: document.getElementById("wrap") });
+        else switchDev();
       };
 
       function drawCinema(ts) {
