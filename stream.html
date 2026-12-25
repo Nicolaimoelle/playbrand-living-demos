@@ -1,84 +1,31 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-  <title>Flagship 02 — Calm Living Side-Stream · Nature's Root × Play Brand</title>
+  <title>Flagship 02 · Calm Living Side-Stream · Play Brand</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/pb-industrial.css" />
   <style>
     :root {
-      --bg: #F6F4EF;
-      --bg-raised: #FFFFFF;
-      --surface: #EDEAE1;
-      --card-stage: radial-gradient(circle at 50% 55%, #FFFFFF 0%, #F4F2EC 100%);
-      --rail-bg: rgba(255, 255, 255, 0.62);
+      --rail-bg: rgba(255, 255, 255, 0.72);
       --tip-bg: rgba(255, 255, 255, 0.96);
-      --topbar-bg: rgba(246, 244, 239, 0.88);
-      --ink: #0F1F18;
-      --ink-muted: #52635A;
-      --ink-soft: #7E8C84;
-      --brass: #9E7B4F;
-      --line: rgba(15, 31, 24, 0.10);
-      --line-strong: rgba(15, 31, 24, 0.22);
-      --shadow-col: rgba(15, 31, 24, 0.18);
-      --btn-bg: #0F1F18;
-      --btn-fg: #F6F4EF;
-      --font-serif: "Newsreader", Georgia, serif;
-      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
       --rail-w: 98px;
     }
-    body[data-theme="obsidian"] {
-      --bg: #0E1210;
-      --bg-raised: #161C19;
-      --surface: #1F2723;
-      --card-stage: radial-gradient(circle at 50% 52%, #242E28 0%, #141A17 100%);
-      --rail-bg: rgba(22, 28, 25, 0.72);
-      --tip-bg: rgba(22, 28, 25, 0.96);
-      --topbar-bg: rgba(14, 18, 16, 0.88);
-      --ink: #F3F0E8;
-      --ink-muted: #A7B3AC;
-      --ink-soft: #78867E;
-      --brass: #C9A876;
-      --line: rgba(243, 240, 232, 0.10);
-      --line-strong: rgba(243, 240, 232, 0.22);
-      --shadow-col: rgba(0, 0, 0, 0.54);
-      --btn-bg: #F3F0E8;
-      --btn-fg: #0E1210;
-    }
-    body[data-theme="sage"] {
-      --bg: #E7ECE7;
-      --bg-raised: #F4F7F4;
-      --surface: #DBE3DC;
-      --card-stage: radial-gradient(circle at 50% 55%, #FAFBF9 0%, #E3EAE4 100%);
-      --rail-bg: rgba(244, 247, 244, 0.68);
-      --tip-bg: rgba(244, 247, 244, 0.96);
-      --topbar-bg: rgba(231, 236, 231, 0.88);
-      --ink: #11261C;
-      --ink-muted: #455D51;
-      --ink-soft: #6C8276;
-      --brass: #8E6E44;
-      --line: rgba(17, 38, 28, 0.10);
-      --line-strong: rgba(17, 38, 28, 0.22);
-      --shadow-col: rgba(17, 38, 28, 0.18);
-      --btn-bg: #11261C;
-      --btn-fg: #F4F7F4;
+    body[data-surface="obsidian"] {
+      --rail-bg: rgba(20, 22, 26, 0.78);
+      --tip-bg: rgba(20, 22, 26, 0.96);
     }
     @media (max-width: 640px) { :root { --rail-w: 68px; } }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
       min-height: 100%;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: var(--font-sans);
-      -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
-      transition: background 300ms ease, color 300ms ease;
+      transition: background 260ms ease, color 260ms ease;
     }
 
-    /* Top Architectural Bar */
     .topbar {
       position: sticky;
       top: 0;
@@ -88,92 +35,64 @@
       justify-content: space-between;
       gap: 8px;
       padding: 12px clamp(14px, 4vw, 48px);
-      background: var(--topbar-bg);
+      background: var(--pb-topbar-bg);
       backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--line);
+      border-bottom: 1px solid var(--pb-hairline);
     }
     .brand {
       display: flex;
       align-items: baseline;
       gap: 12px;
       text-decoration: none;
-      color: var(--ink);
-      min-width: 0;
+      color: var(--pb-ink);
     }
-    .brand-name {
-      font-family: var(--font-serif);
-      font-size: clamp(17px, 2.5vw, 20px);
-      font-weight: 500;
-      white-space: nowrap;
-    }
-    .brand-sub {
-      font-size: 11px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--ink-soft);
-      display: none;
-    }
+    .brand-name { font-size: 17px; font-weight: 600; letter-spacing: -0.02em; white-space: nowrap; }
+    .brand-sub { font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--pb-ink-soft); display: none; }
     @media (min-width: 840px) { .brand-sub { display: inline; } }
 
-    .controls {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
+    .controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .theme-dots {
       display: inline-flex;
       align-items: center;
       gap: 5px;
       padding: 4px 7px;
       border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--line);
+      background: var(--pb-surface-alt);
+      border: 1px solid var(--pb-hairline);
     }
     .t-dot {
       width: 12px;
       height: 12px;
       border-radius: 50%;
-      border: 1.5px solid rgba(128,128,128,0.35);
+      border: 1px solid rgba(128, 128, 128, 0.4);
       cursor: pointer;
       padding: 0;
-      transition: transform 180ms ease;
     }
-    .t-dot[aria-pressed="true"] {
-      transform: scale(1.18);
-      box-shadow: 0 0 0 2px var(--bg-raised), 0 0 0 3.5px var(--brass);
-    }
+    .t-dot[aria-pressed="true"] { outline: 2px solid var(--shop-accent); outline-offset: 2px; }
     .ctrl-pill {
-      border: 1px solid var(--line-strong);
-      background: var(--bg-raised);
-      color: var(--ink);
-      font-family: var(--font-sans);
+      border: 1px solid var(--pb-hairline-strong);
+      background: var(--pb-surface);
+      color: var(--pb-ink);
+      font-family: var(--pb-font);
       font-size: 11px;
       font-weight: 500;
       padding: 6px 10px;
       border-radius: 999px;
-      white-space: nowrap;
       cursor: pointer;
-      transition: all 180ms ease;
     }
-    .ctrl-pill:hover { border-color: var(--ink); }
     .ctrl-pill[aria-pressed="true"] {
-      background: var(--btn-bg);
-      color: var(--btn-fg);
-      border-color: var(--btn-bg);
+      background: var(--pb-obsidian);
+      color: #F4F5F7;
+      border-color: var(--pb-obsidian);
     }
-    @media (max-width: 480px) {
-      #toggleSide { display: none; }
-    }
+    @media (max-width: 480px) { #toggleSide { display: none; } }
 
-    /* Realistic Storefront Content */
     .page-wrap {
       max-width: 1180px;
       margin: 0 auto;
       padding: 36px clamp(16px, 4vw, 48px) 84px;
       padding-right: calc(var(--rail-w) + clamp(18px, 4vw, 44px));
-      transition: padding 300ms cubic-bezier(.22,1,.36,1);
+      transition: padding 280ms ease;
     }
     body.side-left .page-wrap {
       padding-right: clamp(16px, 4vw, 48px);
@@ -184,164 +103,112 @@
       padding-right: clamp(16px, 4vw, 48px);
     }
 
-    .editorial-hero {
-      padding: 16px 0 42px;
-      border-bottom: 1px solid var(--line);
-    }
+    .editorial-hero { padding: 12px 0 38px; border-bottom: 1px solid var(--pb-hairline); }
     .eyebrow {
       font-size: 10.5px;
       font-weight: 600;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--brass);
+      color: var(--shop-accent);
       margin-bottom: 12px;
     }
     .editorial-hero h1 {
-      font-family: var(--font-serif);
-      font-size: clamp(30px, 4.8vw, 54px);
-      font-weight: 400;
-      line-height: 1.06;
-      letter-spacing: -0.02em;
-      max-width: 18ch;
-      margin-bottom: 16px;
+      font-size: clamp(28px, 4.4vw, 46px);
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      max-width: 22ch;
+      margin: 0 0 14px;
     }
     .editorial-hero p {
-      font-size: 15px;
+      font-size: 14.5px;
       line-height: 1.65;
-      color: var(--ink-muted);
-      max-width: 52ch;
+      color: var(--pb-ink-muted);
+      max-width: 56ch;
+      margin: 0;
     }
 
-    .filter-strip {
-      display: flex;
-      gap: 6px;
-      margin-top: 24px;
-      flex-wrap: wrap;
-    }
+    .filter-strip { display: flex; gap: 6px; margin-top: 22px; flex-wrap: wrap; }
     .f-btn {
-      border: 1px solid var(--line);
+      border: 1px solid var(--pb-hairline);
       background: transparent;
-      color: var(--ink-muted);
-      font-family: var(--font-sans);
+      color: var(--pb-ink-muted);
+      font-family: var(--pb-font);
       font-size: 12px;
       font-weight: 500;
       padding: 7px 14px;
       border-radius: 999px;
       cursor: pointer;
-      transition: all 180ms ease;
     }
     .f-btn[aria-pressed="true"] {
-      background: var(--bg-raised);
-      color: var(--ink);
-      border-color: var(--line-strong);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      background: var(--pb-surface);
+      color: var(--pb-ink);
+      border-color: var(--shop-accent);
     }
 
     .section-head {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      margin: 38px 0 20px;
+      margin: 36px 0 18px;
+      gap: 10px;
     }
-    .section-head h2 {
-      font-family: var(--font-serif);
-      font-size: 25px;
-      font-weight: 400;
-    }
-    .section-head span {
-      font-size: 12px;
-      color: var(--ink-soft);
-    }
+    .section-head h2 { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; margin: 0; }
+    .section-head span { font-size: 12px; color: var(--pb-ink-soft); }
 
     .shop-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-      gap: 18px;
+      gap: 16px;
     }
-    @media (max-width: 520px) {
-      .shop-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
-    }
+    @media (max-width: 520px) { .shop-grid { grid-template-columns: 1fr 1fr; gap: 12px; } }
     .card {
-      background: var(--bg-raised);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 16px 13px 14px;
+      background: var(--pb-surface);
+      border: 1px solid var(--pb-hairline);
+      border-radius: var(--pb-radius-md);
+      padding: 14px;
       display: flex;
       flex-direction: column;
       gap: 8px;
       cursor: pointer;
-      transition: transform 240ms cubic-bezier(.22,1,.36,1), box-shadow 240ms ease, border-color 240ms ease;
+      transition: transform 200ms ease, border-color 200ms ease;
     }
-    .card:hover {
-      transform: translateY(-3px);
-      border-color: var(--line-strong);
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.07);
-    }
+    .card:hover { transform: translateY(-2px); border-color: var(--shop-accent); }
     .card-img-box {
       aspect-ratio: 1 / 1;
       display: grid;
       place-items: center;
-      background: var(--card-stage);
-      border-radius: 12px;
+      background: var(--pb-surface-alt);
+      border-radius: 8px;
       padding: 12px;
     }
-    .card-img-box img {
-      max-width: 86%;
-      max-height: 86%;
-      object-fit: contain;
-      filter: drop-shadow(0 12px 16px var(--shadow-col));
-    }
-    .card-cat {
-      font-size: 9.5px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--brass);
-    }
-    .card-title {
-      font-family: var(--font-serif);
-      font-size: 16px;
-      line-height: 1.24;
-      color: var(--ink);
-    }
-    .card-price {
-      font-size: 12.5px;
-      font-weight: 500;
-      color: var(--ink-muted);
-      margin-top: auto;
-    }
+    .card-img-box img { max-width: 86%; max-height: 86%; object-fit: contain; }
+    .card-cat { font-size: 9.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--shop-accent); }
+    .card-title { font-size: 14.5px; font-weight: 600; line-height: 1.25; color: var(--pb-ink); }
+    .card-price { font-size: 12.5px; font-weight: 600; color: var(--pb-ink-muted); margin-top: auto; }
 
-    /* ============================================================
-       FLAGSHIP 02: ARCHITECTURAL LIVING SIDE-STREAM RAIL
-       ============================================================ */
     .stream-rail {
       position: fixed;
-      top: 62px;
+      top: 64px;
       bottom: 12px;
       right: 10px;
       width: var(--rail-w);
       z-index: 45;
-      border-radius: 26px;
+      border-radius: 20px;
       background: var(--rail-bg);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid var(--line);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.07), inset 0 1px 0 rgba(255,255,255,0.22);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--pb-hairline);
       pointer-events: auto;
       overflow: visible;
       touch-action: none;
       user-select: none;
       cursor: ns-resize;
-      transition: transform 320ms cubic-bezier(.22,1,.36,1), opacity 240ms ease;
+      transition: transform 280ms ease;
     }
     body.side-left .stream-rail { right: auto; left: 10px; }
-    body.stream-off .stream-rail {
-      transform: translateX(calc(100% + 18px));
-    }
-    body.side-left.stream-off .stream-rail {
-      transform: translateX(calc(-100% - 18px));
-    }
+    body.stream-off .stream-rail { transform: translateX(calc(100% + 18px)); }
+    body.side-left.stream-off .stream-rail { transform: translateX(calc(-100% - 18px)); }
 
-    /* 1-Tap Collapsible Thumb Tab on Rail Edge */
     .rail-collapse {
       position: absolute;
       top: 50%;
@@ -350,24 +217,19 @@
       height: 44px;
       transform: translateY(-50%);
       border-radius: 999px;
-      border: 1px solid var(--line-strong);
-      background: var(--bg-raised);
-      color: var(--ink-muted);
+      border: 1px solid var(--pb-hairline-strong);
+      background: var(--pb-surface);
+      color: var(--pb-ink-muted);
       font-size: 13px;
       display: grid;
       place-items: center;
       cursor: pointer;
       z-index: 55;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
     }
     body.side-left .rail-collapse { left: auto; right: -14px; }
-    body.stream-off .rail-collapse {
-      left: -34px;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.14);
-    }
+    body.stream-off .rail-collapse { left: -34px; }
     body.side-left.stream-off .rail-collapse { left: auto; right: -34px; }
 
-    /* Top Category Badge inside Rail */
     .rail-head {
       position: absolute;
       top: 10px;
@@ -379,25 +241,21 @@
       font-weight: 600;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--brass);
+      color: var(--shop-accent);
       pointer-events: none;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-
-    /* Silk Alpha-Masked Viewport */
     .stream-viewport {
       position: absolute;
       inset: 28px 0 46px;
       overflow: visible;
-      transition: opacity 220ms ease;
+      transition: opacity 200ms ease;
       -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%);
       mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%);
     }
     .stream-viewport.fading { opacity: 0.2; }
-
-    /* Rail Footer: Pause/Play + Live Index */
     .rail-foot {
       position: absolute;
       left: 6px;
@@ -413,20 +271,15 @@
       width: 26px;
       height: 26px;
       border-radius: 50%;
-      border: 1px solid var(--line-strong);
-      background: var(--bg-raised);
-      color: var(--ink);
+      border: 1px solid var(--pb-hairline-strong);
+      background: var(--pb-surface);
+      color: var(--pb-ink);
       font-size: 9px;
       display: grid;
       place-items: center;
       cursor: pointer;
     }
-    .rail-idx {
-      font-size: 9px;
-      font-variant-numeric: tabular-nums;
-      letter-spacing: 0.08em;
-      color: var(--ink-soft);
-    }
+    .rail-idx { font-size: 9px; letter-spacing: 0.08em; color: var(--pb-ink-soft); }
 
     .stream-node {
       position: absolute;
@@ -442,112 +295,63 @@
       display: grid;
       place-items: center;
       will-change: transform, opacity;
-      outline: none;
     }
-    @media (max-width: 640px) {
-      .stream-node { width: 56px; height: 56px; margin-left: -28px; }
-    }
-    .stream-node img {
-      max-width: 84%;
-      max-height: 84%;
-      object-fit: contain;
-      pointer-events: none;
-      filter: drop-shadow(0 10px 14px var(--shadow-col));
-      transition: transform 300ms cubic-bezier(.22,1,.36,1), filter 300ms ease;
-    }
-    .stream-rail.is-hovering .stream-node:not(.is-active) {
-      opacity: 0.32 !important;
-      transition: opacity 220ms ease;
-    }
+    @media (max-width: 640px) { .stream-node { width: 56px; height: 56px; margin-left: -28px; } }
+    .stream-node img { max-width: 84%; max-height: 84%; object-fit: contain; pointer-events: none; transition: transform 260ms ease; }
+    .stream-rail.is-hovering .stream-node:not(.is-active) { opacity: 0.32 !important; }
     .stream-node.is-active { z-index: 60 !important; }
-    .stream-node.is-active img {
-      transform: scale(1.52) translateX(-12px);
-      filter: drop-shadow(0 22px 26px var(--shadow-col));
-    }
-    body.side-left .stream-node.is-active img {
-      transform: scale(1.52) translateX(12px);
-    }
+    .stream-node.is-active img { transform: scale(1.48) translateX(-12px); }
+    body.side-left .stream-node.is-active img { transform: scale(1.48) translateX(12px); }
 
-    /* Rich Architectural Floating Hover Preview Card (Desktop) */
     .stream-tip {
       position: fixed;
       right: calc(var(--rail-w) + 28px);
       z-index: 65;
       background: var(--tip-bg);
-      backdrop-filter: blur(18px);
-      border: 1px solid var(--line-strong);
-      border-radius: 16px;
+      border: 1px solid var(--pb-hairline-strong);
+      border-radius: var(--pb-radius-md);
       padding: 13px 16px;
       width: 248px;
       pointer-events: none;
       opacity: 0;
       transform: translateY(-50%) translateX(8px);
-      transition: opacity 180ms ease, transform 220ms cubic-bezier(.22,1,.36,1);
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.14);
+      transition: opacity 180ms ease, transform 200ms ease;
     }
-    body.side-left .stream-tip {
-      right: auto;
-      left: calc(var(--rail-w) + 28px);
-      transform: translateY(-50%) translateX(-8px);
-    }
+    body.side-left .stream-tip { right: auto; left: calc(var(--rail-w) + 28px); transform: translateY(-50%) translateX(-8px); }
     .stream-tip.show { opacity: 1; transform: translateY(-50%) translateX(0); }
     @media (max-width: 640px) { .stream-tip { display: none; } }
-    .tip-cat {
-      font-size: 9.5px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--brass);
-      margin-bottom: 4px;
-    }
-    .tip-name {
-      font-family: var(--font-serif);
-      font-size: 17px;
-      line-height: 1.2;
-      color: var(--ink);
-      margin-bottom: 5px;
-    }
-    .tip-note {
-      font-size: 11.5px;
-      line-height: 1.45;
-      color: var(--ink-muted);
-      margin-bottom: 8px;
-    }
-    .tip-price {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--ink);
-    }
+    .tip-cat { font-size: 9.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--shop-accent); margin-bottom: 4px; }
+    .tip-name { font-size: 15px; font-weight: 600; line-height: 1.25; color: var(--pb-ink); margin-bottom: 5px; }
+    .tip-note { font-size: 11.5px; line-height: 1.45; color: var(--pb-ink-muted); margin-bottom: 8px; }
+    .tip-price { font-size: 12px; font-weight: 600; color: var(--pb-ink); }
 
-    /* Drawers (Quick-Inspect + Working Bag) */
     .backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(10, 16, 13, 0.34);
+      background: rgba(13, 14, 16, 0.44);
       backdrop-filter: blur(5px);
       z-index: 70;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 260ms ease;
+      transition: opacity 240ms ease;
     }
     .backdrop.open { opacity: 1; pointer-events: auto; }
-
     .drawer {
       position: fixed;
       top: 12px;
       right: 12px;
       bottom: 12px;
       width: min(400px, calc(100vw - 24px));
-      background: var(--bg-raised);
-      border: 1px solid var(--line-strong);
-      border-radius: 24px;
+      background: var(--pb-surface);
+      border: 1px solid var(--pb-hairline-strong);
+      border-radius: var(--pb-radius-lg);
       z-index: 75;
       padding: 22px;
       display: flex;
       flex-direction: column;
       gap: 14px;
       transform: translateX(calc(100% + 28px));
-      transition: transform 320ms cubic-bezier(.22,1,.36,1);
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.22);
+      transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
       overflow-y: auto;
     }
     .drawer.open { transform: translateX(0); }
@@ -556,98 +360,57 @@
       width: 32px;
       height: 32px;
       border-radius: 50%;
-      border: 1px solid var(--line-strong);
+      border: 1px solid var(--pb-hairline-strong);
       background: transparent;
-      color: var(--ink);
+      color: var(--pb-ink);
       font-size: 18px;
       cursor: pointer;
-      display: grid;
-      place-items: center;
     }
     .drawer-stage {
-      height: 210px;
-      border-radius: 18px;
-      background: var(--card-stage);
+      height: 200px;
+      border-radius: var(--pb-radius-md);
+      background: var(--pb-surface-alt);
       display: grid;
       place-items: center;
       padding: 18px;
     }
-    .drawer-stage img {
-      max-height: 170px;
-      max-width: 82%;
-      object-fit: contain;
-      filter: drop-shadow(0 20px 24px var(--shadow-col));
-    }
-    .drawer-title {
-      font-family: var(--font-serif);
-      font-size: 27px;
-      font-weight: 400;
-      line-height: 1.1;
-    }
-    .drawer-note { font-size: 13.5px; line-height: 1.55; color: var(--ink-muted); }
+    .drawer-stage img { max-height: 164px; max-width: 82%; object-fit: contain; }
+    .drawer-title { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; margin: 0; }
+    .drawer-note { font-size: 13px; line-height: 1.55; color: var(--pb-ink-muted); margin: 0; }
     .sizes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
     .size-btn {
-      border: 1px solid var(--line);
-      background: var(--bg);
-      color: var(--ink-muted);
-      font-size: 12px;
+      border: 1px solid var(--pb-hairline);
+      background: var(--pb-bg);
+      color: var(--pb-ink-muted);
+      font-family: var(--pb-font);
+      font-size: 11.5px;
       font-weight: 500;
       padding: 9px 4px;
-      border-radius: 10px;
+      border-radius: 8px;
       cursor: pointer;
     }
     .size-btn[aria-pressed="true"] {
-      background: var(--bg-raised);
-      color: var(--ink);
-      border-color: var(--ink);
+      background: var(--pb-surface);
+      color: var(--pb-ink);
+      border-color: var(--shop-accent);
+      font-weight: 600;
     }
-    .drawer-price { font-family: var(--font-serif); font-size: 26px; font-weight: 500; }
-    .btn-primary {
-      width: 100%;
-      border: 0;
-      background: var(--btn-bg);
-      color: var(--btn-fg);
-      font-size: 13.5px;
-      font-weight: 500;
-      padding: 14px 20px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-    .btn-link {
-      display: block;
-      text-align: center;
-      font-size: 12px;
-      color: var(--ink-muted);
-      text-decoration: none;
-      padding: 4px;
-    }
+    .drawer-price { font-size: 22px; font-weight: 600; }
+    .btn-link { display: block; text-align: center; font-size: 12px; color: var(--pb-ink-muted); text-decoration: none; padding: 4px; }
 
     .bag-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
-    .bag-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--line);
-    }
-    .bag-row img {
-      width: 48px;
-      height: 48px;
-      object-fit: contain;
-      background: var(--surface);
-      border-radius: 10px;
-      padding: 4px;
-    }
-    .bag-rm { border: 0; background: transparent; color: var(--ink-soft); font-size: 11px; cursor: pointer; margin-left: auto; }
+    .bag-row { display: flex; align-items: center; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--pb-hairline); }
+    .bag-row img { width: 48px; height: 48px; object-fit: contain; background: var(--pb-surface-alt); border-radius: 8px; padding: 4px; }
+    .bag-rm { border: 0; background: transparent; color: var(--pb-ink-soft); font-size: 11px; cursor: pointer; margin-left: auto; }
 
     .toast {
       position: fixed;
       left: 50%;
       bottom: 22px;
       transform: translate(-50%, 16px);
-      background: var(--btn-bg);
-      color: var(--btn-fg);
-      font-size: 12.5px;
+      background: var(--pb-obsidian);
+      color: #F4F5F7;
+      font-size: 12px;
       padding: 10px 18px;
       border-radius: 999px;
       opacity: 0;
@@ -660,29 +423,28 @@
     .foot-bar {
       margin-top: 52px;
       padding-top: 18px;
-      border-top: 1px solid var(--line);
+      border-top: 1px solid var(--pb-hairline);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       gap: 10px;
       font-size: 11.5px;
-      color: var(--ink-soft);
+      color: var(--pb-ink-soft);
     }
-    .foot-bar a { color: var(--ink-muted); text-decoration: none; margin-left: 14px; }
-    .foot-bar a:hover { color: var(--ink); }
+    .foot-bar a { color: var(--pb-ink-muted); text-decoration: none; margin-left: 14px; }
   </style>
 </head>
-<body data-theme="alabaster">
+<body data-surface="titanium">
   <header class="topbar">
     <a class="brand" href="index.html">
-      <span class="brand-name">Nature’s Root</span>
+      <span class="brand-name" id="brandName">Storefront</span>
       <span class="brand-sub">Flagship 02 · Calm Living Side-Stream</span>
     </a>
     <div class="controls">
-      <div class="theme-dots" role="group" aria-label="Surface theme">
-        <button class="t-dot" data-set-theme="alabaster" aria-pressed="true" aria-label="Alabaster light" style="background:#F6F4EF"></button>
-        <button class="t-dot" data-set-theme="sage" aria-pressed="false" aria-label="Sage stone" style="background:#CFD9D0"></button>
-        <button class="t-dot" data-set-theme="obsidian" aria-pressed="false" aria-label="Obsidian dark" style="background:#141A17"></button>
+      <div id="pbConfigSwitcher"></div>
+      <div class="theme-dots" role="group" aria-label="Surface finish">
+        <button class="t-dot" type="button" data-set-surface="titanium" aria-pressed="true" aria-label="Titanium light" style="background:#F4F5F7"></button>
+        <button class="t-dot" type="button" data-set-surface="obsidian" aria-pressed="false" aria-label="Obsidian dark" style="background:#0D0E10"></button>
       </div>
       <button class="ctrl-pill" id="toggleSide" type="button">Edge: Right</button>
       <button class="ctrl-pill" id="toggleStream" type="button" aria-pressed="true">Stream: On</button>
@@ -692,36 +454,35 @@
 
   <main class="page-wrap">
     <section class="editorial-hero">
-      <div class="eyebrow">Organic Superfoods · Botanicals · Mushrooms</div>
-      <h1>Your entire 60-product collection, quietly alive along the margin.</h1>
-      <p>Shoppers browse normally while every transparent cutout glides down the frosted glass edge. Swipe or scroll directly on the rail to browse faster, hover to inspect, or tap any pouch to add to bag without leaving the page.</p>
+      <div class="eyebrow" id="streamEyebrow">Loading...</div>
+      <h1 id="streamHeadline">Loading collection...</h1>
+      <p id="streamLead"></p>
       <div class="filter-strip" id="filterStrip" role="group" aria-label="Filter collection"></div>
     </section>
 
     <div class="section-head">
-      <h2 id="gridHeading">Featured Botanicals</h2>
-      <span id="gridCount">60 products drifting in stream</span>
+      <h2 id="gridHeading">Featured Collection</h2>
+      <span id="gridCount">0 products drifting in stream</span>
     </div>
     <section class="shop-grid" id="shopGrid"></section>
 
     <footer class="foot-bar">
-      <span>Virtualised 60fps side-stream — touch-draggable, scroll-coupled, pauses off-tab, auto-hides on checkout &amp; cart.</span>
+      <span id="streamFooterNote">Virtualised 60fps side-stream · EXAMPLE DATA</span>
       <div>
-        <a href="orbit.html?v=4">Flagship 01 · 30° Orbit</a>
+        <a href="orbit.html">Flagship 01 · 30-Deg Orbit</a>
         <a href="storefront.html">Storefront Before / After</a>
-        <a href="index.html">Feedback Hub</a>
+        <a href="index.html">Directory Hub</a>
       </div>
     </footer>
   </main>
 
-  <!-- Flagship 02 Living Side-Stream Rail -->
   <aside class="stream-rail" id="streamRail" aria-label="Living product side-stream">
     <button class="rail-collapse" id="railCollapse" type="button" aria-label="Toggle side-stream">&#8250;</button>
-    <div class="rail-head" id="railHead">All 60</div>
+    <div class="rail-head" id="railHead">All</div>
     <div class="stream-viewport" id="streamViewport"></div>
     <div class="rail-foot">
       <button class="rail-pause" id="railPause" type="button" aria-label="Pause or play stream">&#10074;&#10074;</button>
-      <span class="rail-idx" id="railIdx">01/60</span>
+      <span class="rail-idx" id="railIdx">01/01</span>
     </div>
   </aside>
 
@@ -732,68 +493,72 @@
     <div class="tip-price" id="tipPrice"></div>
   </div>
 
-  <!-- Quick-Inspect Drawer -->
   <div class="backdrop" id="backdrop"></div>
   <aside class="drawer" id="drawer" aria-label="Product quick inspect">
     <div class="drawer-top">
-      <span class="eyebrow" style="margin:0" id="dCat">Mushrooms</span>
+      <span class="eyebrow" style="margin:0" id="dCat">Category</span>
       <button class="drawer-close" id="drawerClose" type="button" aria-label="Close">&times;</button>
     </div>
     <div class="drawer-stage"><img id="dImg" src="" alt="" /></div>
     <h2 class="drawer-title" id="dTitle"></h2>
+    <div id="dExtBadge"></div>
     <p class="drawer-note" id="dNote"></p>
-    <div class="sizes" id="dSizes">
-      <button class="size-btn" data-mult="0.72" data-label="125g" aria-pressed="false">125g</button>
-      <button class="size-btn" data-mult="1" data-label="250g" aria-pressed="true">250g</button>
-      <button class="size-btn" data-mult="1.78" data-label="500g" aria-pressed="false">500g</button>
-      <button class="size-btn" data-mult="3.15" data-label="1kg" aria-pressed="false">1kg</button>
-    </div>
-    <div class="drawer-price" id="dPrice">£18.99</div>
-    <button class="btn-primary" id="dAdd" type="button">Add to bag</button>
-    <a class="btn-link" id="dLink" href="https://naturesroot.co.uk" target="_blank" rel="noopener">Open full product page on naturesroot.co.uk &#8599;</a>
+    <div class="sizes" id="dSizes"></div>
+    <div class="drawer-price" id="dPrice">GBP 0.00</div>
+    <button class="pb-btn-cta" style="width:100%" id="dAdd" type="button">Add to bag</button>
+    <a class="btn-link" id="dLink" href="#" target="_blank" rel="noopener">Open full product page</a>
   </aside>
 
-  <!-- Working Architectural Bag Drawer -->
   <aside class="drawer" id="bagDrawer" aria-label="Shopping bag">
-    <div class="drawer-top" style="border-bottom:1px solid var(--line);padding-bottom:12px">
-      <span style="font-family:var(--font-serif);font-size:22px">Your Bag</span>
+    <div class="drawer-top" style="border-bottom:1px solid var(--pb-hairline);padding-bottom:12px">
+      <span style="font-size:18px;font-weight:600">Your Bag</span>
       <button class="drawer-close" id="bagClose" type="button" aria-label="Close bag">&times;</button>
     </div>
     <div class="bag-list" id="bagList"></div>
-    <div style="border-top:1px solid var(--line);padding-top:14px">
+    <div style="border-top:1px solid var(--pb-hairline);padding-top:14px">
       <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px">
-        <span style="font-size:12px;color:var(--ink-muted);text-transform:uppercase;letter-spacing:0.12em">Subtotal</span>
-        <span style="font-family:var(--font-serif);font-size:24px" id="bagTotal">£0.00</span>
+        <span style="font-size:11px;color:var(--pb-ink-muted);text-transform:uppercase;letter-spacing:0.12em">Subtotal</span>
+        <span style="font-size:20px;font-weight:600" id="bagTotal">GBP 0.00</span>
       </div>
-      <button class="btn-primary" id="checkoutBtn" type="button">Demo checkout</button>
+      <button class="pb-btn-cta" style="width:100%" id="checkoutBtn" type="button">Demo checkout</button>
     </div>
   </aside>
 
   <div class="toast" id="toast" role="status"></div>
 
+  <script src="assets/js/client-config.js"></script>
   <script>
-    (function () {
+    (async function () {
+      const PB = window.PBClientConfig;
+      const config = await PB.loadClientConfig();
+      const currency = (config.locale && config.locale.currency) || "GBP";
+      const allItems = await PB.loadCatalog(config);
+
+      PB.renderConfigSwitcher(document.getElementById("pbConfigSwitcher"), config);
+      document.title = "Flagship 02 · Side-Stream · " + config.brand.name + " · Play Brand";
+      document.getElementById("brandName").textContent = config.brand.name;
+      document.getElementById("streamEyebrow").textContent = config.stream.eyebrow;
+      document.getElementById("streamHeadline").textContent = config.stream.headline;
+      document.getElementById("streamLead").textContent = config.stream.lead;
+      document.getElementById("streamFooterNote").textContent = config.stream.footerNote;
+
       const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const VISIBLE_SLOTS = 12;
-      let allItems = [];
-      let items = [];
+      const packSizes = (config.catalog && config.catalog.packSizes) || [{ label: "Standard", multiplier: 1 }];
+      const defaultPack = packSizes[1] || packSizes[0];
+
+      let items = allItems.slice();
       let activeCat = "All";
       let hoveredIdx = -1;
       let drawerItem = null;
-      let sizeMult = 1;
-      let sizeLabel = "250g";
+      let sizeMult = defaultPack.multiplier;
+      let sizeLabel = defaultPack.label;
       let bag = [];
       let userPaused = reducedMotion;
       let streamEnabled = true;
 
-      let scrollY = 0;
-      let speed = reducedMotion ? 0 : 0.48;
-      let dragVel = 0;
-      let railDragging = false;
-      let railDragMoved = false;
-      let railStartY = 0;
-      let railStartScroll = 0;
-      let lastPointerY = 0;
+      let scrollY = 0, speed = reducedMotion ? 0 : 0.48, dragVel = 0;
+      let railDragging = false, railDragMoved = false, railStartY = 0, railStartScroll = 0, lastPointerY = 0;
       let lastWinScroll = window.scrollY;
       const preloaded = new Set();
 
@@ -818,6 +583,11 @@
       const bagList = document.getElementById("bagList");
       const bagTotal = document.getElementById("bagTotal");
       const toastEl = document.getElementById("toast");
+      const dSizes = document.getElementById("dSizes");
+
+      dSizes.innerHTML = packSizes.map((sz) =>
+        '<button type="button" class="size-btn" data-mult="' + sz.multiplier + '" data-label="' + PB.escapeHtml(sz.label) + '" aria-pressed="' + (sz.label === sizeLabel ? "true" : "false") + '">' + PB.escapeHtml(sz.label) + "</button>"
+      ).join("");
 
       function showToast(msg) {
         toastEl.textContent = msg;
@@ -860,7 +630,7 @@
             tipCat.textContent = item.category;
             tipName.textContent = item.name;
             tipNote.textContent = item.note;
-            tipPrice.textContent = "From £" + (item.price * 0.72).toFixed(2) + " · Click to inspect";
+            tipPrice.textContent = "From " + PB.formatMoney(item.price * packSizes[0].multiplier, currency) + " · Click to inspect";
             tip.style.top = clampedY + "px";
             tip.classList.add("show");
           }
@@ -880,15 +650,10 @@
         nodes.push({ el: btn, img, lastSrc: "" });
       }
 
-      // Direct touch-swipe & mouse-wheel control on the rail
       rail.addEventListener("pointerdown", (e) => {
         if (e.target.closest(".rail-foot") || e.target.closest(".rail-collapse")) return;
-        railDragging = true;
-        railDragMoved = false;
-        dragVel = 0;
-        railStartY = e.clientY;
-        lastPointerY = e.clientY;
-        railStartScroll = scrollY;
+        railDragging = true; railDragMoved = false; dragVel = 0;
+        railStartY = e.clientY; lastPointerY = e.clientY; railStartScroll = scrollY;
         rail.setPointerCapture(e.pointerId);
       });
       rail.addEventListener("pointermove", (e) => {
@@ -907,7 +672,6 @@
         dragVel = Math.max(-18, Math.min(18, dragVel - e.deltaY * 0.08));
       }, { passive: false });
 
-      // Subtle page scroll-velocity coupling
       window.addEventListener("scroll", () => {
         const cur = window.scrollY;
         const d = cur - lastWinScroll;
@@ -924,9 +688,12 @@
         document.getElementById("dImg").src = item.img;
         document.getElementById("dImg").alt = item.name;
         document.getElementById("dTitle").textContent = item.name;
+        document.getElementById("dExtBadge").innerHTML = PB.externalUseBadgeHtml(item);
         document.getElementById("dNote").textContent = item.note;
-        document.getElementById("dPrice").textContent = "£" + (item.price * sizeMult).toFixed(2);
-        document.getElementById("dLink").href = item.url;
+        document.getElementById("dPrice").textContent = PB.formatMoney(item.price * sizeMult, currency);
+        const link = document.getElementById("dLink");
+        link.href = item.url || config.brand.storeUrl;
+        link.textContent = "Open full product page on " + config.brand.domain;
         backdrop.classList.add("open");
         drawer.classList.add("open");
         tip.classList.remove("show");
@@ -934,21 +701,21 @@
 
       function renderBag() {
         document.getElementById("bagCount").textContent = String(bag.length);
-        bagList.innerHTML = bag.length ? "" : '<p style="font-size:13px;color:var(--ink-soft);padding:24px 0">Your bag is currently empty.</p>';
+        bagList.innerHTML = bag.length ? "" : '<p style="font-size:13px;color:var(--pb-ink-soft);padding:24px 0">Your bag is currently empty.</p>';
         let sum = 0;
         bag.forEach((entry, idx) => {
           sum += entry.unitPrice;
           const row = document.createElement("div");
           row.className = "bag-row";
           row.innerHTML =
-            '<img src="' + entry.img + '" alt="" />' +
-            '<div><div style="font-family:var(--font-serif);font-size:15px">' + entry.name + '</div>' +
-            '<div style="font-size:11.5px;color:var(--ink-soft)">' + entry.size + ' · £' + entry.unitPrice.toFixed(2) + '</div></div>' +
+            '<img src="' + PB.escapeHtml(entry.img) + '" alt="" />' +
+            '<div><div style="font-size:14px;font-weight:600">' + PB.escapeHtml(entry.name) + "</div>" +
+            '<div style="font-size:11.5px;color:var(--pb-ink-soft)">' + PB.escapeHtml(entry.size) + " · " + PB.escapeHtml(PB.formatMoney(entry.unitPrice, currency)) + "</div></div>" +
             '<button class="bag-rm" type="button">Remove</button>';
           row.querySelector(".bag-rm").addEventListener("click", () => { bag.splice(idx, 1); renderBag(); });
           bagList.appendChild(row);
         });
-        bagTotal.textContent = "£" + sum.toFixed(2);
+        bagTotal.textContent = PB.formatMoney(sum, currency);
       }
 
       function openBag() {
@@ -958,7 +725,6 @@
         backdrop.classList.add("open");
         bagDrawer.classList.add("open");
       }
-
       function closeAllDrawers() {
         drawerItem = null;
         backdrop.classList.remove("open");
@@ -976,13 +742,13 @@
       });
       window.addEventListener("keydown", (e) => { if (e.key === "Escape") closeAllDrawers(); });
 
-      document.querySelectorAll("#dSizes .size-btn").forEach((b) => {
+      dSizes.querySelectorAll(".size-btn").forEach((b) => {
         b.addEventListener("click", () => {
-          document.querySelectorAll("#dSizes .size-btn").forEach((x) => x.setAttribute("aria-pressed", "false"));
+          dSizes.querySelectorAll(".size-btn").forEach((x) => x.setAttribute("aria-pressed", "false"));
           b.setAttribute("aria-pressed", "true");
           sizeMult = Number(b.dataset.mult) || 1;
-          sizeLabel = b.dataset.label || "250g";
-          if (drawerItem) document.getElementById("dPrice").textContent = "£" + (drawerItem.price * sizeMult).toFixed(2);
+          sizeLabel = b.dataset.label || "Standard";
+          if (drawerItem) document.getElementById("dPrice").textContent = PB.formatMoney(drawerItem.price * sizeMult, currency);
         });
       });
 
@@ -994,15 +760,13 @@
         closeAllDrawers();
       });
 
-      // Theme switcher
       document.querySelectorAll(".t-dot").forEach((d) => {
         d.addEventListener("click", () => {
-          document.body.dataset.theme = d.dataset.setTheme;
+          document.body.dataset.surface = d.dataset.setSurface;
           document.querySelectorAll(".t-dot").forEach((x) => x.setAttribute("aria-pressed", x === d ? "true" : "false"));
         });
       });
 
-      // Pause/play inside rail footer
       function syncPauseUi() { railPause.innerHTML = userPaused ? "&#9654;" : "&#10074;&#10074;"; }
       syncPauseUi();
       railPause.addEventListener("click", () => { userPaused = !userPaused; syncPauseUi(); });
@@ -1026,25 +790,28 @@
 
       function renderGrid() {
         shopGrid.innerHTML = "";
-        gridHeading.textContent = activeCat === "All" ? "Featured Botanicals" : activeCat;
-        gridCount.textContent = items.length + " products drifting in stream";
+        gridHeading.textContent = activeCat === "All" ? config.stream.gridHeading : activeCat;
+        gridCount.textContent = items.length + " products drifting in stream · " + config.dataLabel;
         items.slice(0, 12).forEach((item) => {
           const card = document.createElement("article");
           card.className = "card";
           card.innerHTML =
-            '<div class="card-img-box"><img src="' + item.img + '" alt="' + item.name + '" loading="lazy" /></div>' +
-            '<div class="card-cat">' + item.category + '</div>' +
-            '<div class="card-title">' + item.name + '</div>' +
-            '<div class="card-price">£' + item.price.toFixed(2) + '</div>';
+            '<div class="card-img-box"><img src="' + PB.escapeHtml(item.img) + '" alt="' + PB.escapeHtml(item.name) + '" loading="lazy" /></div>' +
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap"><span class="card-cat">' + PB.escapeHtml(item.category) + "</span>" + PB.externalUseBadgeHtml(item) + "</div>" +
+            '<div class="card-title">' + PB.escapeHtml(item.name) + "</div>" +
+            '<div class="card-price">' + PB.escapeHtml(PB.formatMoney(item.price, currency)) + "</div>";
           card.addEventListener("click", () => openDrawer(item));
           shopGrid.appendChild(card);
         });
       }
 
       function buildFilters() {
-        const order = ["All", "Mushrooms", "Matcha & Cacao", "Superfoods", "Adaptogens", "Proteins & Pantry"];
+        const counts = { All: allItems.length };
+        allItems.forEach((it) => { counts[it.category] = (counts[it.category] || 0) + 1; });
+        const order = (config.catalog && config.catalog.categoriesOrder) || Object.keys(counts);
         filterStrip.innerHTML = "";
         order.forEach((cat) => {
+          if (!counts[cat]) return;
           const b = document.createElement("button");
           b.type = "button";
           b.className = "f-btn";
@@ -1077,7 +844,6 @@
             dragVel *= 0.91;
             if (Math.abs(dragVel) < 0.02) dragVel = 0;
           }
-
           const vpH = viewport.clientHeight || 600;
           const spacing = window.innerWidth <= 640 ? 74 : 96;
           const baseIndex = Math.floor(scrollY / spacing);
@@ -1095,7 +861,6 @@
             const vIdx = baseIndex - i;
             const y = i * spacing + frac - spacing;
             const norm = Math.max(-1, Math.min(1, ((y + 39) - vpH * 0.5) / (vpH * 0.5)));
-            // Organic depth-wave scale curve along the rail
             const waveScale = 0.86 + (1 - norm * norm) * 0.22;
             const sway = Math.sin(y * 0.011 + vIdx * 0.7) * 3.5;
             const item = items[mod(vIdx, items.length)];
@@ -1114,16 +879,11 @@
         requestAnimationFrame(tick);
       }
 
-      fetch("assets/nr-catalog-60.json")
-        .then((r) => r.json())
-        .then((data) => {
-          allItems = data;
-          items = data.slice();
-          railHead.textContent = "All " + items.length;
-          buildFilters();
-          renderGrid();
-          tick();
-        });
+      railHead.textContent = "All " + allItems.length;
+      buildFilters();
+      renderGrid();
+      tick();
+      PB.propagateConfigLinks(document);
     })();
   </script>
 </body>

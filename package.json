@@ -1,0 +1,14 @@
+{
+  "name": "playbrand-living-demos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Config-driven Play Brand living storefront and 3D demo verification suite",
+  "scripts": {
+    "typecheck": "node scripts/typecheck.mjs",
+    "test": "node --test tests/verify.test.mjs",
+    "build": "node scripts/build.mjs"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

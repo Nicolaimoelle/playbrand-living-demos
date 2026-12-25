@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Chamomile Blossom Loose Leaf">
+  <defs>
+    <radialGradient id="sh" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0D0E10" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#0D0E10" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="120" cy="212" rx="64" ry="12" fill="url(#sh)"/>
+  
+      <rect x="64" y="54" width="112" height="148" rx="14" fill="#3D3A30" stroke="#2A2F36" stroke-width="1.5"/>
+      <rect x="60" y="42" width="120" height="22" rx="6" fill="#23272D" stroke="#3E4550" stroke-width="1.5"/>
+      <rect x="74" y="96" width="92" height="72" rx="4" fill="#F4F5F7"/>
+      <rect x="74" y="96" width="92" height="4" fill="#C9A96E"/>
+      <text x="120" y="122" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" font-weight="600" letter-spacing="1.4" fill="#0D0E10">ALDER &amp; LOOM</text>
+      <text x="120" y="140" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5" font-weight="500" fill="#3F4750">CHAMOMILE</text>
+      <line x1="88" y1="154" x2="152" y2="154" stroke="#D1D5DB" stroke-width="1"/>
+    
+</svg>

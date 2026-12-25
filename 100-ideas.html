@@ -1,436 +1,505 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Nature's Root — 100 Living Webshop Ideas (10-Second Cinema Previews)</title>
-<style>
-  :root {
-    --bg: #040F0A; --raised: #0A1D15; --elev: #112D21;
-    --gold: #E4C98A; --lime: #E3F6A4; --ivory: #F5F7F5;
-    --muted: #98B2A2; --line: rgba(228,201,138,0.22);
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: #030A07; color: var(--ivory); font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif; }
-  .wrap { margin: 0 auto; max-width: 480px; padding: 12px 14px 56px; transition: max-width .25s ease; }
-  .wrap.ipad { max-width: 780px; }
-  .wrap.desktop { max-width: 1080px; }
-  .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
-  .kicker { font-size: 9.5px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); margin: 0; }
-  h1 { font-family: Georgia, serif; font-size: 20px; font-weight: 500; margin: 2px 0 0; }
-  .seg { display: flex; gap: 3px; background: var(--raised); border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
-  .seg button { border: 0; background: transparent; color: var(--muted); font-size: 11px; font-weight: 600; padding: 5px 10px; border-radius: 999px; cursor: pointer; }
-  .seg button.on { background: var(--gold); color: #040F0A; }
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Play Brand · 100 Living Webshop Concepts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/pb-industrial.css" />
+  <style>
+    .top-strip {
+      background: var(--pb-graphite);
+      border-bottom: 1px solid var(--pb-hairline);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .back-link { color: var(--pb-ink); text-decoration: none; font-size: 12px; font-weight: 500; }
+    .back-link:hover { color: var(--pb-cta-gold); }
 
-  /* Active 10-Second Cinema Player */
-  .player {
-    margin-top: 12px; border-radius: 24px; border: 1px solid rgba(228,201,138,0.4);
-    background: var(--raised); overflow: hidden; box-shadow: 0 24px 56px rgba(0,0,0,0.72);
-  }
-  .stage-box { position: relative; height: 390px; background: #05120C; overflow: hidden; }
-  canvas#cine { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .beat-pill {
-    position: absolute; bottom: 12px; left: 12px; right: 12px; z-index: 20;
-    background: rgba(4,15,10,0.86); backdrop-filter: blur(10px);
-    border: 1px solid rgba(228,201,138,0.34); border-radius: 14px; padding: 9px 12px;
-  }
-  .beat-k { font-size: 9px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
-  .beat-t { font-size: 11.5px; line-height: 1.4; color: var(--ivory); margin-top: 2px; }
+    .wrap { margin: 0 auto; max-width: 520px; padding: 16px 14px 56px; transition: max-width 250ms ease; }
+    .wrap.ipad { max-width: 780px; }
+    .wrap.desktop { max-width: 1120px; }
+    .top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid var(--pb-hairline);
+      padding-bottom: 12px;
+    }
+    .kicker {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--shop-accent);
+      margin: 0;
+    }
+    h1 { font-size: 21px; font-weight: 600; letter-spacing: -0.02em; margin: 3px 0 0; }
+    .seg { display: flex; gap: 3px; background: var(--pb-surface); border: 1px solid var(--pb-hairline); border-radius: 999px; padding: 3px; }
+    .seg button {
+      border: 0; background: transparent; color: var(--pb-ink-muted);
+      font-family: var(--pb-font); font-size: 11px; font-weight: 600;
+      padding: 5px 10px; border-radius: 999px; cursor: pointer;
+    }
+    .seg button.on { background: var(--pb-ink); color: var(--pb-obsidian); }
 
-  .ctrl { padding: 12px 14px; border-top: 1px solid var(--line); }
-  .timeline { display: flex; align-items: center; gap: 10px; }
-  .timeline input { flex: 1; accent-color: #E4C98A; }
-  .time-lbl { font-size: 11px; font-weight: 700; color: var(--gold); font-variant-numeric: tabular-nums; min-width: 56px; text-align: right; }
-  .btn-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-  .btn { min-height: 40px; border-radius: 11px; border: 1px solid var(--line); background: var(--bg); color: var(--ivory); font-size: 12px; font-weight: 600; padding: 0 12px; cursor: pointer; }
-  .btn.gold { background: linear-gradient(135deg, #E8D29B 0%, #C5A059 100%); color: #040F0A; border: 0; font-weight: 700; }
-  .btn.on { border-color: var(--lime); color: var(--lime); background: var(--elev); }
+    .player {
+      margin-top: 14px;
+      border-radius: var(--pb-radius-lg);
+      border: 1px solid var(--pb-hairline);
+      background: var(--pb-surface);
+      overflow: hidden;
+    }
+    .stage-box { position: relative; height: 390px; background: #0D0E10; overflow: hidden; }
+    canvas#cine { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .beat-pill {
+      position: absolute; bottom: 12px; left: 12px; right: 12px; z-index: 20;
+      background: rgba(13, 14, 16, 0.90); border: 1px solid var(--pb-hairline);
+      border-radius: 12px; padding: 10px 12px;
+    }
+    .beat-k { font-size: 9.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--shop-accent); }
+    .beat-t { font-size: 12px; line-height: 1.45; color: var(--pb-ink); margin-top: 3px; }
 
-  .details { padding: 12px 14px 14px; border-top: 1px solid rgba(255,255,255,0.07); font-size: 12px; line-height: 1.48; color: var(--muted); }
-  .details strong { color: var(--ivory); }
+    .ctrl { padding: 14px; border-top: 1px solid var(--pb-hairline); }
+    .timeline { display: flex; align-items: center; gap: 10px; }
+    .timeline input { flex: 1; accent-color: var(--shop-accent); }
+    .time-lbl { font-size: 11px; font-weight: 600; color: var(--pb-ink-muted); min-width: 58px; text-align: right; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .btn {
+      min-height: 40px; border-radius: 999px; border: 1px solid var(--pb-hairline-strong);
+      background: var(--pb-obsidian); color: var(--pb-ink); font-family: var(--pb-font);
+      font-size: 12px; font-weight: 500; padding: 0 14px; cursor: pointer;
+    }
+    .btn.on { border-color: var(--shop-accent); background: var(--pb-surface-alt); }
 
-  /* Search & Category Filter */
-  .search-row { display: flex; gap: 8px; margin-top: 14px; }
-  .search-row input {
-    flex: 1; min-height: 42px; border-radius: 12px; border: 1px solid var(--line);
-    background: var(--raised); color: var(--ivory); padding: 0 12px; font-size: 12.5px;
-  }
-  .cats { display: flex; gap: 5px; overflow-x: auto; padding: 10px 0 6px; }
-  .cat { flex-shrink: 0; border: 1px solid var(--line); background: var(--raised); color: var(--muted); border-radius: 999px; padding: 6px 11px; font-size: 11px; font-weight: 600; cursor: pointer; }
-  .cat.on { border-color: var(--gold); background: var(--elev); color: var(--gold); }
+    .details { padding: 14px; border-top: 1px solid var(--pb-hairline); font-size: 12.5px; line-height: 1.55; color: var(--pb-ink-muted); }
+    .details strong { color: var(--pb-ink); }
 
-  /* 100-Idea List */
-  .list { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 6px; }
-  .wrap.ipad .list { grid-template-columns: repeat(2, 1fr); }
-  .wrap.desktop .list { grid-template-columns: repeat(3, 1fr); }
-  .item {
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    border: 1px solid var(--line); background: var(--raised); border-radius: 16px;
-    padding: 11px 12px; cursor: pointer; text-align: left; color: var(--ivory);
-  }
-  .item.active { border-color: var(--gold); background: var(--elev); }
-  .item .num { font-size: 10px; font-weight: 700; letter-spacing: .14em; color: var(--gold); }
-  .item .ttl { font-size: 13px; font-weight: 600; margin-top: 2px; }
-  .item .cat-sm { font-size: 10.5px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .star-pill { font-size: 10px; font-weight: 700; border: 1px solid var(--lime); color: var(--lime); border-radius: 999px; padding: 3px 8px; flex-shrink: 0; }
-  .toast {
-    position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
-    background: var(--elev); border: 1px solid var(--lime); color: var(--lime);
-    padding: 8px 16px; border-radius: 999px; font-size: 12px; font-weight: 600; display: none; z-index: 99;
-  }
-</style>
+    .search-row { display: flex; gap: 8px; margin-top: 16px; }
+    .search-row input {
+      flex: 1; min-height: 42px; border-radius: 10px; border: 1px solid var(--pb-hairline);
+      background: var(--pb-surface); color: var(--pb-ink); padding: 0 14px; font-family: var(--pb-font); font-size: 12.5px;
+    }
+    .cats { display: flex; gap: 6px; overflow-x: auto; padding: 12px 0 8px; }
+    .cat {
+      flex-shrink: 0; border: 1px solid var(--pb-hairline); background: var(--pb-surface);
+      color: var(--pb-ink-muted); border-radius: 999px; padding: 6px 12px;
+      font-family: var(--pb-font); font-size: 11px; font-weight: 600; cursor: pointer;
+    }
+    .cat.on { border-color: var(--shop-accent); background: var(--pb-surface-alt); color: var(--pb-ink); }
+
+    .list { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 6px; }
+    .wrap.ipad .list { grid-template-columns: repeat(2, 1fr); }
+    .wrap.desktop .list { grid-template-columns: repeat(3, 1fr); }
+    .item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      border: 1px solid var(--pb-hairline); background: var(--pb-surface); border-radius: 12px;
+      padding: 12px; cursor: pointer; text-align: left; color: var(--pb-ink); font-family: var(--pb-font);
+    }
+    .item.active { border-color: var(--shop-accent); background: var(--pb-surface-alt); }
+    .item .num { font-size: 10px; font-weight: 600; letter-spacing: 0.12em; color: var(--shop-accent); }
+    .item .ttl { font-size: 13px; font-weight: 600; margin-top: 3px; }
+    .item .cat-sm { font-size: 10.5px; color: var(--pb-ink-soft); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .star-pill { font-size: 10px; font-weight: 600; border: 1px solid var(--pb-hairline-strong); color: var(--pb-ink-muted); border-radius: 999px; padding: 3px 8px; flex-shrink: 0; }
+    .toast {
+      position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
+      background: var(--pb-surface-alt); border: 1px solid var(--pb-hairline-strong); color: var(--pb-ink);
+      padding: 8px 16px; border-radius: 999px; font-size: 12px; font-weight: 500; display: none; z-index: 99;
+    }
+  </style>
 </head>
-<body>
-<div style="background:#040E09;border-bottom:1px solid rgba(228,201,138,0.16);padding:8px 14px;display:flex;align-items:center;justify-content:space-between;font-family:-apple-system,BlinkMacSystemFont,Inter,sans-serif">
-  <a href="./" style="color:#E3F6A4;text-decoration:none;font-size:12px;font-weight:600">← All Living Webshop Demos &amp; Feedback</a>
-  <span style="color:#C9B08A;font-size:10px;letter-spacing:.16em;text-transform:uppercase">Nature's Root · 100 Dream-Case Previews</span>
-</div>
-<div id="wrap" class="wrap">
-  <header class="top">
-    <div>
-      <p class="kicker">Nature's Root · naturesroot.co.uk</p>
-      <h1>100 Living Webshop Ideas (10s Previews)</h1>
+<body data-surface="obsidian">
+  <div class="top-strip">
+    <a class="back-link" href="index.html">Back to Directory Hub</a>
+    <div style="display:flex;align-items:center;gap:10px">
+      <div id="pbConfigSwitcher"></div>
+      <span id="topLabel" style="color:var(--pb-ink-soft);font-size:10px;letter-spacing:0.14em;text-transform:uppercase">Play Brand · 100 Living Concepts</span>
     </div>
-    <div style="display:flex;align-items:center;gap:6px">
-      <div class="seg" id="devSeg">
-        <button class="on" data-dev="mobile">Phone</button>
-        <button data-dev="ipad">iPad</button>
-        <button data-dev="desktop">Desktop</button>
-      </div>
-      <button id="exportBtn" class="btn gold" style="min-height:34px;font-size:11px">Shortlist (0)</button>
-    </div>
-  </header>
-
-  <section class="player">
-    <div class="stage-box">
-      <canvas id="cine"></canvas>
-      <div class="beat-pill">
-        <div class="beat-k" id="beatK"></div>
-        <div class="beat-t" id="beatT"></div>
-      </div>
-    </div>
-    <div class="ctrl">
-      <div class="timeline">
-        <button id="playBtn" class="btn" style="min-height:34px;padding:0 11px">Pause</button>
-        <input id="scrub" type="range" min="0" max="10" step="0.05" value="0" aria-label="10-second preview timeline" />
-        <span id="timeLbl" class="time-lbl">0.0 / 10s</span>
-      </div>
-      <div class="btn-row">
-        <button id="prevBtn" class="btn">‹ Prev</button>
-        <button id="nextBtn" class="btn">Next ›</button>
-        <button id="shortBtn" class="btn gold" style="flex:1">Add #001 to Shortlist</button>
-      </div>
-    </div>
-    <div class="details">
-      <p style="margin:0 0 6px"><strong id="dTitle"></strong></p>
-      <p style="margin:0 0 6px"><strong>Visual Craft:</strong> <span id="dLook"></span></p>
-      <p style="margin:0"><strong>Merchant Value:</strong> <span id="dValue"></span></p>
-    </div>
-  </section>
-
-  <div class="search-row">
-    <input id="qInput" type="search" placeholder="Search all 100 Nature's Root ideas (e.g. Easter, Cacao, Vault, Orbit)..." />
   </div>
-  <div class="cats" id="catBar"></div>
-  <div class="list" id="ideaList"></div>
-</div>
-<div id="toast" class="toast"></div>
 
-<script>
-const IDEAS = [{"id": 1, "catIdx": 1, "category": "Seasonal & World Hunts on the Shop's Own Pages", "title": "Easter Sculptural Egg Trail", "look": "Brushed-brass and anodised obsidian-sage sculptural eggs with machined equatorial gold seams rest gently in the upper corner of 4 real product cards, casting a soft contact shadow onto the shop's own photography.", "b1": "Shopper scrolls the Nature's Root storefront; two sculptural brass/obsidian eggs catch a quiet directional glint.", "b2": "Shopper taps the Organic Cacao egg; the machined seam parts cleanly and the real Organic Cacao cutout rises 180 px above an illuminated obsidian studio plinth with weighted 3D tilt.", "b3": "Shopper taps the machined gold `Add to basket \u2014 \u00a314.99` bar; a miniature cutout locks into Slot 1 of the circular Trio dock and the 2 px gold filament glides toward free delivery.", "value": "Direct cart add on Shopify and WooCommerce; clean product-page handoff on Squarespace, Wix, Magento, and custom sites. Pulls shoppers deep into the catalogue during Easter week."}, {"id": 2, "catIdx": 1, "category": "Seasonal & World Hunts on the Shop's Own Pages", "title": "Christmas Glass Bauble Hunt", "look": "Smoked-glass and champagne-capped baubles rest on winter bestsellers and gift collections, reflecting the shop's accent colour with zero cheesy tinsel or snow clutter.", "b1": "Storefront switches seamlessly to Winter Hunt on the exact same embed tag; glass baubles appear on featured gift cards.", "b2": "Tapping a bauble opens the frosted studio plinth, lifting a real GoMush\u00ae Reishi Extract cutout with a single 840 ms gold sheen pass.", "b3": "Slot 2 of the bottom dock illuminates with a brass rim; readout updates cleanly to `Winter Hunt \u00b7 2 of 3 \u00b7 \u00a312 to free gift`.", "value": "Zero theme edits in peak Q4 when shops refuse to touch code; increases products viewed per visit during Christmas gifting."}, {"id": 3, "catIdx": 1, "category": "Seasonal & World Hunts on the Shop's Own Pages", "title": "Summer Sun-Seal Drop", "look": "Warm hammered-gold sun medallions anchor cleanly to summer essentials, bringing quiet Mediterranean studio warmth to any storefront palette.", "b1": "Bright summer collection grid with subtle concentric gold sun seals on 4 selected SKUs.", "b2": "Tap expands the seal into a sunlit obsidian-and-alabaster plinth highlighting the product cutout, price, and pairing note.", "b3": "Completing the 3rd seal triggers a calm luxury win bar: `Summer Drop Unlocked \u2014 Example perk: Complimentary summer mini`.", "value": "Gives shops a high-craft summer event during historically quiet July\u2013August weeks without running blanket discounts."}, {"id": 4, "catIdx": 1, "category": "Seasonal & World Hunts on the Shop's Own Pages", "title": "Black Friday Private Vault Keys", "look": "Instead of loud red countdowns, matte-obsidian key crests framed in 1.5 px champagne gold hide quietly on curated bestsellers.", "b1": "Shopper browses a calm storefront; three matte-obsidian vault keys gleam subtly on hero items.", "b2": "Tapping the 3rd key unlocks the Private Vault plinth, presenting a curated seasonal bundle cutout with crisp tabular savings.", "b3": "Vault dock filament hits 100% gold; shopper taps `Add to basket` cleanly without leaving the page.", "value": "Protects luxury brand equity during Black Friday while creating genuine discovery excitement."}, {"id": 5, "catIdx": 1, "category": "Seasonal & World Hunts on the Shop's Own Pages", "title": "Shop Birthday Golden Balloons", "look": "Sculptural satin-gold and charcoal metallic balloons float gently at card edges with whisper-thin vertical tethers (still under reduced motion).", "b1": "Anniversary storefront opens with three satin-gold balloons anchored cleanly to signature products.", "b2": "Tap dissolves the balloon into three restrained gold geometry flecks as the founder's favourite product cutout lifts forward with a 1-line anniversary note.", "b3": "Bottom dock ticks `Birthday Trail \u00b7 1 of 3` and updates the complimentary gift filament.", "value": "Turns a brand's birthday week into an interactive celebration focused entirely on hero products."}, {"id": 6, "catIdx": 1, "category": "Seasonal & World Hunts on the Shop's Own Pages", "title": "Autumn Falling-Leaf Reveals", "look": "A single crisp vector botanical leaf in burnished bronze rests cleanly over the corner of featured autumn items.", "b1": "Shopper pauses on an autumn collection; a single bronze leaf settles smoothly on a featured card.", "b2": "Tap sweeps the leaf aside (280 ms cut) and elevates the Organic Ashwagandha cutout on the obsidian studio plinth.", "b3": "Shopper taps `Add to basket \u2014 \u00a318`; miniature planter locks into the dock well.", "value": "Reinforces seasonal merchandising with zero graphic clutter or performance hit."}, {"id": 7, "catIdx": 1, "category": "Seasonal & World Hunts on the Shop's Own Pages", "title": "Valentine's Wax-Sealed Letters", "look": "Deep burgundy-and-gold embossed wax seals sit on giftable products, reading like bespoke stationery rather than an arcade overlay.", "b1": "Gift collection loads with restrained embossed wax seals on 3 curated hero items.", "b2": "Tap cracks the wax seal cleanly to reveal the product cutout alongside a crisp 1-line `Why it makes a memorable gift` note.", "b3": "Shopper adds the item directly or saves it to their on-device gift dock.", "value": "Guides undecided gift buyers straight to high-margin giftable SKUs."}, {"id": 8, "catIdx": 1, "category": "Seasonal & World Hunts on the Shop's Own Pages", "title": "Brand-Logo Year-Round Hunt", "look": "Between seasonal peaks, the shop's own monogram or emblem appears inside a brushed-metal medallion on 4 rotating products across the site.", "b1": "Everyday storefront shows the shop's own subtle brass emblem on selected cards.", "b2": "Tapping reveals the product cutout with a `House Discovery \u00b7 02 / 04` editorial header.", "b3": "Dock tracks progress across pages so repeat browsers always have a quiet reason to explore.", "value": "Keeps the embedded layer working 365 days a year with zero seasonal downtime."}, {"id": 9, "catIdx": 1, "category": "Seasonal & World Hunts on the Shop's Own Pages", "title": "Multi-Page Explorer Passport", "look": "As the shopper navigates across Homepage, Collections, Product, and About pages, four recessed circular wells in the bottom dock fill with gold micro-stamps.", "b1": "Shopper moves from Homepage to Collection page; SPA route watcher keeps the dock seamlessly anchored.", "b2": "Visiting the 3rd page smoothly illuminates Well 3 with a quiet gold chime-less pulse and lifts a curated discovery cutout.", "b3": "Completing the 4-page passport reveals the example free-delivery perk in the dock.", "value": "Directly rewards deep site exploration and dramatically lowers single-page bounce rates."}, {"id": 10, "catIdx": 1, "category": "Seasonal & World Hunts on the Shop's Own Pages", "title": "Night-Mode Lantern Spotlight", "look": "After 8 pm local time, featured evening products (candles, herbal teas, skincare, lighting) gain a soft warm studio rim light and an `Evening Find` crest.", "b1": "Evening storefront renders with a subtle warm amber edge glow on two curated evening products.", "b2": "Tap lifts the product cutout onto the obsidian plinth bathed in warm directional key light.", "b3": "Shopper adds the item with one tap; dock filament advances smoothly.", "value": "Matches real late-evening mobile shopping behaviour with calm, atmospheric craft."}, {"id": 11, "catIdx": 2, "category": "Tactile & Physical Product Interactions", "title": "Touch-Tilt 3D Cutout Stage", "look": "A quiet `3D` hairline icon on featured product cards lifts the transparent cutout onto an illuminated studio cyclorama where thumb or cursor movement tilts the object in weighted 3D perspective.", "b1": "Shopper taps the subtle 3D badge on GoMush\u00ae Lion's Mane.", "b2": "The real cutout floats above the obsidian plinth; dragging smoothly tilts the plant \u00b110\u00b0 while the specular rim light and floor shadow shift in sync.", "b3": "Shopper taps `Add to basket \u2014 \u00a335` and returns seamlessly to the storefront.", "value": "Turns static thumbnails into tactile showroom moments on any platform."}, {"id": 12, "catIdx": 2, "category": "Tactile & Physical Product Interactions", "title": "Peel-to-Reveal Foil Seal", "look": "A brushed champagne-gold corner fold sits neatly on the top-right edge of a featured product card like a luxury packaging seal.", "b1": "Shopper sees the subtle brushed-gold corner peel on GoMush\u00ae Reishi Extract.", "b2": "Tapping or dragging peels the foil back cleanly along a diagonal curve, revealing the floating cutout and a `Staff Pick \u00b7 Solid brushed copper` plinth note.", "b3": "One-tap `Add to basket \u2014 \u00a332` updates the live basket and dock gauge.", "value": "High tactile curiosity without ever feeling like a pop-up; ideal for spotlighting high-margin or slow-moving SKUs."}, {"id": 13, "catIdx": 2, "category": "Tactile & Physical Product Interactions", "title": "Magnetic Card Halo", "look": "As the shopper moves across featured cards, a whisper-thin champagne-gold light reflection tracks the edge of the active card with zero layout shift.", "b1": "Storefront grid rests calmly; pointer glides onto Organic Cacao Powder.", "b2": "A directional 1 px gold specular halo illuminates the card perimeter and subtly elevates the product cutout by 4 px.", "b3": "Tapping opens the full studio plinth with pairing suggestion and instant add.", "value": "Elevates the perceived craft of an ordinary template theme to bespoke flagship quality."}, {"id": 14, "catIdx": 2, "category": "Tactile & Physical Product Interactions", "title": "Cutout Fly-to-Basket Arc", "look": "Whenever a shopper adds a product from a Play Brand surface, a crisp miniature cutout arcs smoothly along a decelerating Bezier curve straight into the shop's basket icon.", "b1": "Shopper views Organic Ashwagandha on the obsidian studio plinth.", "b2": "Tap `Add to basket \u2014 \u00a318`; a miniature stoneware planter lifts out and glides smoothly in 460 ms into the top-right basket chip.", "b3": "Basket total ticks up tabularly (`\u00a335 -> \u00a353`) and the bottom gold filament glides forward.", "value": "Gives weighted, unmistakable confirmation that an item is in the basket."}, {"id": 15, "catIdx": 2, "category": "Tactile & Physical Product Interactions", "title": "True-Scale Hand / Desk Comparison", "look": "Inside the studio plinth, a single `Scale` toggle places the real product cutout beside a clean architectural silhouette (a standard coffee mug or hand) with exact centimetre hairlines.", "b1": "Shopper opens GoMush\u00ae Reishi Extract on the plinth and taps `Scale`.", "b2": "A crisp 1 px architectural silhouette slides beside the cutout showing `28 cm` height in tabular figures.", "b3": "Uncertainty removed, shopper taps `Add to basket \u2014 \u00a332`.", "value": "Reduces size-related returns and removes the biggest online buying hesitation."}, {"id": 16, "catIdx": 2, "category": "Tactile & Physical Product Interactions", "title": "Material & Texture Macro Loupe", "look": "A circular precision-milled obsidian loupe glides smoothly over a product image on drag, magnifying stoneware glaze, fabric weave, or brushed metal at 2.2\u00d7.", "b1": "Shopper opens Organic Ashwagandha and activates the `Inspect glaze` loupe.", "b2": "Moving the circular brass-rimmed loupe across the pot reveals crisp tactile texture detail.", "b3": "Shopper releases the loupe and taps `Add to basket \u2014 \u00a318`.", "value": "Proves physical craftsmanship on mobile screens where small thumbnails flatten texture."}, {"id": 17, "catIdx": 2, "category": "Tactile & Physical Product Interactions", "title": "Before / After Routine Slider", "look": "A single vertical 1 px champagne-gold handle splits the studio plinth to compare two real states (e.g. dry tea leaves vs brewed infusion, unlit vs lit candle, compact vs mature plant).", "b1": "Plinth opens with the hairline gold handle centred over the product stage.", "b2": "Dragging the handle smoothly wipes between State A and State B with zero stutter.", "b3": "Shopper taps `Add to basket` directly beneath the comparison.", "value": "Visually demonstrates product value in 3 seconds without lengthy paragraphs."}, {"id": 18, "catIdx": 2, "category": "Tactile & Physical Product Interactions", "title": "Tap-to-Shuffle Studio Pick", "look": "Inside the bottom dock, a quiet `Surprise me` architectural button deals a fresh, unexpected product cutout onto the studio plinth with a crisp 280 ms cut.", "b1": "Shopper taps `Surprise me` in the bottom dock on a large catalogue.", "b2": "The plinth reveals a curated hidden-gem cutout (`Premium Shilajit Resin \u00b7 \u00a324`) with a 1-line craft note.", "b3": "Shopper taps `Next` or `Add to basket` cleanly.", "value": "Surfaces deep-catalogue SKUs that never get seen on page 4 of a collection."}, {"id": 19, "catIdx": 2, "category": "Tactile & Physical Product Interactions", "title": "Packaging Unbox Reveal", "look": "On gift-box or bundle cards, tapping the closed box cutout smoothly lifts the lid and fans out the 3 real individual product cutouts in a clean arc above the plinth.", "b1": "Shopper taps a Starter Gift Set card carrying a subtle `Unbox` badge.", "b2": "The lid rises cleanly (780 ms reveal) and three real cutouts fan out with individual names and prices.", "b3": "Shopper taps `Add complete set` or inspects an individual piece.", "value": "Shows exactly what is inside a bundle in one glance, lifting bundle conversion."}, {"id": 20, "catIdx": 2, "category": "Tactile & Physical Product Interactions", "title": "Sound-Sculpted Tactile Feedback (Muted by Default)", "look": "A minimal 44 px speaker icon in the dock corner (always off by default, `aria-pressed=\"false\"`) unlocks four ultra-quiet B&O-style acoustic clicks for seal peel, well lock-in, add-to-basket, and trail complete.", "b1": "Shopper opts into sound via the labelled dock icon.", "b2": "Cracking a vessel and locking a cutout into Well 1 plays crisp, low-volume tactile cues alongside visual feedback.", "b3": "One tap mutes cleanly again with zero background audio loops.", "value": "Adds unmistakable hardware-grade polish for shoppers who opt in while staying strictly silent by default."}, {"id": 21, "catIdx": 3, "category": "Product-First Micro-Games Right on the Storefront", "title": "20-Second Cutout Catcher Drawer", "look": "A frosted obsidian drawer rises cleanly over the bottom 70% of the storefront; real transparent cutouts glide smoothly downward at 60 fps while the shopper steers a slim gold collector bar.", "b1": "Shopper taps `Play 20s round` in the dock; frosted obsidian drawer slides up cleanly.", "b2": "Real GoMush\u00ae Lion's Mane, Organic Cacao, and Watering Can cutouts drop smoothly; catching each illuminates a crisp tabular counter (`3 / 5 caught`).", "b3": "Round finishes with a calm gold win bar showcasing the caught products with one-tap `Add to basket`.", "value": "High replayability without ever navigating away from the webshop."}, {"id": 22, "catIdx": 3, "category": "Product-First Micro-Games Right on the Storefront", "title": "Flavour / Note Matcher", "look": "Three tactile obsidian tiles (e.g. `Citrus`, `Cedar`, `Warm Spice`) sit above a studio plinth; picking two notes illuminates the exact matching shop product cutout.", "b1": "Drawer opens with 6 clean typographic note tiles and an empty illuminated plinth.", "b2": "Shopper taps two notes; hairline gold threads connect them and the matching real product cutout rises into focus.", "b3": "Shopper taps `Add to basket` directly from the match plinth.", "value": "Makes sensory categories (coffee, tea, candles, fragrance, skincare) immediately intuitive on screen."}, {"id": 23, "catIdx": 3, "category": "Product-First Micro-Games Right on the Storefront", "title": "Precision Stacker", "look": "A calm one-tap timing game where the shopper stacks 4 real shop cutouts (planters, tins, jars, boxes) neatly onto a brass plinth.", "b1": "First real stoneware planter rests solidly on the plinth while the second glides horizontally across.", "b2": "Shopper taps cleanly to drop each cutout with weighted damping until all 4 stand aligned.", "b3": "Completed stack unlocks the example free-delivery perk and lists the stacked items.", "value": "Satisfying physical interaction that keeps shoppers looking closely at real products."}, {"id": 24, "catIdx": 3, "category": "Product-First Micro-Games Right on the Storefront", "title": "Memory Pairs (Real SKUs)", "look": "Six matte-obsidian tiles with thin gold back-engravings flip cleanly on tap to reveal pairs of the shop's real product cutouts.", "b1": "Compact 3\u00d72 obsidian grid opens cleanly over the storefront.", "b2": "Shopper flips two matching GoMush\u00ae Reishi Extract tiles; the pair locks with a gold rim and reveals price and blurb.", "b3": "Clearing all 3 pairs displays a calm summary strip with one-tap add for any discovered item.", "value": "Teaches shoppers 3 to 6 core products in 15 seconds effortlessly."}, {"id": 25, "catIdx": 3, "category": "Product-First Micro-Games Right on the Storefront", "title": "Spot the New Arrival", "look": "Three real product cutouts stand side by side on a wide obsidian stage; shopper taps the one they think just launched this season.", "b1": "Three crisp cutouts stand illuminated with `Which piece launched this week?`.", "b2": "Shopper taps the new arrival; the other two dim softly while the winner steps forward with a `New Season` gold hairline.", "b3": "Shopper earns a trail stamp and sees `Add to basket` right below the launch piece.", "value": "Gives new product launches real interactive spotlight time instead of a static banner."}, {"id": 26, "catIdx": 3, "category": "Product-First Micro-Games Right on the Storefront", "title": "Ingredient / Material Catch", "look": "A hero product cutout sits at the top of the drawer while real ingredient or material tokens glide past; catching the 3 true components completes the recipe.", "b1": "Hero product (`Organic Matcha Green Tea`) sits framed at top; clean typographic chips glide below.", "b2": "Shopper taps `Peat-free`, `Perlite`, and `Bark` \u2014 each locks into a circular gold well beneath the product.", "b3": "Plinth confirms `3 of 3 matched` and unlocks the trail perk.", "value": "Educates customers on product quality and ingredients without boring copy blocks."}, {"id": 27, "catIdx": 3, "category": "Product-First Micro-Games Right on the Storefront", "title": "Build-the-Pour / Blend Meter", "look": "A single machined gold pressure dial (Porsche tachometer inspired); holding the 44 px button fills the arc cleanly into the target golden zone.", "b1": "Minimal circular obsidian dial opens with a marked champagne-gold sweet spot.", "b2": "Shopper presses and releases right inside the golden arc; the dial locks with crisp precision.", "b3": "Recommended hero cutout rises onto the plinth with the unlocked example perk.", "value": "Unmistakable Porsche/B&O instrument feel; takes 5 seconds and works for coffee, drinks, skincare, or garden care."}, {"id": 28, "catIdx": 3, "category": "Product-First Micro-Games Right on the Storefront", "title": "Silhouette Guess", "look": "A crisp backlit obsidian silhouette of a signature shop product stands on the illuminated cyclorama with three clean product-name pills below.", "b1": "Backlit silhouette of the GoMush\u00ae Reishi Extract appears with a soft gold rim glow.", "b2": "Shopper taps `GoMush\u00ae Reishi Extract`; studio key light floods the cutout into full photorealistic colour (780 ms reveal).", "b3": "Price and `Add to basket \u2014 \u00a332` appear cleanly below.", "value": "Builds visual brand memory around iconic product silhouettes."}, {"id": 29, "catIdx": 3, "category": "Product-First Micro-Games Right on the Storefront", "title": "Speed Trio Sort", "look": "Six real cutouts appear one by one above two architectural buckets (e.g. `Bright Room` vs `Low Light`, or `Everyday` vs `Gift`); shopper taps left or right.", "b1": "Organic Cacao cutout floats centred above two crisp hairline labels.", "b2": "Three quick taps glide each cutout smoothly into its matching category well.", "b3": "Drawer presents the shopper's sorted favourites with one-tap basket adds.", "value": "Helps shoppers understand where each product fits in their life in under 15 seconds."}, {"id": 30, "catIdx": 3, "category": "Product-First Micro-Games Right on the Storefront", "title": "One-Tap Precision Dial", "look": "A slow, weighted B&O brushed-aluminium rotary ring with one glowing champagne-gold notch; tapping when the indicator crosses the notch opens a mystery product plinth.", "b1": "Precision obsidian ring glides smoothly at a calm, readable pace (never a cheap carnival wheel).", "b2": "Shopper taps inside the gold zone; ring decelerates smoothly to a lock.", "b3": "Mystery featured cutout rises above the plinth with the unlocked example reward.", "value": "Replaces generic spin-the-wheel pop-ups with a luxury hardware instrument."}, {"id": 31, "catIdx": 4, "category": "Bundle, Trio & Basket-Building Quests", "title": "3-Slot Visual Trio Quest Dock", "look": "Three recessed circular obsidian wells in the bottom dock show miniature real cutouts locking in as the shopper collects a curated 3-piece set (e.g. Plant + Planter + Tool).", "b1": "Bottom dock shows 1 filled gold-rimmed well (Fig) and 2 quiet empty wells.", "b2": "Shopper taps Organic Ashwagandha and adds it; miniature stoneware cutout drops into Well 2 with a 280 ms spring lock.", "b3": "Dock updates cleanly to `Trio Quest \u00b7 2 of 3 \u00b7 1 left for free gift`.", "value": "Visual completion psychology lifts multi-item baskets naturally on any platform."}, {"id": 32, "catIdx": 4, "category": "Bundle, Trio & Basket-Building Quests", "title": "Liquid-Gold Free-Delivery Filament", "look": "A razor-thin 2 px champagne-gold progress filament runs along the bottom bezel of the dock, paired with a crisp tabular readout (`\u00a315 to free delivery`).", "b1": "Dock displays `\u00a340 to free gift` with the gold filament at 46%.", "b2": "Shopper adds Organic Cacao (\u00a314.99); the filament glides smoothly to 84% (`\u00a312 to free gift`).", "b3": "Crossing \u00a375 turns the full bezel warm gold: `Unlocked: free gift`.", "value": "Zero clutter, instant glanceability, proven average-order-value driver."}, {"id": 33, "catIdx": 4, "category": "Bundle, Trio & Basket-Building Quests", "title": "Gap-Filler Mini Carousel", "look": "When a shopper is within \u00a315 of free delivery or a gift, tapping the dock reveals a sleek 3-card shelf of real add-on cutouts priced specifically to bridge that exact gap.", "b1": "Dock reads `\u00a312 to free gift` with a subtle gold chevron.", "b2": "Shopper taps the dock; three real cutouts (`Organic Matcha Green Tea \u00a312`, `Organic Ashwagandha \u00a318`, `Premium Shilajit Resin \u00a324`) slide cleanly into view.", "b3": "One tap on `Add \u00a312` unlocks free delivery immediately.", "value": "Solves \"what cheap item can I add for free shipping?\" in two seconds."}, {"id": 34, "catIdx": 4, "category": "Bundle, Trio & Basket-Building Quests", "title": "Complete-the-Routine Builder", "look": "A horizontal 3-step studio rail (`Step 01 \u00b7 Plant`, `Step 02 \u00b7 Pot`, `Step 03 \u00b7 Care`) highlights which pieces are already in the basket and spotlights the missing cutout.", "b1": "Shopper opens the Routine Builder from the dock; Steps 01 and 02 glow softly with real cutouts.", "b2": "Step 03 highlights `GoMush\u00ae Reishi Extract \u00b7 \u00a332` with a crisp 1-line explanation of why it finishes the set.", "b3": "One tap completes the routine and unlocks the bundle perk.", "value": "Turns single-item buyers into full-routine customers across skincare, coffee, wellness, and homeware."}, {"id": 35, "catIdx": 4, "category": "Bundle, Trio & Basket-Building Quests", "title": "Build-Your-Own Gift Hamper", "look": "Shoppers select 1 gift box plus 3 real product cutouts; as each item is tapped, its cutout arranges neatly inside an illustrated obsidian-and-linen hamper preview.", "b1": "Empty linen-lined hamper tray sits cleanly above a row of real product cutouts.", "b2": "Three taps glide Fig, Planter, and Shears cleanly into the hamper frame with live tabular total (`\u00a377`).", "b3": "Single gold `Add hamper to basket` CTA adds all three items via the platform cart adapter.", "value": "High-margin gifting experience with zero custom theme development."}, {"id": 36, "catIdx": 4, "category": "Bundle, Trio & Basket-Building Quests", "title": "Taster Flight Picker", "look": "Four circular obsidian wells invite shoppers to pick any 4 trial-size cutouts (coffee blends, herbal teas, mini oils, chocolates) for a fixed taster price.", "b1": "Four clean circular wells sit above six trial-size cutouts.", "b2": "Shopper taps four flavours; each locks cleanly into a well (`4 of 4 selected`).", "b3": "Gold CTA activates: `Add 4-pack flight \u2014 \u00a319`.", "value": "Lowers first-order risk for new visitors while introducing them to 4 products at once."}, {"id": 37, "catIdx": 4, "category": "Bundle, Trio & Basket-Building Quests", "title": "Pairs-Well-With Halo", "look": "While viewing a hero product page, its ideal companion cutout peeks calmly inside the bottom dock (`Pairs with Organic Ashwagandha \u00b7 \u00a318`).", "b1": "Shopper scrolls the GoMush\u00ae Lion's Mane product page; bottom dock shows the stoneware planter miniature in Well 1.", "b2": "Tapping the dock lifts the planter cutout onto the studio plinth beside the fig with a 1-line pairing reason.", "b3": "Shopper taps `Add companion \u2014 \u00a318` without leaving the product page.", "value": "Effortless cross-selling that respects the host product page layout."}, {"id": 38, "catIdx": 4, "category": "Bundle, Trio & Basket-Building Quests", "title": "Size-Ladder Saving Nudge", "look": "On consumable products, a calm segmented switch (`250g` / `1kg`) scales the real product cutout smoothly and displays the exact per-100g saving in tabular figures.", "b1": "Plinth opens on the standard 250g pack (`\u00a312 \u00b7 \u00a34.80/100g`).", "b2": "Shopper taps `1kg`; the cutout scales smoothly upward and reveals `\u00a336 \u00b7 Save 25% per 100g`.", "b3": "Shopper taps `Add 1kg pack \u2014 \u00a336`.", "value": "Honest, transparent value framing that lifts order value on consumables."}, {"id": 39, "catIdx": 4, "category": "Bundle, Trio & Basket-Building Quests", "title": "Bestseller Upgrade Quest", "look": "Adding one hero product illuminates a subtle `Make it a Duo` plinth offering one curated upgrade companion to unlock complimentary delivery.", "b1": "Shopper adds GoMush\u00ae Lion's Mane (\u00a335) to basket.", "b2": "Dock gently presents `Add Organic Ashwagandha (\u00a318) to unlock free delivery` with the real cutout.", "b3": "One tap upgrades the order cleanly; no intrusive full-screen takeover.", "value": "Captures high-intent upsells at the exact moment of add-to-basket."}, {"id": 40, "catIdx": 4, "category": "Bundle, Trio & Basket-Building Quests", "title": "Threshold Mystery Gift Reveal", "look": "Once the basket reaches the shop's reward threshold, a sealed brushed-brass well in the dock unlocks and lifts the complimentary gift cutout onto the studio plinth.", "b1": "Basket hits \u00a375; bottom gold filament reaches 100% and the brass gift well illuminates.", "b2": "Shopper taps the well; the complimentary Mini Succulent cutout rises onto the plinth (`Unlocked \u00b7 Example gift`).", "b3": "Shopper taps `Continue to basket` feeling genuinely rewarded.", "value": "Turns a standard free-gift threshold into a memorable unboxing moment."}, {"id": 41, "catIdx": 5, "category": "Living & Talking Products", "title": "Tap-to-Wake Product Whisper", "look": "A tiny 8 px champagne-gold dot sits quietly near a featured product; tapping reveals a razor-clean 1-line whisper beside the elevated cutout (`Thrives in bright rooms \u2014 watered once a week`).", "b1": "Storefront card carries a single calm gold index dot.", "b2": "Tap lifts the product cutout slightly and unfurls a 1-sentence obsidian whisper ribbon with crisp typography.", "b3": "Shopper taps `Add to basket` or closes cleanly with zero clutter.", "value": "Delivers the single most persuasive product fact right on the collection grid."}, {"id": 42, "catIdx": 5, "category": "Living & Talking Products", "title": "2D-Rigged Talking Product Host", "look": "A lightweight, gently breathing 2D-rigged cutout of the shop's signature hero product greets visitors briefly in the corner drawer (text captions always on, voice muted by default).", "b1": "Shopper opens the dock; the brand's signature product cutout glides in with subtle breathing motion.", "b2": "Two crisp caption lines introduce today's 3-item seasonal discovery trail.", "b3": "Shopper taps `Start trail` and the host tucks neatly back into Well 1.", "value": "Gives the webshop unmistakable personality without expensive video shoots."}, {"id": 43, "catIdx": 5, "category": "Living & Talking Products", "title": "Maker's 10-Second Story Card", "look": "Inside the studio plinth, a quiet `Maker's note` tab reveals two concise sentences from the founder on how the piece was crafted, paired with the floating cutout.", "b1": "Shopper opens GoMush\u00ae Reishi Extract on the studio plinth.", "b2": "Tapping `Maker's note` fades smoothly (280 ms cut) into the craftsmanship note (`Balanced handle, hand-spun spout for precision indoor watering`).", "b3": "Shopper taps `Add to basket \u2014 \u00a332`.", "value": "Justifies premium pricing by surfacing real craft in 5 seconds."}, {"id": 44, "catIdx": 5, "category": "Living & Talking Products", "title": "Two-Product Conversation", "look": "On complementary pair cards, two real cutouts stand side by side on the plinth with a witty, understated 2-line exchange explaining how they work together.", "b1": "Shopper taps a `Better together` medallion on GoMush\u00ae Lion's Mane.", "b2": "Fig and Organic Ashwagandha cutouts step onto the stage together; two crisp typographic callouts explain the exact fit and drainage saucer.", "b3": "One gold CTA reads `Add both \u2014 \u00a353`.", "value": "Makes cross-selling genuinely charming and memorable."}, {"id": 45, "catIdx": 5, "category": "Living & Talking Products", "title": "Care & Usage Quick-Flip", "look": "A clean 3-step tabular strip (`01 Light`, `02 Water`, `03 Soil`) sits directly beneath the floating cutout on the plinth so shoppers never have to hunt through long descriptions.", "b1": "Shopper inspects Organic Cacao Powder on the plinth.", "b2": "Tapping `Care guide` reveals three crisp numbered lines with generous negative space.", "b3": "Confident they can care for it, shopper taps `Add to basket \u2014 \u00a314.99`.", "value": "Removes beginner anxiety on plants, skincare, coffee equipment, and tools."}, {"id": 46, "catIdx": 5, "category": "Living & Talking Products", "title": "Real Customer Quote Strip", "look": "A single verified, calm customer sentence framed cleanly between two hairline dividers directly beneath the product cutout (never a noisy 5-star badge wall).", "b1": "Plinth opens with the hero cutout illuminated above the title.", "b2": "A subtle typographic quote fades in cleanly (`\"Arrived immaculate \u2014 centrepiece of our hallway\"`).", "b3": "Shopper taps `Add to basket`.", "value": "Builds instant trust at the exact decision point."}, {"id": 47, "catIdx": 5, "category": "Living & Talking Products", "title": "Honest Materials / Ingredients Breakdown", "look": "Three crisp tabular columns under the cutout list the core materials or ingredients in plain English (strictly health-neutral, zero unverified claims).", "b1": "Shopper opens Organic Matcha Green Tea on the studio plinth.", "b2": "Three clean columns highlight `Peat-free coir`, `Perlite aeration`, and `Natural bark`.", "b3": "Shopper taps `Add to basket \u2014 \u00a312`.", "value": "Satisfies detail-oriented buyers instantly on mobile."}, {"id": 48, "catIdx": 5, "category": "Living & Talking Products", "title": "Seasonal Serving / Styling Idea", "look": "Tapping `Style it` or `Serve it` inside the plinth surfaces one crisp 15-second pairing or placement idea tailored to the current season.", "b1": "Shopper inspects Organic Ashwagandha on the plinth.", "b2": "Tapping `Styling note` highlights `Pair with a 17 cm nursery pot on pale oak or limestone`.", "b3": "Shopper adds the planter cleanly to their basket.", "value": "Helps shoppers picture the product in their own home immediately."}, {"id": 49, "catIdx": 5, "category": "Living & Talking Products", "title": "Origin Map Pin", "look": "A razor-thin monochrome vector line draws smoothly across a minimalist origin card showing where the stoneware, coffee beans, or botanicals come from.", "b1": "Shopper opens a single-origin or artisan product plinth.", "b2": "A hairline gold dot illuminates the origin region with a 1-line provenance note.", "b3": "Shopper returns to `Add to basket` with higher perceived value.", "value": "Signals authentic craftsmanship and supports premium price points."}, {"id": 50, "catIdx": 5, "category": "Living & Talking Products", "title": "Product Mood / Occasion Tag", "look": "A single quiet uppercase kicker (`GIFT READY`, `BEGINNER FRIENDLY`, `SMALL BATCH`) crowns the floating cutout with zero badge clutter.", "b1": "Shopper scrolls collection; subtle hairline kickers help scan key qualities instantly.", "b2": "Tapping opens the full plinth with the matching occasion note.", "b3": "Shopper adds directly to basket.", "value": "Speeds up product discovery for time-poor mobile shoppers."}, {"id": 51, "catIdx": 6, "category": "Two-Tap Interactive Finders & Matchers", "title": "2-Tap Room Light Matcher (Plants / Homeware)", "look": "A slim studio sheet asks two visual questions (`Bright window / Soft shade` + `Statement / Compact`) with clean hairline tiles; matching cutouts glide onto the plinth immediately.", "b1": "Shopper taps `Find your match` in the dock.", "b2": "Two quick taps (`Bright window` -> `Statement`) part the curtain and elevate GoMush\u00ae Lion's Mane (\u00a335) onto the illuminated studio plinth.", "b3": "One-tap `Add to basket \u2014 \u00a335` completes the journey in under 10 seconds.", "value": "Kills decision paralysis for first-time buyers on any webshop."}, {"id": 52, "catIdx": 6, "category": "Two-Tap Interactive Finders & Matchers", "title": "2-Tap Taste & Roast Wheel (Coffee / Tea / Food)", "look": "A machined circular B&O quadrant dial (`Smooth` / `Bold` \u00d7 `Everyday` / `Special`) rotates cleanly to highlight the exact roast or blend cutout.", "b1": "Circular obsidian quadrant opens cleanly over the storefront.", "b2": "Shopper taps `Smooth + Special`; the brass indicator glides to the quadrant and lifts the matching pack cutout.", "b3": "Price, tasting notes, and `Add to basket` appear cleanly beneath.", "value": "Turns complex tasting notes into an effortless 5-second pick."}, {"id": 53, "catIdx": 6, "category": "Two-Tap Interactive Finders & Matchers", "title": "Gift-Finder Concierge", "look": "Two calm rows (`For a host / For a friend / For a collector` + `Under \u00a325 / Under \u00a350 / Statement`) curate 3 real giftable cutouts instantly.", "b1": "Shopper opens `Gift Concierge` from the bottom dock.", "b2": "Tapping `For a host` + `Under \u00a350` presents GoMush\u00ae Reishi Extract (\u00a332) and Organic Ashwagandha (\u00a318) side by side.", "b3": "Shopper taps `Add gift \u2014 \u00a332` cleanly.", "value": "Captures high-value gift buyers who otherwise leave unsure what to pick."}, {"id": 54, "catIdx": 6, "category": "Two-Tap Interactive Finders & Matchers", "title": "Skin / Hair Routine Selector", "look": "Two health-neutral preference taps (`Lightweight / Rich` + `Morning / Evening`) assemble a clean 2-product duo cutout on the plinth.", "b1": "Routine sheet opens with generous negative space and crisp labels.", "b2": "Two taps pair two real bottle cutouts side by side with a 1-line usage order.", "b3": "Single gold bar offers `Add duo to basket`.", "value": "Lifts multi-item routine orders without making medical claims."}, {"id": 55, "catIdx": 6, "category": "Two-Tap Interactive Finders & Matchers", "title": "Pet Size & Age Matcher", "look": "Clean architectural silhouettes (`Small / Medium / Large` + `Puppy / Adult / Senior`) surface safe, matched treat or accessory cutouts (strictly device-only, zero personal data).", "b1": "Shopper taps `Match your dog` in the dock.", "b2": "Selecting `Medium` + `Adult` lifts two tailored product cutouts onto the plinth.", "b3": "Shopper adds directly to basket with one tap.", "value": "Makes pet shops feel bespoke and trustworthy immediately."}, {"id": 56, "catIdx": 6, "category": "Two-Tap Interactive Finders & Matchers", "title": "Occasion Pairing Finder", "look": "Three editorial occasion cards (`Dinner party`, `Quiet Sunday`, `Travel`) each open a curated 3-cutout pairing shelf from live in-stock items.", "b1": "Shopper taps `Quiet Sunday` inside the dock drawer.", "b2": "Three complementary cutouts slide smoothly onto the obsidian stage with combined price.", "b3": "Shopper adds one item or the complete trio in one tap.", "value": "Sells the lifestyle moment rather than isolated SKUs."}, {"id": 57, "catIdx": 6, "category": "Two-Tap Interactive Finders & Matchers", "title": "Budget-to-Best-Fit Slider", "look": "A tactile champagne-gold hairline slider from \u00a315 to \u00a3100 smoothly swaps the floating hero cutout in real time as the shopper slides their thumb.", "b1": "Slider starts at \u00a320 showing Organic Ashwagandha (\u00a318).", "b2": "Dragging smoothly to \u00a335 cross-fades cleanly into GoMush\u00ae Lion's Mane (\u00a335) on the illuminated plinth.", "b3": "Shopper taps `Add to basket \u2014 \u00a335`.", "value": "Tactile, fun, and immediately matches every shopper's budget."}, {"id": 58, "catIdx": 6, "category": "Two-Tap Interactive Finders & Matchers", "title": "Comparison Plinth (Side-by-Side Duo)", "look": "Standing two real product cutouts side by side on a wide obsidian stage with 3 clean tabular comparison rows (`Size`, `Best for`, `Price`).", "b1": "Shopper taps `Compare` on GoMush\u00ae Lion's Mane and Organic Cacao Powder.", "b2": "Both transparent cutouts stand side by side with aligned tabular specs and zero scrolling.", "b3": "Shopper taps `Choose Organic Cacao \u2014 \u00a314.99` directly below their winner.", "value": "Resolves \"which of these two should I buy?\" right on the collection page."}, {"id": 59, "catIdx": 6, "category": "Two-Tap Interactive Finders & Matchers", "title": "Beginner vs Enthusiast Toggle", "look": "A single precision segmented toggle in the dock (`Easy start` / `Collector`) highlights matching product cards across the storefront with a subtle gold halo.", "b1": "Storefront shows all products normally; shopper taps `Easy start` in the dock.", "b2": "Organic Cacao and Organic Ashwagandha gain a crisp champagne-gold rim while complex items step back softly.", "b3": "Shopper taps the highlighted Organic Cacao and adds it to basket.", "value": "Welcomes beginners without alienating expert buyers."}, {"id": 60, "catIdx": 6, "category": "Two-Tap Interactive Finders & Matchers", "title": "Suitability Halo Chips (Device-Only)", "look": "Compact, non-intrusive filter chips (`Peat-free`, `Gift-ready`, `Handmade`) cast a subtle gold halo around matching product cards already on the page without reloading.", "b1": "Shopper taps `Gift-ready` inside the slim dock bar.", "b2": "Three qualifying cards on the live page illuminate with a refined 1 px gold border.", "b3": "Shopper taps a lit card to open the studio plinth and add to basket.", "value": "Instant visual filtering on any storefront platform with zero page reload."}, {"id": 61, "catIdx": 7, "category": "Come-Back, Calendar & Drop Mechanics", "title": "24-Door December Advent Dock", "look": "Tapping the bottom dock opens an architectural 24-door obsidian calendar grid; past doors show quiet ticks, future doors sit locked in matte charcoal, and today's door glows with a thin champagne-gold frame.", "b1": "Dock displays `Door 19 is open`; shopper taps to open the frosted calendar sheet.", "b2": "Tapping Door 19 swings the hairline panel open to reveal today's featured GoMush\u00ae Reishi Extract cutout and example festive perk.", "b3": "Shopper taps `Add to basket \u2014 \u00a332` and sees Door 20 marked `Opens tomorrow`.", "value": "Drives daily repeat traffic throughout December without paid ads."}, {"id": 62, "catIdx": 7, "category": "Come-Back, Calendar & Drop Mechanics", "title": "7-Day New-Launch Countdown Vault", "look": "A sleek 7-notch brass rail counts down to a new product launch; each day reveals one sharp close-up texture clue until Day 7 lifts the complete transparent cutout.", "b1": "Dock reads `Day 5 of 7 \u00b7 New edition clue`.", "b2": "Tapping opens a moody studio plinth showing today's zoomed-in copper spout clue alongside a 1-line craft hint.", "b3": "Shopper taps `Preview collection` cleanly.", "value": "Builds real anticipation for new drops directly on the storefront."}, {"id": 63, "catIdx": 7, "category": "Come-Back, Calendar & Drop Mechanics", "title": "24-Hour Quiet-Day Flash Vault", "look": "On a quiet mid-week day, the shop owner toggles a 24-hour matte-obsidian vault in the dock featuring one curated slow-mover or seasonal duo.", "b1": "Dock displays a quiet gold emblem: `24h Vault \u00b7 Open today`.", "b2": "Tapping lifts the curated duo cutout onto the lit plinth with a calm tabular time-remaining note (`Ends tonight`).", "b3": "Shopper adds the vault edition cleanly in one tap.", "value": "Smooths out quiet mid-week revenue dips with zero loud sale banners."}, {"id": 64, "catIdx": 7, "category": "Come-Back, Calendar & Drop Mechanics", "title": "3-Visit Stamp Card (Device-Only)", "look": "Three precision-milled circular brass wells in the dock stamp automatically across 3 separate days the visitor returns \u2014 zero login, zero email required.", "b1": "Returning visitor lands on the shop; Well 2 illuminates smoothly (`Visit 2 of 3`).", "b2": "Tapping shows a quiet welcome-back plinth highlighting a fresh arrival cutout.", "b3": "Readout notes `1 more visit unlocks complimentary delivery`.", "value": "Rewards organic repeat browsing without GDPR friction."}, {"id": 65, "catIdx": 7, "category": "Come-Back, Calendar & Drop Mechanics", "title": "Weekend Ritual Challenge", "look": "Every Saturday morning, the dock quietly refreshes with a 3-item weekend discovery trail tailored to the shop's current featured collection.", "b1": "Storefront greets Saturday visitors with `Weekend Trail \u00b7 0 of 3`.", "b2": "Tapping the first sculptural vessel lifts a seasonal cutout onto the studio plinth.", "b3": "Well 1 locks in cleanly with the miniature cutout.", "value": "Creates a predictable weekly rhythm for loyal fans to check the site."}, {"id": 66, "catIdx": 7, "category": "Come-Back, Calendar & Drop Mechanics", "title": "Post-Order Come-Back Stamp (Thank-You Layer)", "look": "On the post-purchase confirmation surface (never blocking checkout), a calm obsidian card marks `Order Stamp 1 of 3` and previews next month's seasonal trail.", "b1": "Confirmation page displays a quiet Play Brand stamp card below the order summary.", "b2": "Stamp 1 illuminates in champagne gold with a preview silhouette of next season's drop.", "b3": "Shopper sees a clean bookmarkable link to return next month.", "value": "Plants the seed for the second order at peak post-purchase delight."}, {"id": 67, "catIdx": 7, "category": "Come-Back, Calendar & Drop Mechanics", "title": "Seasonal Auto-Rotation Engine", "look": "One single `<script>` tag rotates seamlessly across Valentine's, Easter, Summer, Back to School, Black Friday, and Christmas by date with zero manual theme edits.", "b1": "Storefront displays Easter brass eggs (`Spring Trail`).", "b2": "Clean timeline cut shows the exact same storefront automatically wearing Summer Sun Seals, Black Friday Vault Keys, and Christmas Glass Baubles.", "b3": "Same one-line snippet shown cleanly underneath: zero maintenance all year.", "value": "Cuts owner effort to near zero \u2014 the core promise of the 12-month system."}, {"id": 68, "catIdx": 7, "category": "Come-Back, Calendar & Drop Mechanics", "title": "Run-Out Reorder Reminder (Device-Only)", "look": "On consumable product pages (coffee, tea, potting mix, skincare), a quiet `Remind me in 30 days` device-local toggle sets a gentle calendar export or dock reminder on their next visit.", "b1": "Shopper inspects Organic Matcha Green Tea on the studio plinth.", "b2": "Tapping `30-day top-up` offers a clean `.ics` calendar reminder file with zero email capture.", "b3": "Confirmation line reads `Saved to your calendar`.", "value": "Captures repeat consumable orders cleanly while storing zero personal data."}, {"id": 69, "catIdx": 7, "category": "Come-Back, Calendar & Drop Mechanics", "title": "Birthday-Month Treat (Month Only, Device-Only)", "look": "Shopper taps their birth month once on a minimal 12-month obsidian grid (stored only in their browser); when that month arrives, the dock greets them with a birthday product spotlight.", "b1": "Shopper opens the dock and taps `December` on the clean month selector.", "b2": "Dock immediately illuminates `Birthday Month \u00b7 Pick a treat` and lifts a featured giftable cutout.", "b3": "Shopper taps `Add to basket` cleanly.", "value": "Personal warmth with zero PII collection."}, {"id": 70, "catIdx": 7, "category": "Come-Back, Calendar & Drop Mechanics", "title": "Early-Access Keyhole", "look": "Finishing a seasonal trail awards a clean, device-local brass keyhole badge in the dock that previews upcoming limited batches 24 hours early.", "b1": "Trail completes (`3 of 3`); brass keyhole emblem locks into the dock.", "b2": "Tapping opens a private preview plinth of the upcoming small-batch stoneware edition.", "b3": "Shopper explores the preview with zero gatekeeping forms.", "value": "Rewards engaged visitors with status and exclusivity rather than margin-eroding discounts."}, {"id": 71, "catIdx": 8, "category": "Collection Exploration & Guided Trails", "title": "Hidden Slow-Mover Spotlight", "look": "Owners quietly assign a sculptural vessel to high-margin or slow-moving SKUs; shoppers discover them as curated hidden finds rather than discounted clearance items.", "b1": "Brushed-brass vessel sits naturally on Premium Shilajit Resin (\u00a324) partway down the collection.", "b2": "Tap lifts the shears onto the studio plinth with `Hidden Gem \u00b7 Oak handle, carbon steel`.", "b3": "Shopper adds to basket at full margin \u2014 zero markdown required.", "value": "Moves slow inventory at full price instead of slashing margins."}, {"id": 72, "catIdx": 8, "category": "Collection Exploration & Guided Trails", "title": "Collection Discovery Tour", "look": "A subtle 3-stop compass in the dock (`Plants -> Planters -> Tools`) ticks each stop cleanly as the shopper browses across collections.", "b1": "Dock shows `Stop 1 of 3 \u00b7 Plants` complete, pointing calmly to `Planters`.", "b2": "Shopper taps `Planters` in the dock to jump directly to the collection; Stop 2 lights up gold.", "b3": "Completing Stop 3 unlocks the example free-delivery perk.", "value": "Introduces single-category visitors to the rest of the shop's range."}, {"id": 73, "catIdx": 8, "category": "Collection Exploration & Guided Trails", "title": "New-Arrivals Breadcrumb", "look": "Newly launched SKUs carry a whisper-thin champagne dot and `New` hairline kicker; tapping lifts them onto the plinth with a launch note.", "b1": "Storefront grid highlights two new arrivals with refined brass dots.", "b2": "Tapping reveals the cutout with `New Season \u00b7 Limited first run`.", "b3": "Shopper taps `Add to basket` directly from the plinth.", "value": "Makes new drops stand out immediately without redesigning product cards."}, {"id": 74, "catIdx": 8, "category": "Collection Exploration & Guided Trails", "title": "Bestsellers Hall of Fame Drawer", "look": "One tap on the dock opens a horizontal studio plinth carousel of the shop's top 5 transparent cutouts, each cleanly lit with price and one-tap add.", "b1": "Shopper taps `Top 5` inside the dock on a busy homepage.", "b2": "Smooth horizontal snap glides through GoMush\u00ae Lion's Mane, Organic Cacao, Copper Can, and Planter cutouts.", "b3": "One tap adds Organic Cacao (\u00a314.99) straight to basket.", "value": "Gives indecisive visitors an immediate shortcut to proven bestsellers."}, {"id": 75, "catIdx": 8, "category": "Collection Exploration & Guided Trails", "title": "Infinite-Scroll Quick View", "look": "On long collection pages that load products dynamically as shoppers scroll, the MutationObserver attaches sculptural vessels smoothly to newly revealed cards with zero jank.", "b1": "Shopper scrolls smoothly past row 4 as new products appear.", "b2": "A brass vessel fades in cleanly (280 ms cut) on a newly loaded product card; shopper taps to inspect its cutout.", "b3": "Shopper adds to basket without losing their scroll position.", "value": "Keeps long catalogues alive from top to bottom on modern storefronts."}, {"id": 76, "catIdx": 8, "category": "Collection Exploration & Guided Trails", "title": "Cross-Category Bridge", "look": "After a shopper browses one category (e.g. Plants) for 20 seconds, the dock quietly suggests one complementary piece from another category (`Need a planter to match?`).", "b1": "Shopper browses organic superfoods; dock softly surfaces a miniature Organic Ashwagandha in Well 3.", "b2": "Tap lifts the planter cutout onto the plinth with size-fit guidance.", "b3": "Shopper adds the matching planter cleanly.", "value": "Bridges isolated product categories into higher-value orders."}, {"id": 77, "catIdx": 8, "category": "Collection Exploration & Guided Trails", "title": "\"Most Collected Today\" Tag", "look": "Uses aggregate, non-personal daily discovery counts (when enabled) to display a quiet editorial kicker (`Most explored today`) on the plinth.", "b1": "Shopper opens Organic Cacao Powder from a seasonal vessel.", "b2": "Tracked gold kicker reads `MOST EXPLORED TODAY \u00b7 01 / 03` above the floating cutout.", "b3": "Subtle social proof encourages a confident `Add to basket`.", "value": "Honest aggregate momentum with zero fake urgency or invented numbers."}, {"id": 78, "catIdx": 8, "category": "Collection Exploration & Guided Trails", "title": "Empty-Search Rescue", "look": "When a shopper's storefront search returns zero results, the dock gently expands a calm 3-cutout `Popular right now` shelf so they never hit a dead end.", "b1": "Search page shows \"No results found\"; Play Brand dock softly rises with `Try one of our favourites`.", "b2": "Three real bestseller cutouts appear with crisp prices and 1-line blurbs.", "b3": "Shopper taps GoMush\u00ae Lion's Mane and stays on the site.", "value": "Recovers high-intent visitors who misspelled or searched a missing term."}, {"id": 79, "catIdx": 8, "category": "Collection Exploration & Guided Trails", "title": "404 Page Mini-Hunt", "look": "On out-of-stock or discontinued 404 URLs, a single sculptural brass egg sits calmly on the page (`This piece has moved on \u2014 crack to find its closest match`).", "b1": "Shopper lands on a 404 page; one lit brass vessel rests cleanly in the centre.", "b2": "Tap cracks the vessel and lifts a real in-stock bestseller cutout onto the studio plinth.", "b3": "Shopper clicks through or adds directly to basket.", "value": "Turns dead links from old social posts or emails into live product discoveries."}, {"id": 80, "catIdx": 8, "category": "Collection Exploration & Guided Trails", "title": "Story-to-Shop Bridge", "look": "On blog posts, care guides, or recipes, every mentioned product automatically appears as a miniature cutout well in the bottom dock for instant one-tap adding.", "b1": "Shopper reads \"How to repot a Organic Cacao\"; bottom dock holds Organic Cacao, Potting Mix, and Planter wells.", "b2": "Tapping the dock fans out all three cutouts with a single `Add all 3 essentials` gold button.", "b3": "Reader turns directly into a buyer without leaving the article.", "value": "Turns content marketing and SEO articles into direct revenue channels."}, {"id": 81, "catIdx": 9, "category": "Social, Gifting & Shareable Product Moments", "title": "Send-a-Hint Digital Gift Card", "look": "Inside any product plinth, a quiet `Drop a hint` button creates an anonymous, clean share link showing the floating product cutout on a bespoke obsidian card (`Someone thought you might like this`).", "b1": "Shopper inspects GoMush\u00ae Reishi Extract on the plinth and taps `Drop a hint`.", "b2": "A minimal obsidian preview card appears with the cutout and native share / copy link button.", "b3": "Link copies cleanly in one tap with zero login or email form.", "value": "Brings high-intent gift buyers straight back to the exact product."}, {"id": 82, "catIdx": 9, "category": "Social, Gifting & Shareable Product Moments", "title": "Wrapped Gift Teaser Link", "look": "After buying a gift, the buyer can share a Play Brand teaser link where the recipient cracks open a sculptural brass vessel to preview what is on its way.", "b1": "Recipient opens the link on their phone; one illuminated brass vessel rests on an obsidian stage.", "b2": "Tapping splits the vessel cleanly and lifts the real Organic Ashwagandha cutout into studio light (`On its way to you`).", "b3": "Recipient sees a subtle link to explore the shop themselves.", "value": "Creates an unforgettable luxury unboxing moment even before the parcel arrives."}, {"id": 83, "catIdx": 9, "category": "Social, Gifting & Shareable Product Moments", "title": "Anonymous Beat-My-Score Card", "look": "After a 20-second Product Catcher round, a crisp shareable link carries only the score and shop URL (`Caught 14 in 20s at Nature's Root \u2014 can you beat it?`).", "b1": "Micro-game finishes with a calm obsidian score card and `Challenge a friend` button.", "b2": "Tapping opens native mobile share with a clean link and zero personal data attached.", "b3": "Friend opens the link straight into the shop's interactive experience.", "value": "Organic, privacy-safe viral loop directly into the shop's product catalogue."}, {"id": 84, "catIdx": 9, "category": "Social, Gifting & Shareable Product Moments", "title": "Shopper Wish-List Vault (Device-Only)", "look": "A minimal hairline bookmark icon inside the plinth saves favourite cutouts into a private, browser-local shelf inside the dock \u2014 zero account creation required.", "b1": "Shopper taps `Save` on GoMush\u00ae Lion's Mane and GoMush\u00ae Reishi Extract.", "b2": "Opening `Saved` in the dock displays both transparent cutouts neatly side by side with prices.", "b3": "One tap moves a saved favourite straight into the basket on their next visit.", "value": "Removes the \"create an account to save favourites\" barrier on mobile."}, {"id": 85, "catIdx": 9, "category": "Social, Gifting & Shareable Product Moments", "title": "Price-Drop Halo on Saved Favourites", "look": "When a shopper returns and a product in their device-local Wish-List Vault has dropped in price on the live page, its dock well glows subtly with the new price.", "b1": "Returning visitor opens the shop; their Saved well pulses gently once in champagne gold.", "b2": "Tapping lifts the Organic Ashwagandha cutout showing `Now \u00a315 (was \u00a318)`.", "b3": "Shopper adds immediately with one tap.", "value": "Converts saved intent into orders without sending spam emails."}, {"id": 86, "catIdx": 9, "category": "Social, Gifting & Shareable Product Moments", "title": "Group Gift Split Preview", "look": "Lets friends assemble a 3-cutout gift bundle on the plinth and copy a clean visual summary link showing the per-person split (`3 items \u00b7 \u00a325 each for 3 friends`).", "b1": "Shopper selects 3 cutouts in the hamper dock (`Total \u00a375`).", "b2": "Tapping `Split with friends` shows a clean tabular breakdown (`3 people \u00b7 \u00a325 each`) and share link.", "b3": "Link copies cleanly for WhatsApp or iMessage.", "value": "Unlocks higher-ticket gift orders that individuals hesitate to buy alone."}, {"id": 87, "catIdx": 9, "category": "Social, Gifting & Shareable Product Moments", "title": "Local Cause / Shelter Meter", "look": "A restrained obsidian bar in the dock shows real, owner-verified community impact (e.g. `Every completed trail adds \u00a31 to Oakwood Rescue \u2014 \u00a3142 raised this month`).", "b1": "Shopper completes the 3-item trail on the storefront.", "b2": "Calm impact card illuminates showing the local cause story and real transparent count.", "b3": "Shopper continues shopping with genuine brand affinity.", "value": "Deepens emotional loyalty with honest, verifiable community impact."}, {"id": 88, "catIdx": 9, "category": "Social, Gifting & Shareable Product Moments", "title": "Creator Curated World Embed", "look": "When a shopper arrives via a creator's tracked link, the bottom dock shifts cleanly to `Curated by [Creator]` with their 3 favourite cutouts already loaded in the circular wells.", "b1": "Shopper clicks a creator link; dock greets them with `Curated by Hannah \u00b7 3 picks`.", "b2": "Tapping Well 1 lifts Hannah's top product cutout onto the plinth with her 1-line note.", "b3": "Shopper taps `Add to basket` cleanly on the shop's own site.", "value": "Bridges Part 2 (Creator Worlds) directly into the live storefront."}, {"id": 89, "catIdx": 9, "category": "Social, Gifting & Shareable Product Moments", "title": "Staff Pick Weekly Rotation", "look": "One featured product each week carries a quiet `Team Pick` brass seal; tapping reveals a 1-sentence note from a named store specialist alongside the floating cutout.", "b1": "Storefront highlights one card with a subtle `Team Pick` medallion.", "b2": "Tap lifts Premium Shilajit Resin onto the plinth with `\"My go-to tool in the greenhouse \u2014 crisp cut every time.\"`.", "b3": "Shopper taps `Add to basket \u2014 \u00a324`.", "value": "Brings human warmth and boutique retail expertise online."}, {"id": 90, "catIdx": 9, "category": "Social, Gifting & Shareable Product Moments", "title": "Parcel Insert QR -> On-Site Bonus", "look": "Scanning a printed QR card inside a delivered parcel lands the customer directly on the shop's live site with a private brass welcome-back vessel ready to crack open.", "b1": "Customer scans parcel card; storefront loads with a single lit `Welcome back` brass vessel.", "b2": "Tapping reveals a recommended companion cutout paired with what they bought (`Pairs with your Fig`).", "b3": "One tap adds the companion item cleanly.", "value": "Turns offline unboxing into an immediate second-order loop."}, {"id": 91, "catIdx": 10, "category": "Smart Merchant & Universal Platform Magic", "title": "Calm Exit-Rescue Frosted Sheet", "look": "When a desktop visitor moves to close the tab (never on cart, checkout, or account pages), a restrained frosted obsidian bottom sheet glides up offering a 15-second cutout discovery instead of a shouting discount popup.", "b1": "Cursor drifts toward browser chrome; calm frosted bottom sheet rises smoothly (280 ms cut).", "b2": "Sheet presents one illuminated brass vessel (`Before you go \u2014 crack for a spring find`); tapping reveals Organic Cacao Powder (\u00a314.99).", "b3": "Shopper either adds cleanly or dismisses with one tap (`\u00d7`) for the rest of the session.", "value": "Recovers abandoning visitors while protecting luxury brand perception."}, {"id": 92, "catIdx": 10, "category": "Smart Merchant & Universal Platform Magic", "title": "Universal Cart Adapter (`Shopify` + `WooCommerce` + `Generic`)", "look": "Identical luxury UX on every platform: direct AJAX `/cart/add.js` on Shopify, `/?wc-ajax=add_to_cart` on WooCommerce, and seamless product-page jump on Squarespace, Wix, Magento, and custom sites.", "b1": "Showcase switches live from Shopify to WooCommerce to Custom Site on the exact same `<script>` tag.", "b2": "Tapping `Add to basket` triggers the native platform adapter cleanly with live basket update.", "b3": "One-line embed snippet updates cleanly for copy-paste install.", "value": "Opens the entire UK and European webshop market beyond Shopify."}, {"id": 93, "catIdx": 10, "category": "Smart Merchant & Universal Platform Magic", "title": "Auto-Palette & Font Inheritance", "look": "Reads the host webshop's primary accent colour, contrast ratio, and typography automatically so Play Brand's obsidian-and-gold layer harmonises effortlessly with every store.", "b1": "Same embed renders on a botanical green nursery, a warm terracotta ceramics shop, and a dark espresso roaster.", "b2": "Accent rings and contrast-checked ink adapt automatically with zero CSS edits.", "b3": "Every shop looks custom-commissioned.", "value": "Eliminates the \"pasted-on third-party widget\" look completely."}, {"id": 94, "catIdx": 10, "category": "Smart Merchant & Universal Platform Magic", "title": "Zero-Theme-Edit Kill Switch", "look": "One single toggle in the owner's Shop HQ switches the live embed off cleanly across every page with zero leftover DOM nodes, zero layout shift, and zero theme edits.", "b1": "Live storefront shows vessels and the Trio dock active.", "b2": "Owner flips the single `Live layer` switch off; all Shadow DOM nodes unmount smoothly in 220 ms.", "b3": "Storefront is 100% back to its original state.", "value": "Removes the #1 technical fear of every shop owner (\"what if it breaks my site?\")."}, {"id": 95, "catIdx": 10, "category": "Smart Merchant & Universal Platform Magic", "title": "SPA & Headless Route Survival", "look": "Hooks `pushState`, `replaceState`, and `popstate` cleanly so React, Next.js, Hydrogen, and Vue headless storefronts keep the Trio dock alive across route transitions without flickering or duplicating.", "b1": "Shopper navigates inside a headless React storefront from Home to Collection.", "b2": "Dock stays rock-steady at the bottom while vessels re-anchor cleanly onto the new product cards.", "b3": "Navigating to `/checkout` automatically hides every Play Brand element instantly.", "value": "Works reliably on high-ticket modern headless commerce stacks."}, {"id": 96, "catIdx": 10, "category": "Smart Merchant & Universal Platform Magic", "title": "Strict CSP Fail-Closed Guard", "look": "If a shop runs a strict Content Security Policy or blocks third-party requests, the embed fails silently and removes all own nodes with zero console errors or broken boxes.", "b1": "Strict-CSP storefront loads with blocked remote config.", "b2": "Embed detects the block immediately and cleans up its host node with zero console noise.", "b3": "Host storefront renders 100% untouched.", "value": "Enterprise-grade reliability for larger 2M\u201310M GBP webshops."}, {"id": 97, "catIdx": 10, "category": "Smart Merchant & Universal Platform Magic", "title": "Selector Auto-Healing", "look": "Tries platform-specific product card selectors first, skips elements inside `<form>`, and falls back cleanly to safe viewport edge anchors if a shop redesigns its theme overnight.", "b1": "Storefront switches theme class names dynamically.", "b2": "Embed auto-detects the new card structure (or places clean edge anchors) with zero overlapping text.", "b3": "Vessels remain 100% tappable at 44\u00d744 px.", "value": "Prevents silent breakages when agencies tweak store themes."}, {"id": 98, "catIdx": 10, "category": "Smart Merchant & Universal Platform Magic", "title": "Multi-Currency Live Formatting", "look": "Reads the shop's active market currency (`\u00a3`, `\u20ac`, `$`, `kr`) and formats prices and free-delivery thresholds cleanly in tabular figures.", "b1": "Dock displays `\u00a340 to free gift` for a UK shopper.", "b2": "Switching market to EU or Denmark cleanly updates all plinth prices and dock filaments (`\u20ac45 to free gift` / `320 kr to free gift`).", "b3": "Zero currency mismatch between the shop and Play Brand.", "value": "Ready for UK, Danish, European, and international multi-market shops."}, {"id": 99, "catIdx": 10, "category": "Smart Merchant & Universal Platform Magic", "title": "Stock-Aware Vessel Placement", "look": "Never places a seasonal vessel on an out-of-stock card; automatically shifts the discovery spotlight to in-stock, high-margin alternatives.", "b1": "Card 1 is marked `Sold out`; vessel skips it automatically and rests on Card 2 (`In stock`).", "b2": "Tapping reveals an available cutout ready to purchase right now.", "b3": "Shopper adds cleanly without hitting an out-of-stock dead end.", "value": "Protects customer trust and keeps every discovery directly buyable."}, {"id": 100, "catIdx": 10, "category": "Smart Merchant & Universal Platform Magic", "title": "Live Merchant Preview Generator", "look": "Paste any prospect's public webshop URL to see their real logo, colours, and transparent product cutouts come alive inside this exact Shadow DOM living-storefront showcase in under 60 seconds.", "b1": "Operator pastes a public webshop URL; preview badge clearly reads `Preview \u00b7 Not affiliated`.", "b2": "Shop's own products load into the 390\u00d7780 living storefront with sculptural brass vessels and Trio dock.", "b3": "Prospect taps their own product egg on their phone and feels the 5-second jaw-drop live.", "value": "The ultimate closing engine for selling the 3,999 GBP and 40,000 GBP Play Brand systems."}];
-const PRODS = [{"id": "cacao", "name": "Organic Cacao Powder", "price": 6.99, "priceStr": "\u00a36.99", "img": "./assets/nr/organic-cacao-powder.webp"}, {"id": "lionsmane", "name": "GoMush\u00ae Lion's Mane", "price": 44.0, "priceStr": "\u00a344.00", "img": "./assets/nr/gomush-lions-mane-mushroom-extract-powder.webp"}, {"id": "matcha", "name": "Organic Matcha", "price": 14.99, "priceStr": "\u00a314.99", "img": "./assets/nr/organic-matcha-green-tea-powder.webp"}, {"id": "ashwa", "name": "Organic Ashwagandha", "price": 9.99, "priceStr": "\u00a39.99", "img": "./assets/nr/organic-ashwagandha-powder.webp"}, {"id": "reishi", "name": "GoMush\u00ae Reishi", "price": 44.0, "priceStr": "\u00a344.00", "img": "./assets/nr/gomush-reishi-mushroom-extract-powder.webp"}, {"id": "shilajit", "name": "Premium Shilajit Resin", "price": 29.99, "priceStr": "\u00a329.99", "img": "./assets/nr/premium-shilajit-resin.webp"}, {"id": "nibs", "name": "Organic Cacao Nibs", "price": 10.99, "priceStr": "\u00a310.99", "img": "./assets/nr/organic-cacao-nibs.webp"}, {"id": "tulsi", "name": "Organic Tulsi", "price": 10.49, "priceStr": "\u00a310.49", "img": "./assets/nr/organic-tulsi-powder.webp"}, {"id": "cordyceps", "name": "GoMush\u00ae Cordyceps", "price": 44.0, "priceStr": "\u00a344.00", "img": "./assets/nr/gomush-cordyceps-mushroom-extract-powder.webp"}, {"id": "turmeric", "name": "Organic Turmeric", "price": 7.99, "priceStr": "\u00a37.99", "img": "./assets/nr/organic-turmeric-powder.webp"}, {"id": "spirulina", "name": "Organic Spirulina", "price": 11.99, "priceStr": "\u00a311.99", "img": "./assets/nr/organic-spirulina-powder.webp"}, {"id": "acai", "name": "Organic Acai", "price": 16.99, "priceStr": "\u00a316.99", "img": "./assets/nr/organic-acai-powder.webp"}, {"id": "maca", "name": "Organic Maca", "price": 9.49, "priceStr": "\u00a39.49", "img": "./assets/nr/organic-maca-powder.webp"}, {"id": "goji", "name": "Organic Goji Berries", "price": 11.49, "priceStr": "\u00a311.49", "img": "./assets/nr/organic-goji-berries.webp"}];
-const CATS = [[0, "All 100"], [1, "01 Seasonal"], [2, "02 Unwrap"], [3, "03 Micro-Games"], [4, "04 Quests"], [5, "05 Spatial"], [6, "06 Matchers"], [7, "07 Calendars"], [8, "08 Spotlights"], [9, "09 Gifting"], [10, "10 Rescue"]];
-const pImgs = PRODS.map(p => { const im = new Image(); im.src = p.img; return im; });
-const stageBg = new Image(); stageBg.src = "./assets/studio-stage.webp";
-const eggImg = new Image(); eggImg.src = "./assets/easter-egg.webp";
-const vaultImg = new Image(); vaultImg.src = "./assets/bf-vault.webp";
-const lotusImg = new Image(); lotusImg.src = "./assets/mothers-lotus.webp";
-
-let activeId = 1;
-let filterCat = 0;
-let query = "";
-let shortlist = new Set([1, 4, 41]);
-let playing = true;
-let elapsed = 0; // 0..10 seconds
-let lastTs = performance.now();
-
-const canvas = document.getElementById("cine");
-const ctx = canvas.getContext("2d");
-let W = 452, H = 390, DPR = Math.min(2, window.devicePixelRatio || 1);
-
-function resize() {
-  const r = canvas.parentElement.getBoundingClientRect();
-  W = r.width; H = r.height;
-  canvas.width = Math.round(W * DPR);
-  canvas.height = Math.round(H * DPR);
-  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-}
-resize();
-window.addEventListener("resize", resize);
-
-function toast(m) {
-  const t = document.getElementById("toast");
-  t.textContent = m; t.style.display = "block";
-  clearTimeout(window._tt); window._tt = setTimeout(() => t.style.display = "none", 2200);
-}
-
-function currentIdea() { return IDEAS.find(i => i.id === activeId) || IDEAS[0]; }
-function pad3(n) { return String(n).padStart(3, "0"); }
-
-function syncDetails() {
-  const idea = currentIdea();
-  document.getElementById("dTitle").textContent = `#${pad3(idea.id)} — ${idea.title}`;
-  document.getElementById("dLook").textContent = idea.look;
-  document.getElementById("dValue").textContent = idea.value;
-  const inS = shortlist.has(idea.id);
-  const sb = document.getElementById("shortBtn");
-  sb.textContent = inS ? `Shortlisted (#${pad3(idea.id)}) ✓` : `Add #${pad3(idea.id)} to Shortlist`;
-  sb.className = "btn " + (inS ? "on" : "gold");
-  document.getElementById("exportBtn").textContent = `Shortlist (${shortlist.size})`;
-}
-
-function renderCats() {
-  const el = document.getElementById("catBar");
-  el.innerHTML = CATS.map(([cid, lbl]) => `<button class="cat ${filterCat===cid?'on':''}" data-c="${cid}">${lbl}</button>`).join("");
-  el.querySelectorAll("button").forEach(b => b.onclick = () => { filterCat = Number(b.dataset.c); renderCats(); renderList(); });
-}
-
-function renderList() {
-  const q = query.trim().toLowerCase();
-  const filtered = IDEAS.filter(i => (filterCat === 0 || i.catIdx === filterCat) && (!q || i.title.toLowerCase().includes(q) || i.look.toLowerCase().includes(q) || i.category.toLowerCase().includes(q)));
-  const el = document.getElementById("ideaList");
-  el.innerHTML = filtered.map(i => `
-    <button class="item ${i.id===activeId?'active':''}" data-id="${i.id}">
-      <div style="min-width:0;flex:1">
-        <div class="num">#${pad3(i.id)} · CAT ${String(i.catIdx).padStart(2,'0')}</div>
-        <div class="ttl">${i.title}</div>
-        <div class="cat-sm">${i.category}</div>
+  <div id="wrap" class="wrap">
+    <header class="top">
+      <div>
+        <p class="kicker" id="ideasKicker">100 Living Webshop Concepts · EXAMPLE DATA</p>
+        <h1 id="ideasTitle">100 Living Webshop Concepts (10s Previews)</h1>
       </div>
-      ${shortlist.has(i.id) ? '<span class="star-pill">Saved</span>' : ''}
-    </button>`).join("");
-  el.querySelectorAll("button").forEach(b => b.onclick = () => {
-    activeId = Number(b.dataset.id);
-    elapsed = 0; playing = true;
-    document.getElementById("playBtn").textContent = "Pause";
-    syncDetails(); renderList();
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  });
-}
+      <div style="display:flex;align-items:center;gap:8px">
+        <div class="seg" id="devSeg">
+          <button type="button" class="on" data-dev="mobile">Phone</button>
+          <button type="button" data-dev="ipad">iPad</button>
+          <button type="button" data-dev="desktop">Desktop</button>
+        </div>
+        <button id="exportBtn" class="btn" style="min-height:34px;font-size:11px" type="button">Shortlist (0)</button>
+      </div>
+    </header>
 
-document.getElementById("playBtn").onclick = () => {
-  playing = !playing;
-  document.getElementById("playBtn").textContent = playing ? "Pause" : "Play";
-};
-document.getElementById("scrub").oninput = (e) => { elapsed = Number(e.target.value); };
-document.getElementById("prevBtn").onclick = () => { activeId = activeId > 1 ? activeId - 1 : 100; elapsed = 0; syncDetails(); renderList(); };
-document.getElementById("nextBtn").onclick = () => { activeId = activeId < 100 ? activeId + 1 : 1; elapsed = 0; syncDetails(); renderList(); };
-document.getElementById("shortBtn").onclick = () => {
-  if (shortlist.has(activeId)) shortlist.delete(activeId); else shortlist.add(activeId);
-  syncDetails(); renderList();
-};
-document.getElementById("qInput").oninput = (e) => { query = e.target.value; renderList(); };
-document.getElementById("exportBtn").onclick = async () => {
-  const picks = IDEAS.filter(i => shortlist.has(i.id)).map(i => `#${pad3(i.id)} ${i.title}`);
-  const txt = `Nature's Root Top Living Webshop Ideas (${picks.length}):\n` + picks.join("\n");
-  if (navigator.share) {
-    try { await navigator.share({ title: "Nature's Root Shortlist", text: txt }); toast("Shortlist shared!"); return; } catch {}
-  }
-  try { await navigator.clipboard.writeText(txt); toast("Copied Shortlist for WhatsApp / Messages!"); }
-  catch { toast("Shortlist: " + picks.slice(0,3).join(", ")); }
-};
-document.getElementById("devSeg").onclick = (e) => {
-  const b = e.target.closest("button"); if (!b) return;
-  document.querySelectorAll("#devSeg button").forEach(x => x.classList.remove("on"));
-  b.classList.add("on");
-  document.getElementById("wrap").className = "wrap " + (b.dataset.dev === "mobile" ? "" : b.dataset.dev);
-  setTimeout(resize, 280);
-};
+    <section class="player">
+      <div class="stage-box">
+        <canvas id="cine"></canvas>
+        <div class="beat-pill">
+          <div class="beat-k" id="beatK"></div>
+          <div class="beat-t" id="beatT"></div>
+        </div>
+      </div>
+      <div class="ctrl">
+        <div class="timeline">
+          <button id="playBtn" class="btn" style="min-height:34px;padding:0 12px" type="button">Pause</button>
+          <input id="scrub" type="range" min="0" max="10" step="0.05" value="0" aria-label="10-second preview timeline" />
+          <span id="timeLbl" class="time-lbl">0.0 / 10s</span>
+        </div>
+        <div class="btn-row">
+          <button id="prevBtn" class="btn" type="button">Prev</button>
+          <button id="nextBtn" class="btn" type="button">Next</button>
+          <button id="shortBtn" class="pb-btn-cta" style="flex:1;min-height:40px" type="button">Add #001 to Shortlist</button>
+        </div>
+      </div>
+      <div class="details">
+        <p style="margin:0 0 6px"><strong id="dTitle"></strong></p>
+        <p style="margin:0 0 6px"><strong>Visual Craft:</strong> <span id="dLook"></span></p>
+        <p style="margin:0"><strong>Merchant Value:</strong> <span id="dValue"></span></p>
+      </div>
+    </section>
 
-// Render bespoke 10-second animated Nature's Root cinema scene per category & idea seed
-function drawCinema(ts) {
-  const dt = Math.min(0.05, (ts - lastTs) / 1000);
-  lastTs = ts;
-  if (playing) {
-    elapsed = (elapsed + dt) % 10;
-  }
-  document.getElementById("scrub").value = elapsed.toFixed(2);
-  document.getElementById("timeLbl").textContent = `${elapsed.toFixed(1)} / 10s`;
+    <div class="search-row">
+      <input id="qInput" type="search" placeholder="Search all 100 interactive concepts..." />
+    </div>
+    <div class="cats" id="catBar"></div>
+    <div class="list" id="ideaList"></div>
+  </div>
+  <div id="toast" class="toast"></div>
 
-  const idea = currentIdea();
-  const beatIdx = elapsed < 3.3 ? 1 : (elapsed < 6.8 ? 2 : 3);
-  document.getElementById("beatK").textContent = `#${pad3(idea.id)} · ${beatIdx===1 ? '0–3s Discovery' : (beatIdx===2 ? '3–7s Product Hero' : '7–10s Basket Action')}`;
-  document.getElementById("beatT").textContent = beatIdx === 1 ? idea.b1 : (beatIdx === 2 ? idea.b2 : idea.b3);
+  <script src="assets/js/client-config.js"></script>
+  <script>
+    (async function () {
+      const PB = window.PBClientConfig;
+      const config = await PB.loadClientConfig();
+      const currency = (config.locale && config.locale.currency) || "GBP";
+      const cfg = config.ideas100;
+      const PRODS = cfg.products;
 
-  const p = elapsed / 10; // 0..1
-  const seed = idea.id;
-  const i0 = (seed * 3) % PRODS.length;
-  const i1 = (seed * 3 + 1) % PRODS.length;
-  const i2 = (seed * 3 + 2) % PRODS.length;
-  const i3 = (seed * 3 + 5) % PRODS.length;
+      const tplRes = await fetch("assets/data/100-ideas-templates.json", { cache: "no-cache" });
+      const rawIdeas = await tplRes.json();
+      const IDEAS = rawIdeas.map((idea) => ({
+        id: idea.id,
+        catIdx: idea.catIdx,
+        category: PB.interpolateTokens(idea.category, cfg.tokens),
+        title: PB.interpolateTokens(idea.title, cfg.tokens),
+        look: PB.interpolateTokens(idea.look, cfg.tokens),
+        b1: PB.interpolateTokens(idea.b1, cfg.tokens),
+        b2: PB.interpolateTokens(idea.b2, cfg.tokens),
+        b3: PB.interpolateTokens(idea.b3, cfg.tokens),
+        value: PB.interpolateTokens(idea.value, cfg.tokens)
+      }));
 
-  ctx.fillStyle = "#05120C";
-  ctx.fillRect(0, 0, W, H);
-  if (stageBg.complete && stageBg.naturalWidth) {
-    const sc = Math.max(W / stageBg.naturalWidth, H / stageBg.naturalHeight);
-    ctx.globalAlpha = 0.88;
-    ctx.drawImage(stageBg, (W - stageBg.naturalWidth*sc)/2, (H - stageBg.naturalHeight*sc)/2, stageBg.naturalWidth*sc, stageBg.naturalHeight*sc);
-    ctx.globalAlpha = 1;
-  }
+      PB.renderConfigSwitcher(document.getElementById("pbConfigSwitcher"), config);
+      document.title = config.brand.name + " · " + cfg.title + " · Play Brand";
+      document.getElementById("topLabel").textContent = config.brand.shortName + " · 100 Living Concepts";
+      document.getElementById("ideasKicker").textContent = cfg.kicker;
+      document.getElementById("ideasTitle").textContent = cfg.title;
+      document.getElementById("qInput").placeholder = cfg.searchPlaceholder;
 
-  // Top subtle Nature's Root storefront bar
-  ctx.fillStyle = "rgba(4,15,10,0.68)";
-  ctx.fillRect(0, 0, W, 38);
-  ctx.fillStyle = "#F5F7F5"; ctx.font = "600 13px Georgia, serif"; ctx.textAlign = "left";
-  ctx.fillText("Nature's Root", 14, 24);
-  ctx.fillStyle = "#E4C98A"; ctx.font = "700 10px sans-serif"; ctx.textAlign = "right";
-  ctx.fillText(`#${pad3(idea.id)} · ${PRODS[i0].name}`, W - 14, 23);
+      const CATS = [
+        [0, "All 100"], [1, "01 Seasonal"], [2, "02 Unwrap"], [3, "03 Micro-Games"],
+        [4, "04 Quests"], [5, "05 Spatial"], [6, "06 Matchers"], [7, "07 Calendars"],
+        [8, "08 Spotlights"], [9, "09 Gifting"], [10, "10 Rescue"]
+      ];
+      const pImgs = PRODS.map((p) => { const im = new Image(); im.src = p.img; return im; });
+      const stageBg = new Image(); stageBg.src = cfg.stageBg;
+      const eggImg = new Image(); eggImg.src = cfg.props.egg;
+      const vaultImg = new Image(); vaultImg.src = cfg.props.vault;
+      const lotusImg = new Image(); lotusImg.src = cfg.props.lotus;
 
-  const cx = W * 0.5, cy = H * 0.45;
-  const cat = idea.catIdx;
+      let activeId = 1;
+      let filterCat = 0;
+      let query = "";
+      let shortlist = new Set(cfg.defaultShortlist || [1, 4, 41]);
+      let playing = true;
+      let elapsed = 0;
+      let lastTs = performance.now();
 
-  if (cat === 1) {
-    // Seasonal Hunt: Fabergé egg / Vault / Lotus parting to lift real Nature's Root product
-    const open = Math.max(0, Math.min(1, (elapsed - 2.6) / 1.4));
-    const prop = (seed % 3 === 0) ? vaultImg : ((seed % 3 === 2) ? lotusImg : eggImg);
-    if (prop.complete && prop.naturalWidth) {
-      const pw = 128 * (1 - open * 0.25);
-      const ph = pw * (prop.naturalHeight / prop.naturalWidth);
-      ctx.save(); ctx.globalAlpha = 1 - open * 0.45;
-      ctx.drawImage(prop, cx - pw/2, cy - ph/2 + open * 36, pw, ph); ctx.restore();
-    }
-    if (open > 0.05 && pImgs[i0].complete) {
-      const sz = 116 * open;
-      ctx.save(); ctx.shadowColor = "rgba(228,201,138,0.5)"; ctx.shadowBlur = 22;
-      ctx.drawImage(pImgs[i0], cx - sz/2, cy - 18 - open * 34 - sz/2, sz, sz); ctx.restore();
-    }
-  } else if (cat === 2) {
-    // Tactile Unwrap & Scratch Reveal
-    const rev = Math.max(0, Math.min(1, (elapsed - 1.5) / 4.5));
-    [i1, i0, i2].forEach((pi, k) => {
-      const sz = k === 1 ? 124 : 88;
-      if (pImgs[pi].complete) ctx.drawImage(pImgs[pi], cx + (k-1)*96 - sz/2, cy - sz/2, sz, sz);
-    });
-    if (rev < 1) {
-      ctx.save();
-      ctx.fillStyle = "rgba(11, 34, 23, 0.88)";
-      ctx.fillRect(W * rev, 44, W * (1 - rev), H - 125);
-      ctx.strokeStyle = "#E4C98A"; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(W * rev, 44); ctx.lineTo(W * rev, H - 81); ctx.stroke();
-      ctx.restore();
-    }
-  } else if (cat === 3) {
-    // 10s Micro-Game Catcher
-    const basketX = cx + Math.sin(elapsed * 1.4) * (W * 0.28);
-    [i0, i1, i2, i3].forEach((pi, k) => {
-      const fy = ((elapsed * 92 + k * 78) % (H - 140)) + 52;
-      const fx = W * (0.2 + k * 0.2);
-      if (pImgs[pi].complete) ctx.drawImage(pImgs[pi], fx - 32, fy - 32, 64, 64);
-    });
-    ctx.strokeStyle = "#E3F6A4"; ctx.lineWidth = 2.5;
-    ctx.beginPath(); ctx.roundRect(basketX - 42, H - 118, 84, 20, 10); ctx.stroke();
-  } else if (cat === 4) {
-    // 3-Slot Precision Brass Trio Dock
-    const filled = elapsed < 2.8 ? 1 : (elapsed < 5.8 ? 2 : 3);
-    [i0, i1, i2].forEach((pi, k) => {
-      const x = cx + (k - 1) * 104, y = cy;
-      ctx.strokeStyle = k < filled ? "#E4C98A" : "rgba(255,255,255,0.16)";
-      ctx.lineWidth = 1.6;
-      ctx.beginPath(); ctx.arc(x, y, 42, 0, Math.PI*2); ctx.stroke();
-      if (k < filled && pImgs[pi].complete) ctx.drawImage(pImgs[pi], x - 36, y - 36, 72, 72);
-    });
-  } else if (cat === 5) {
-    // 30-Degree Tilted 3D Product Orbit
-    ctx.strokeStyle = "rgba(228,201,138,0.34)"; ctx.lineWidth = 1.2;
-    ctx.beginPath(); ctx.ellipse(cx, cy + 6, 134, 52, 0, 0, Math.PI*2); ctx.stroke();
-    const list = [i0, i1, i2, i3, (i0+4)%PRODS.length];
-    const items = list.map((pi, idx) => {
-      const a = (idx / list.length) * Math.PI * 2 + elapsed * 0.75;
-      const z = Math.cos(a);
-      return { pi, x: cx + Math.sin(a)*126, y: cy + z*48, sc: 0.56 + ((z+1)/2)*0.66, z };
-    }).sort((a,b) => a.z - b.z);
-    items.forEach(it => {
-      if (pImgs[it.pi].complete) {
-        const sz = 92 * it.sc;
-        ctx.save(); ctx.globalAlpha = 0.38 + ((it.z+1)/2)*0.62;
-        ctx.drawImage(pImgs[it.pi], it.x - sz/2, it.y - sz/2, sz, sz); ctx.restore();
+      const canvas = document.getElementById("cine");
+      const ctx = canvas.getContext("2d");
+      let W = 452, H = 390, DPR = Math.min(2, window.devicePixelRatio || 1);
+
+      function resize() {
+        const r = canvas.parentElement.getBoundingClientRect();
+        W = r.width; H = r.height;
+        canvas.width = Math.round(W * DPR);
+        canvas.height = Math.round(H * DPR);
+        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
       }
-    });
-  } else if (cat === 6) {
-    // Gravitational Goal Matcher
-    const pull = Math.min(1, elapsed / 4);
-    ctx.strokeStyle = "rgba(227,246,164,0.42)"; ctx.lineWidth = 1.3;
-    ctx.beginPath(); ctx.arc(cx, cy, 72, 0, Math.PI*2); ctx.stroke();
-    [i0, i1, i2, i3].forEach((pi, k) => {
-      const a = k * (Math.PI / 2) + elapsed * 0.4;
-      const r = (k < 2 ? (125 - pull * 52) : 128);
-      if (pImgs[pi].complete) {
-        const sz = k < 2 ? 78 : 54;
-        ctx.save(); ctx.globalAlpha = k < 2 ? 1 : 0.4;
-        ctx.drawImage(pImgs[pi], cx + Math.cos(a)*r - sz/2, cy + Math.sin(a)*r*0.72 - sz/2, sz, sz); ctx.restore();
-      }
-    });
-  } else if (cat === 7) {
-    // 24-Door Luxury Ritual Calendar
-    const cols = 4, rows = 2, cw = 68, ch = 68, gap = 10;
-    const sx = cx - (cols*cw + (cols-1)*gap)/2, sy = cy - 72;
-    const openIdx = Math.floor(elapsed / 1.4) % 8;
-    for (let k = 0; k < 8; k++) {
-      const x = sx + (k % cols)*(cw+gap), y = sy + Math.floor(k/cols)*(ch+gap);
-      ctx.fillStyle = k === openIdx ? "#133524" : "#0A1E15";
-      ctx.strokeStyle = k === openIdx ? "#E4C98A" : "rgba(255,255,255,0.12)";
-      ctx.beginPath(); ctx.roundRect(x, y, cw, ch, 12); ctx.fill(); ctx.stroke();
-      if (k === openIdx && pImgs[(i0+k)%PRODS.length].complete) {
-        ctx.drawImage(pImgs[(i0+k)%PRODS.length], x + 8, y + 8, 52, 52);
-      } else {
-        ctx.fillStyle = "#98B2A2"; ctx.font = "600 12px sans-serif"; ctx.textAlign = "center";
-        ctx.fillText(String(k + 1), x + cw/2, y + ch/2 + 4);
-      }
-    }
-  } else if (cat === 8) {
-    // Merchandising Gallery Spotlight
-    const sweep = Math.sin(elapsed * 0.8) * 90;
-    ctx.save(); ctx.globalCompositeOperation = "lighter";
-    const g = ctx.createRadialGradient(cx + sweep*0.2, cy, 8, cx + sweep*0.2, cy, 130);
-    g.addColorStop(0, "rgba(228,201,138,0.34)"); g.addColorStop(1, "rgba(0,0,0,0)");
-    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx + sweep*0.2, cy, 130, 0, Math.PI*2); ctx.fill();
-    ctx.restore();
-    if (pImgs[i0].complete) {
-      const sc = 1 + Math.sin(elapsed * 1.4) * 0.05;
-      const sz = 136 * sc;
-      ctx.drawImage(pImgs[i0], cx - sz/2, cy - sz/2, sz, sz);
-    }
-  } else if (cat === 9) {
-    // Exploded Gift-Box Halo
-    const open = Math.min(1, elapsed / 3.2);
-    [i0, i1, i2, i3].forEach((pi, k) => {
-      const ang = (-155 + (k/3)*130) * Math.PI / 180;
-      const x = cx + Math.cos(ang) * 116 * open;
-      const y = cy + 20 + Math.sin(ang) * 86 * open;
-      if (pImgs[pi].complete) ctx.drawImage(pImgs[pi], x - 36, y - 36, 72, 72);
-    });
-    ctx.fillStyle = "#122E21"; ctx.strokeStyle = "#E4C98A"; ctx.lineWidth = 1.6;
-    ctx.beginPath(); ctx.roundRect(cx - 46, cy + 24, 92, 52, 12); ctx.fill(); ctx.stroke();
-  } else {
-    // Calm Conversion & Exit Rescue Sheet
-    const slide = Math.min(1, elapsed / 2.2);
-    const y = H - 105 - slide * 136;
-    ctx.fillStyle = "rgba(10,29,21,0.92)"; ctx.strokeStyle = "#E4C98A"; ctx.lineWidth = 1.5;
-    ctx.beginPath(); ctx.roundRect(cx - 148, y, 296, 124, 18); ctx.fill(); ctx.stroke();
-    if (pImgs[i0].complete) ctx.drawImage(pImgs[i0], cx - 128, y + 16, 86, 86);
-    if (pImgs[i1].complete) ctx.drawImage(pImgs[i1], cx - 42, y + 24, 72, 72);
-    ctx.fillStyle = "#E3F6A4"; ctx.font = "700 11px sans-serif"; ctx.textAlign = "left";
-    ctx.fillText("QUIET RITUAL PAIR", cx + 38, y + 48);
-    ctx.fillStyle = "#F5F7F5"; ctx.font = "600 13px sans-serif";
-    ctx.fillText(PRODS[i0].priceStr + " + Pair", cx + 38, y + 70);
-  }
+      resize();
+      window.addEventListener("resize", resize);
 
-  requestAnimationFrame(drawCinema);
-}
+      function toast(m) {
+        const t = document.getElementById("toast");
+        t.textContent = m; t.style.display = "block";
+        clearTimeout(window._tt);
+        window._tt = setTimeout(() => { t.style.display = "none"; }, 2200);
+      }
 
-syncDetails();
-renderCats();
-renderList();
-requestAnimationFrame(drawCinema);
-</script>
+      function currentIdea() { return IDEAS.find((i) => i.id === activeId) || IDEAS[0]; }
+      function pad3(n) { return String(n).padStart(3, "0"); }
+
+      function syncDetails() {
+        const idea = currentIdea();
+        document.getElementById("dTitle").textContent = "#" + pad3(idea.id) + " — " + idea.title;
+        document.getElementById("dLook").textContent = idea.look;
+        document.getElementById("dValue").textContent = idea.value;
+        const inS = shortlist.has(idea.id);
+        const sb = document.getElementById("shortBtn");
+        sb.textContent = inS ? "Shortlisted (#" + pad3(idea.id) + ")" : "Add #" + pad3(idea.id) + " to Shortlist";
+        sb.className = inS ? "btn on" : "pb-btn-cta";
+        sb.style.flex = "1";
+        sb.style.minHeight = "40px";
+        document.getElementById("exportBtn").textContent = "Shortlist (" + shortlist.size + ")";
+      }
+
+      function renderCats() {
+        const el = document.getElementById("catBar");
+        el.innerHTML = CATS.map((pair) =>
+          '<button type="button" class="cat ' + (filterCat === pair[0] ? "on" : "") + '" data-c="' + pair[0] + '">' + PB.escapeHtml(pair[1]) + "</button>"
+        ).join("");
+        el.querySelectorAll("button").forEach((b) => {
+          b.onclick = () => { filterCat = Number(b.dataset.c); renderCats(); renderList(); };
+        });
+      }
+
+      function renderList() {
+        const q = query.trim().toLowerCase();
+        const filtered = IDEAS.filter((i) =>
+          (filterCat === 0 || i.catIdx === filterCat) &&
+          (!q || i.title.toLowerCase().includes(q) || i.look.toLowerCase().includes(q) || i.category.toLowerCase().includes(q))
+        );
+        const el = document.getElementById("ideaList");
+        el.innerHTML = filtered.map((i) =>
+          '<button type="button" class="item ' + (i.id === activeId ? "active" : "") + '" data-id="' + i.id + '">' +
+          '<div style="min-width:0;flex:1"><div class="num">#' + pad3(i.id) + " · CAT " + String(i.catIdx).padStart(2, "0") + "</div>" +
+          '<div class="ttl">' + PB.escapeHtml(i.title) + "</div>" +
+          '<div class="cat-sm">' + PB.escapeHtml(i.category) + "</div></div>" +
+          (shortlist.has(i.id) ? '<span class="star-pill">Saved</span>' : "") +
+          "</button>"
+        ).join("");
+        el.querySelectorAll("button").forEach((b) => {
+          b.onclick = () => {
+            activeId = Number(b.dataset.id);
+            elapsed = 0; playing = true;
+            document.getElementById("playBtn").textContent = "Pause";
+            syncDetails(); renderList();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          };
+        });
+      }
+
+      document.getElementById("playBtn").onclick = () => {
+        playing = !playing;
+        document.getElementById("playBtn").textContent = playing ? "Pause" : "Play";
+      };
+      document.getElementById("scrub").oninput = (e) => { elapsed = Number(e.target.value); };
+      document.getElementById("prevBtn").onclick = () => { activeId = activeId > 1 ? activeId - 1 : IDEAS.length; elapsed = 0; syncDetails(); renderList(); };
+      document.getElementById("nextBtn").onclick = () => { activeId = activeId < IDEAS.length ? activeId + 1 : 1; elapsed = 0; syncDetails(); renderList(); };
+      document.getElementById("shortBtn").onclick = () => {
+        if (shortlist.has(activeId)) shortlist.delete(activeId); else shortlist.add(activeId);
+        syncDetails(); renderList();
+      };
+      document.getElementById("qInput").oninput = (e) => { query = e.target.value; renderList(); };
+      document.getElementById("exportBtn").onclick = async () => {
+        const picks = IDEAS.filter((i) => shortlist.has(i.id)).map((i) => "#" + pad3(i.id) + " " + i.title);
+        const txt = config.brand.name + " Shortlist (" + picks.length + "):\n" + picks.join("\n");
+        if (navigator.share) {
+          try { await navigator.share({ title: config.brand.name + " Shortlist", text: txt }); toast("Shortlist shared"); return; } catch {}
+        }
+        try { await navigator.clipboard.writeText(txt); toast("Copied shortlist to clipboard"); }
+        catch { toast("Shortlist: " + picks.slice(0, 3).join(", ")); }
+      };
+      document.getElementById("devSeg").onclick = (e) => {
+        const b = e.target.closest("button"); if (!b) return;
+        document.querySelectorAll("#devSeg button").forEach((x) => x.classList.remove("on"));
+        b.classList.add("on");
+        document.getElementById("wrap").className = "wrap " + (b.dataset.dev === "mobile" ? "" : b.dataset.dev);
+        setTimeout(resize, 280);
+      };
+
+      function drawCinema(ts) {
+        const dt = Math.min(0.05, (ts - lastTs) / 1000);
+        lastTs = ts;
+        if (playing) elapsed = (elapsed + dt) % 10;
+        document.getElementById("scrub").value = elapsed.toFixed(2);
+        document.getElementById("timeLbl").textContent = elapsed.toFixed(1) + " / 10s";
+
+        const idea = currentIdea();
+        const beatIdx = elapsed < 3.3 ? 1 : (elapsed < 6.8 ? 2 : 3);
+        document.getElementById("beatK").textContent = "#" + pad3(idea.id) + " · " + (beatIdx === 1 ? "0-3s Discovery" : (beatIdx === 2 ? "3-7s Product Hero" : "7-10s Basket Action"));
+        document.getElementById("beatT").textContent = beatIdx === 1 ? idea.b1 : (beatIdx === 2 ? idea.b2 : idea.b3);
+
+        const seed = idea.id;
+        const i0 = (seed * 3) % PRODS.length;
+        const i1 = (seed * 3 + 1) % PRODS.length;
+        const i2 = (seed * 3 + 2) % PRODS.length;
+        const i3 = (seed * 3 + 5) % PRODS.length;
+
+        ctx.fillStyle = "#0D0E10";
+        ctx.fillRect(0, 0, W, H);
+        if (stageBg.complete && stageBg.naturalWidth) {
+          const sc = Math.max(W / stageBg.naturalWidth, H / stageBg.naturalHeight);
+          ctx.globalAlpha = 0.86;
+          ctx.drawImage(stageBg, (W - stageBg.naturalWidth * sc) / 2, (H - stageBg.naturalHeight * sc) / 2, stageBg.naturalWidth * sc, stageBg.naturalHeight * sc);
+          ctx.globalAlpha = 1;
+        }
+
+        ctx.fillStyle = "rgba(13,14,16,0.78)";
+        ctx.fillRect(0, 0, W, 38);
+        ctx.fillStyle = "#F4F5F7"; ctx.font = "600 12.5px Inter, sans-serif"; ctx.textAlign = "left";
+        ctx.fillText(config.brand.name, 14, 24);
+        ctx.fillStyle = "#A4AAB5"; ctx.font = "600 10px Inter, sans-serif"; ctx.textAlign = "right";
+        ctx.fillText("#" + pad3(idea.id) + " · " + PRODS[i0].name, W - 14, 23);
+
+        const cx = W * 0.5, cy = H * 0.45;
+        const cat = idea.catIdx;
+
+        if (cat === 1) {
+          const open = Math.max(0, Math.min(1, (elapsed - 2.6) / 1.4));
+          const prop = (seed % 3 === 0) ? vaultImg : ((seed % 3 === 2) ? lotusImg : eggImg);
+          if (prop.complete && prop.naturalWidth) {
+            const pw = 128 * (1 - open * 0.25);
+            const ph = pw * (prop.naturalHeight / prop.naturalWidth);
+            ctx.save(); ctx.globalAlpha = 1 - open * 0.45;
+            ctx.drawImage(prop, cx - pw / 2, cy - ph / 2 + open * 36, pw, ph); ctx.restore();
+          }
+          if (open > 0.05 && pImgs[i0].complete) {
+            const sz = 114 * open;
+            ctx.drawImage(pImgs[i0], cx - sz / 2, cy - 18 - open * 34 - sz / 2, sz, sz);
+          }
+        } else if (cat === 2) {
+          const rev = Math.max(0, Math.min(1, (elapsed - 1.5) / 4.5));
+          [i1, i0, i2].forEach((pi, k) => {
+            const sz = k === 1 ? 120 : 86;
+            if (pImgs[pi].complete) ctx.drawImage(pImgs[pi], cx + (k - 1) * 96 - sz / 2, cy - sz / 2, sz, sz);
+          });
+          if (rev < 1) {
+            ctx.save();
+            ctx.fillStyle = "rgba(20, 22, 26, 0.90)";
+            ctx.fillRect(W * rev, 44, W * (1 - rev), H - 125);
+            ctx.strokeStyle = "#C9A96E"; ctx.lineWidth = 1.5;
+            ctx.beginPath(); ctx.moveTo(W * rev, 44); ctx.lineTo(W * rev, H - 81); ctx.stroke();
+            ctx.restore();
+          }
+        } else if (cat === 3) {
+          const basketX = cx + Math.sin(elapsed * 1.4) * (W * 0.28);
+          [i0, i1, i2, i3].forEach((pi, k) => {
+            const fy = ((elapsed * 92 + k * 78) % (H - 140)) + 52;
+            const fx = W * (0.2 + k * 0.2);
+            if (pImgs[pi].complete) ctx.drawImage(pImgs[pi], fx - 32, fy - 32, 64, 64);
+          });
+          ctx.strokeStyle = "#C9A96E"; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.roundRect(basketX - 42, H - 118, 84, 20, 10); ctx.stroke();
+        } else if (cat === 4) {
+          const filled = elapsed < 2.8 ? 1 : (elapsed < 5.8 ? 2 : 3);
+          [i0, i1, i2].forEach((pi, k) => {
+            const x = cx + (k - 1) * 104, y = cy;
+            ctx.strokeStyle = k < filled ? "#C9A96E" : "rgba(255,255,255,0.16)";
+            ctx.lineWidth = 1.4;
+            ctx.beginPath(); ctx.arc(x, y, 42, 0, Math.PI * 2); ctx.stroke();
+            if (k < filled && pImgs[pi].complete) ctx.drawImage(pImgs[pi], x - 36, y - 36, 72, 72);
+          });
+        } else if (cat === 5) {
+          ctx.strokeStyle = "rgba(244,245,247,0.22)"; ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.ellipse(cx, cy + 6, 134, 52, 0, 0, Math.PI * 2); ctx.stroke();
+          const list = [i0, i1, i2, i3, (i0 + 4) % PRODS.length];
+          const ringItems = list.map((pi, idx) => {
+            const a = (idx / list.length) * Math.PI * 2 + elapsed * 0.75;
+            const z = Math.cos(a);
+            return { pi, x: cx + Math.sin(a) * 126, y: cy + z * 48, sc: 0.56 + ((z + 1) / 2) * 0.66, z };
+          }).sort((a, b) => a.z - b.z);
+          ringItems.forEach((it) => {
+            if (pImgs[it.pi].complete) {
+              const sz = 90 * it.sc;
+              ctx.save(); ctx.globalAlpha = 0.38 + ((it.z + 1) / 2) * 0.62;
+              ctx.drawImage(pImgs[it.pi], it.x - sz / 2, it.y - sz / 2, sz, sz); ctx.restore();
+            }
+          });
+        } else if (cat === 6) {
+          const pull = Math.min(1, elapsed / 4);
+          ctx.strokeStyle = "rgba(244,245,247,0.28)"; ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.arc(cx, cy, 72, 0, Math.PI * 2); ctx.stroke();
+          [i0, i1, i2, i3].forEach((pi, k) => {
+            const a = k * (Math.PI / 2) + elapsed * 0.4;
+            const r = (k < 2 ? (125 - pull * 52) : 128);
+            if (pImgs[pi].complete) {
+              const sz = k < 2 ? 76 : 52;
+              ctx.save(); ctx.globalAlpha = k < 2 ? 1 : 0.4;
+              ctx.drawImage(pImgs[pi], cx + Math.cos(a) * r - sz / 2, cy + Math.sin(a) * r * 0.72 - sz / 2, sz, sz); ctx.restore();
+            }
+          });
+        } else if (cat === 7) {
+          const cols = 4, cw = 68, ch = 68, gap = 10;
+          const sx = cx - (cols * cw + (cols - 1) * gap) / 2, sy = cy - 72;
+          const openIdx = Math.floor(elapsed / 1.4) % 8;
+          for (let k = 0; k < 8; k++) {
+            const x = sx + (k % cols) * (cw + gap), y = sy + Math.floor(k / cols) * (ch + gap);
+            ctx.fillStyle = k === openIdx ? "#1B1E24" : "#14161A";
+            ctx.strokeStyle = k === openIdx ? "#C9A96E" : "rgba(255,255,255,0.12)";
+            ctx.beginPath(); ctx.roundRect(x, y, cw, ch, 10); ctx.fill(); ctx.stroke();
+            if (k === openIdx && pImgs[(i0 + k) % PRODS.length].complete) {
+              ctx.drawImage(pImgs[(i0 + k) % PRODS.length], x + 8, y + 8, 52, 52);
+            } else {
+              ctx.fillStyle = "#A4AAB5"; ctx.font = "600 12px Inter, sans-serif"; ctx.textAlign = "center";
+              ctx.fillText(String(k + 1), x + cw / 2, y + ch / 2 + 4);
+            }
+          }
+        } else if (cat === 8) {
+          const sweep = Math.sin(elapsed * 0.8) * 90;
+          ctx.save(); ctx.globalCompositeOperation = "lighter";
+          const g = ctx.createRadialGradient(cx + sweep * 0.2, cy, 8, cx + sweep * 0.2, cy, 130);
+          g.addColorStop(0, "rgba(244,245,247,0.22)"); g.addColorStop(1, "rgba(0,0,0,0)");
+          ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx + sweep * 0.2, cy, 130, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+          if (pImgs[i0].complete) {
+            const sc = 1 + Math.sin(elapsed * 1.4) * 0.05;
+            const sz = 132 * sc;
+            ctx.drawImage(pImgs[i0], cx - sz / 2, cy - sz / 2, sz, sz);
+          }
+        } else if (cat === 9) {
+          // Layered Gift-Box Halo
+          const open = Math.min(1, elapsed / 3.2);
+          [i0, i1, i2, i3].forEach((pi, k) => {
+            const ang = (-155 + (k / 3) * 130) * Math.PI / 180;
+            const x = cx + Math.cos(ang) * 116 * open;
+            const y = cy + 20 + Math.sin(ang) * 86 * open;
+            if (pImgs[pi].complete) ctx.drawImage(pImgs[pi], x - 36, y - 36, 72, 72);
+          });
+          ctx.fillStyle = "#14161A"; ctx.strokeStyle = "rgba(244,245,247,0.26)"; ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.roundRect(cx - 46, cy + 24, 92, 52, 10); ctx.fill(); ctx.stroke();
+        } else {
+          const slide = Math.min(1, elapsed / 2.2);
+          const y = H - 105 - slide * 136;
+          ctx.fillStyle = "rgba(20,22,26,0.94)"; ctx.strokeStyle = "rgba(244,245,247,0.22)"; ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.roundRect(cx - 148, y, 296, 124, 14); ctx.fill(); ctx.stroke();
+          if (pImgs[i0].complete) ctx.drawImage(pImgs[i0], cx - 128, y + 16, 86, 86);
+          if (pImgs[i1].complete) ctx.drawImage(pImgs[i1], cx - 42, y + 24, 72, 72);
+          ctx.fillStyle = "#A4AAB5"; ctx.font = "600 10px Inter, sans-serif"; ctx.textAlign = "left";
+          ctx.fillText("QUIET RITUAL PAIR", cx + 38, y + 48);
+          ctx.fillStyle = "#F4F5F7"; ctx.font = "600 12.5px Inter, sans-serif";
+          ctx.fillText(PB.formatMoney(PRODS[i0].price, currency) + " + Pair", cx + 38, y + 70);
+        }
+
+        requestAnimationFrame(drawCinema);
+      }
+
+      syncDetails();
+      renderCats();
+      renderList();
+      requestAnimationFrame(drawCinema);
+      PB.propagateConfigLinks(document);
+    })();
+  </script>
 </body>
 </html>

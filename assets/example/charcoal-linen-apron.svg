@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Charcoal Linen Apron">
+  <defs>
+    <radialGradient id="sh" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0D0E10" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#0D0E10" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="120" cy="212" rx="64" ry="12" fill="url(#sh)"/>
+  
+      <rect x="52" y="74" width="136" height="118" rx="10" fill="#2B2F36" stroke="#2A2F36" stroke-width="1.5"/>
+      <rect x="52" y="114" width="136" height="36" fill="#C9A96E" opacity="0.22"/>
+      <line x1="52" y1="114" x2="188" y2="114" stroke="#C9A96E" stroke-width="1.5"/>
+      <line x1="52" y1="150" x2="188" y2="150" stroke="#C9A96E" stroke-width="1.5"/>
+      <rect x="82" y="120" width="76" height="24" rx="3" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1"/>
+      <text x="120" y="135" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" font-weight="600" letter-spacing="1" fill="#0D0E10">APRON</text>
+    
+</svg>
