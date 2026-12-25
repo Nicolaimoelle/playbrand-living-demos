@@ -1,489 +1,873 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Nature's Root — Live Storefront with Play Brand Embedded Layers</title>
-<style>
-  :root {
-    --bg: #F6F8F6; --white: #FFFFFF; --ink: #0B2A1B; --muted: #4C6B5B;
-    --line: rgba(11,42,27,0.10); --forest: #0B2A1B; --sage: #E6EFEA;
-    --gold: #B6924E; --lime: #E3F6A4;
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif; -webkit-font-smoothing: antialiased; padding-bottom: 84px; }
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Play Brand · Live Storefront Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/pb-industrial.css" />
+  <style>
+    body { padding-bottom: 92px; }
 
-  /* Authentic Clean Nature's Root Storefront Header */
-  .ann { background: var(--forest); color: #E8F0EB; text-align: center; font-size: 11px; letter-spacing: .06em; padding: 8px 12px; position: relative; z-index: 30; }
-  .nav {
-    position: sticky; top: 0; z-index: 30;
-    background: rgba(255,255,255,0.88); backdrop-filter: blur(14px);
-    border-bottom: 1px solid var(--line);
-  }
-  .nav-in { max-width: 1120px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-  .logo { font-family: Georgia, "Times New Roman", serif; font-size: 21px; font-weight: 700; letter-spacing: -0.02em; color: var(--forest); text-decoration: none; }
-  .nav-links { display: none; gap: 24px; font-size: 13px; font-weight: 500; color: var(--muted); }
-  @media (min-width: 760px) { .nav-links { display: flex; } }
-  .nav-links a { color: inherit; text-decoration: none; }
-  .nav-links a:hover { color: var(--forest); }
-  .bag-btn {
-    border: 1px solid var(--forest); background: var(--forest); color: #FFFFFF;
-    border-radius: 999px; padding: 8px 16px; font-size: 12px; font-weight: 600; cursor: pointer;
-    font-variant-numeric: tabular-nums;
-  }
+    .ann {
+      background: var(--pb-obsidian);
+      color: #F4F5F7;
+      text-align: center;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      padding: 8px 16px;
+      position: relative;
+      z-index: 30;
+    }
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--pb-topbar-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--pb-hairline);
+    }
+    .nav-in {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 13px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .logo {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--pb-ink);
+      text-decoration: none;
+    }
+    .nav-links {
+      display: none;
+      gap: 22px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--pb-ink-muted);
+    }
+    @media (min-width: 860px) { .nav-links { display: flex; } }
+    .nav-links a { color: inherit; text-decoration: none; }
+    .nav-links a:hover { color: var(--shop-accent); }
+    .nav-right { display: flex; align-items: center; gap: 10px; }
+    .bag-btn {
+      border: 1px solid var(--pb-hairline-strong);
+      background: var(--pb-surface);
+      color: var(--pb-ink);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-family: var(--pb-font);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-variant-numeric: tabular-nums;
+    }
 
-  /* Main Storefront Container */
-  .container { max-width: 1120px; margin: 0 auto; padding: 24px 20px 40px; transition: padding-right .3s ease; }
-  body.stream-on .container { padding-right: 112px; }
-  @media (min-width: 900px) { body.stream-on .container { padding-right: 144px; } }
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 28px 20px 44px;
+      transition: padding-right 280ms ease;
+    }
+    body.stream-on .container { padding-right: 112px; }
+    @media (min-width: 900px) { body.stream-on .container { padding-right: 144px; } }
 
-  /* Hero Section (switches cleanly between Static 2D and Play Brand 30° Orbit) */
-  .hero {
-    border-radius: 28px; background: var(--white); border: 1px solid var(--line);
-    padding: 28px 22px; display: grid; grid-template-columns: 1fr; gap: 24px; align-items: center;
-    box-shadow: 0 18px 44px rgba(11,42,27,0.05); position: relative; overflow: hidden;
-  }
-  @media (min-width: 820px) { .hero { grid-template-columns: 1fr 1.15fr; padding: 44px 44px; } }
-  .eyebrow { font-size: 10.5px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); margin: 0; }
-  .hero h1 { font-family: Georgia, serif; font-size: 32px; line-height: 1.14; font-weight: 500; margin: 10px 0 12px; color: var(--forest); }
-  @media (min-width: 820px) { .hero h1 { font-size: 42px; } }
-  .hero p.lead { font-size: 14.5px; line-height: 1.58; color: var(--muted); margin: 0 0 20px; max-width: 44ch; }
-  .hero-ctas { display: flex; flex-wrap: wrap; gap: 10px; }
-  .btn-primary {
-    min-height: 44px; border-radius: 999px; border: 0; background: var(--forest); color: #FFFFFF;
-    padding: 0 22px; font-size: 13px; font-weight: 600; cursor: pointer;
-  }
-  .btn-ghost {
-    min-height: 44px; border-radius: 999px; border: 1px solid rgba(11,42,27,0.22); background: transparent;
-    color: var(--forest); padding: 0 18px; font-size: 13px; font-weight: 600; cursor: pointer;
-  }
+    .hero {
+      border-radius: var(--pb-radius-lg);
+      background: var(--pb-surface);
+      border: 1px solid var(--pb-hairline);
+      padding: 32px 24px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    @media (min-width: 820px) {
+      .hero { grid-template-columns: 1fr 1.15fr; padding: 48px; }
+    }
+    .eyebrow {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--shop-accent);
+      margin: 0;
+    }
+    .hero h1 {
+      font-size: clamp(28px, 3.8vw, 42px);
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      font-weight: 600;
+      margin: 12px 0 14px;
+      color: var(--pb-ink);
+    }
+    .hero p.lead {
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: var(--pb-ink-muted);
+      margin: 0 0 24px;
+      max-width: 46ch;
+    }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 10px; }
 
-  /* Static Hero vs Living 30° Orbit Stage (Seamlessly integrated into Nature's Root light aesthetic!) */
-  .hero-visual {
-    position: relative; height: 340px; border-radius: 22px;
-    background: radial-gradient(circle at 50% 54%, #FFFFFF 0%, #EAF1EC 62%, #DCE7E0 100%);
-    border: 1px solid rgba(11,42,27,0.08); overflow: hidden; user-select: none; touch-action: none;
-  }
-  .static-hero { display: flex; align-items: center; justify-content: center; height: 100%; gap: 10px; padding: 20px; }
-  .static-hero img { height: 220px; object-fit: contain; filter: drop-shadow(0 20px 24px rgba(11,42,27,0.16)); }
-  .orbit-stage { display: none; position: relative; width: 100%; height: 100%; cursor: grab; }
-  .orbit-stage:active { cursor: grabbing; }
-  body.orbit-on .static-hero { display: none; }
-  body.orbit-on .orbit-stage { display: block; }
+    .hero-visual {
+      position: relative;
+      height: 360px;
+      border-radius: var(--pb-radius-md);
+      background: var(--pb-surface-alt);
+      border: 1px solid var(--pb-hairline);
+      overflow: hidden;
+      user-select: none;
+      touch-action: none;
+    }
+    .static-hero {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      padding: 24px;
+    }
+    .static-hero img {
+      height: 220px;
+      object-fit: contain;
+      filter: drop-shadow(0 18px 22px var(--pb-shadow));
+    }
+    .orbit-stage {
+      display: none;
+      position: relative;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+    }
+    .orbit-stage:active { cursor: grabbing; }
+    body.orbit-on .static-hero { display: none; }
+    body.orbit-on .orbit-stage { display: block; }
 
-  .orbit-ring {
-    position: absolute; left: 50%; top: 56%; width: 280px; height: 230px; border-radius: 50%;
-    border: 1px solid rgba(182,146,78,0.42); transform: translate(-50%,-50%) perspective(820px) rotateX(60deg);
-    pointer-events: none;
-  }
-  .orbit-hub {
-    position: absolute; left: 50%; top: 32%; z-index: 25; width: 84px; height: 84px;
-    transform: translate(-50%,-50%); border-radius: 50%;
-    border: 1px solid rgba(11,42,27,0.18); background: rgba(255,255,255,0.92); backdrop-filter: blur(8px);
-    color: var(--forest); cursor: pointer; box-shadow: 0 12px 28px rgba(11,42,27,0.12);
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-  }
-  .orbit-item {
-    position: absolute; left: 50%; top: 56%; width: 106px; height: 106px; object-fit: contain;
-    will-change: transform, opacity; cursor: pointer;
-  }
-  .orbit-caption {
-    position: absolute; bottom: 12px; left: 14px; right: 14px; z-index: 45;
-    display: flex; align-items: center; justify-content: space-between;
-    background: rgba(255,255,255,0.88); backdrop-filter: blur(8px);
-    border: 1px solid var(--line); border-radius: 12px; padding: 7px 12px; font-size: 12px;
-  }
+    .orbit-ring {
+      position: absolute;
+      left: 50%;
+      top: 56%;
+      width: 280px;
+      height: 230px;
+      border-radius: 50%;
+      border: 1px solid var(--pb-hairline-strong);
+      transform: translate(-50%, -50%) perspective(820px) rotateX(60deg);
+      pointer-events: none;
+    }
+    .orbit-hub {
+      position: absolute;
+      left: 50%;
+      top: 30%;
+      z-index: 25;
+      width: 88px;
+      height: 88px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      border: 1px solid var(--pb-hairline-strong);
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--pb-ink);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .orbit-item {
+      position: absolute;
+      left: 50%;
+      top: 56%;
+      width: 106px;
+      height: 106px;
+      object-fit: contain;
+      will-change: transform, opacity;
+      cursor: pointer;
+    }
+    .orbit-caption {
+      position: absolute;
+      bottom: 12px;
+      left: 14px;
+      right: 14px;
+      z-index: 45;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--pb-hairline);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 12px;
+    }
 
-  /* Authentic Clean Product Grid */
-  .sec-head { margin: 36px 0 16px; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
-  .sec-head h2 { font-family: Georgia, serif; font-size: 24px; font-weight: 500; margin: 0; }
-  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-  @media (min-width: 720px) { .grid { grid-template-columns: repeat(4, 1fr); gap: 18px; } }
-  .pcard {
-    background: var(--white); border: 1px solid var(--line); border-radius: 20px; padding: 16px 14px 14px;
-    display: flex; flex-direction: column; transition: transform .24s ease, box-shadow .24s ease;
-  }
-  .pcard:hover { transform: translateY(-3px); box-shadow: 0 14px 32px rgba(11,42,27,0.08); }
-  .pimg-wrap { height: 140px; display: grid; place-items: center; background: #F5F8F6; border-radius: 14px; margin-bottom: 12px; }
-  .pimg-wrap img { max-height: 118px; max-width: 118px; object-fit: contain; filter: drop-shadow(0 12px 14px rgba(11,42,27,0.14)); }
-  .pcat { font-size: 9.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
-  .pname { font-size: 13.5px; font-weight: 600; margin: 3px 0 4px; color: var(--forest); }
-  .pdesc { font-size: 11.5px; line-height: 1.45; color: var(--muted); margin: 0 0 12px; flex: 1; }
-  .prow { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .pprice { font-size: 14px; font-weight: 700; color: var(--forest); font-variant-numeric: tabular-nums; }
-  .padd { min-height: 36px; border-radius: 999px; border: 1px solid var(--forest); background: transparent; color: var(--forest); padding: 0 14px; font-size: 11.5px; font-weight: 600; cursor: pointer; }
-  .padd:hover { background: var(--forest); color: #FFFFFF; }
+    .sec-head {
+      margin: 44px 0 18px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--pb-hairline);
+    }
+    .sec-head h2 {
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    @media (min-width: 760px) { .grid { grid-template-columns: repeat(4, 1fr); gap: 18px; } }
 
-  /* EMBEDDED LAYER 2: CALM LIVING SIDE-STREAM (Only visible when toggled ON) */
-  .stream-rail {
-    position: fixed; top: 64px; bottom: 72px; right: 0; width: 102px; z-index: 25;
-    pointer-events: none; display: none; overflow: visible;
-  }
-  body.stream-on .stream-rail { display: block; }
-  @media (min-width: 900px) { .stream-rail { width: 126px; } }
-  .s-item {
-    position: absolute; left: 50%; top: 0; width: 78px; height: 78px; margin-left: -39px;
-    border: 0; background: transparent; padding: 0; cursor: pointer; pointer-events: auto;
-    display: grid; place-items: center; will-change: transform;
-  }
-  .s-item img { max-width: 72px; max-height: 72px; object-fit: contain; filter: drop-shadow(0 10px 14px rgba(11,42,27,0.22)); transition: transform .28s cubic-bezier(.22,1,.36,1); }
-  .s-item:hover { z-index: 40; }
-  .s-item:hover img { transform: scale(1.6) translateX(-12px); filter: drop-shadow(0 18px 24px rgba(11,42,27,0.32)); }
-  .s-tag {
-    position: absolute; right: 86px; top: 50%; transform: translateY(-50%) translateX(6px);
-    opacity: 0; pointer-events: none; white-space: nowrap; background: var(--forest); color: #FFFFFF;
-    border-radius: 10px; padding: 6px 10px; font-size: 11px; font-weight: 600;
-    box-shadow: 0 10px 24px rgba(11,42,27,0.24); transition: all .2s ease;
-  }
-  .s-item:hover .s-tag { opacity: 1; transform: translateY(-50%) translateX(0); }
+    .pcard {
+      background: var(--pb-surface);
+      border: 1px solid var(--pb-hairline);
+      border-radius: var(--pb-radius-md);
+      padding: 16px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      transition: transform 220ms ease, border-color 220ms ease;
+    }
+    .pcard:hover {
+      transform: translateY(-2px);
+      border-color: var(--shop-accent);
+    }
+    .pimg-wrap {
+      height: 148px;
+      display: grid;
+      place-items: center;
+      background: var(--pb-surface-alt);
+      border-radius: 8px;
+      margin-bottom: 12px;
+      cursor: pointer;
+    }
+    .pimg-wrap img {
+      max-height: 120px;
+      max-width: 120px;
+      object-fit: contain;
+    }
+    .pcat-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .pcat {
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--shop-accent);
+    }
+    .pname {
+      font-size: 14px;
+      font-weight: 600;
+      margin: 6px 0 5px;
+      color: var(--pb-ink);
+    }
+    .pdesc {
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--pb-ink-muted);
+      margin: 0 0 14px;
+      flex: 1;
+    }
+    .prow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .pprice {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--pb-ink);
+      font-variant-numeric: tabular-nums;
+    }
+    .padd {
+      min-height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--pb-hairline-strong);
+      background: transparent;
+      color: var(--pb-ink);
+      padding: 0 14px;
+      font-family: var(--pb-font);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .padd:hover {
+      background: var(--pb-obsidian);
+      border-color: var(--pb-obsidian);
+      color: #F4F5F7;
+    }
 
-  /* EMBEDDED LAYER 3: SOOTHING WHISPER SNOWFALL CANVAS (Zero obstruction, pointer-events: none) */
-  canvas#snowCanvas {
-    position: fixed; inset: 0; width: 100%; height: 100%; z-index: 35; pointer-events: none;
-    display: none;
-  }
-  body.snow-on canvas#snowCanvas { display: block; }
+    /* Side Stream Rail */
+    .stream-rail {
+      position: fixed;
+      top: 68px;
+      bottom: 78px;
+      right: 0;
+      width: 102px;
+      z-index: 25;
+      pointer-events: none;
+      display: none;
+      overflow: visible;
+    }
+    body.stream-on .stream-rail { display: block; }
+    @media (min-width: 900px) { .stream-rail { width: 126px; } }
+    .s-item {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      width: 78px;
+      height: 78px;
+      margin-left: -39px;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      pointer-events: auto;
+      display: grid;
+      place-items: center;
+      will-change: transform;
+    }
+    .s-item img {
+      max-width: 70px;
+      max-height: 70px;
+      object-fit: contain;
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .s-item:hover { z-index: 40; }
+    .s-item:hover img { transform: scale(1.45) translateX(-10px); }
+    .s-tag {
+      position: absolute;
+      right: 86px;
+      top: 50%;
+      transform: translateY(-50%) translateX(6px);
+      opacity: 0;
+      pointer-events: none;
+      white-space: nowrap;
+      background: var(--pb-obsidian);
+      color: #F4F5F7;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 500;
+      transition: opacity 180ms ease, transform 180ms ease;
+    }
+    .s-item:hover .s-tag { opacity: 1; transform: translateY(-50%) translateX(0); }
 
-  /* Quick-Inspect Product Sheet */
-  .modal-bg {
-    position: fixed; inset: 0; z-index: 60; background: rgba(11,42,27,0.52); backdrop-filter: blur(6px);
-    display: none; align-items: center; justify-content: center; padding: 16px;
-  }
-  .modal-bg.open { display: flex; }
-  .modal {
-    position: relative; width: 100%; max-width: 390px; background: var(--white); color: var(--ink);
-    border-radius: 24px; padding: 24px 20px 20px; text-align: center; box-shadow: 0 28px 64px rgba(11,42,27,0.28);
-  }
-  .modal img { height: 140px; object-fit: contain; filter: drop-shadow(0 16px 18px rgba(11,42,27,0.18)); }
-  .sizes { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 14px 0; }
-  .sz { border: 1px solid var(--line); background: var(--bg); color: var(--muted); border-radius: 10px; padding: 7px 11px; font-size: 11.5px; font-weight: 600; cursor: pointer; }
-  .sz.on { border-color: var(--forest); background: var(--forest); color: #FFFFFF; }
+    canvas#snowCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 35;
+      pointer-events: none;
+      display: none;
+    }
+    body.snow-on canvas#snowCanvas { display: block; }
 
-  /* FLOATING PLAY BRAND BEFORE/AFTER LAYER BAR (Bottom Dock) */
-  .pb-dock {
-    position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); z-index: 50;
-    width: calc(100% - 24px); max-width: 680px;
-    background: rgba(7,26,17,0.92); backdrop-filter: blur(14px); color: #F5F7F5;
-    border: 1px solid rgba(228,201,138,0.42); border-radius: 18px; padding: 8px 10px;
-    display: flex; align-items: center; gap: 6px; overflow-x: auto;
-    box-shadow: 0 18px 44px rgba(0,0,0,0.34);
-  }
-  .pb-lbl { font-size: 9.5px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #E4C98A; padding: 0 6px; flex-shrink: 0; }
-  .pb-tog {
-    flex-shrink: 0; min-height: 36px; border-radius: 11px; border: 1px solid rgba(228,201,138,0.24);
-    background: rgba(255,255,255,0.06); color: #CFE0D5; font-size: 11.5px; font-weight: 600;
-    padding: 0 12px; cursor: pointer; transition: all .2s ease;
-  }
-  .pb-tog.on { background: #E3F6A4; color: #071A11; border-color: #E3F6A4; font-weight: 700; }
-  .toast {
-    position: fixed; top: 76px; left: 50%; transform: translateX(-50%); z-index: 70;
-    background: var(--forest); color: #E3F6A4; padding: 8px 16px; border-radius: 999px;
-    font-size: 12px; font-weight: 600; display: none; box-shadow: 0 12px 28px rgba(0,0,0,0.2);
-  }
-</style>
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(13, 14, 16, 0.56);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      position: relative;
+      width: 100%;
+      max-width: 400px;
+      background: var(--pb-surface);
+      color: var(--pb-ink);
+      border: 1px solid var(--pb-hairline);
+      border-radius: var(--pb-radius-lg);
+      padding: 26px 22px 22px;
+      text-align: center;
+    }
+    .modal img { height: 140px; object-fit: contain; }
+    .sizes {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin: 16px 0;
+    }
+    .sz {
+      border: 1px solid var(--pb-hairline-strong);
+      background: var(--pb-surface-alt);
+      color: var(--pb-ink-muted);
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-family: var(--pb-font);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .sz.on {
+      border-color: var(--pb-obsidian);
+      background: var(--pb-obsidian);
+      color: #F4F5F7;
+    }
+
+    .pb-dock {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+      width: calc(100% - 24px);
+      max-width: 680px;
+      background: rgba(13, 14, 16, 0.94);
+      backdrop-filter: blur(14px);
+      color: #F4F5F7;
+      border: 1px solid rgba(244, 245, 247, 0.14);
+      border-radius: 14px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+    }
+    .pb-lbl {
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #A4AAB5;
+      padding: 0 8px;
+      flex-shrink: 0;
+    }
+    .pb-tog {
+      flex-shrink: 0;
+      min-height: 36px;
+      border-radius: 8px;
+      border: 1px solid rgba(244, 245, 247, 0.16);
+      background: rgba(255, 255, 255, 0.04);
+      color: #D1D5DB;
+      font-family: var(--pb-font);
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 0 12px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+    }
+    .pb-tog.on {
+      background: #F4F5F7;
+      color: #0D0E10;
+      border-color: #F4F5F7;
+      font-weight: 600;
+    }
+    @media (max-width: 520px) {
+      body { padding-bottom: 132px; }
+      .pb-dock {
+        flex-wrap: wrap;
+        justify-content: center;
+        overflow-x: visible;
+        row-gap: 6px;
+        padding: 8px;
+      }
+      .pb-lbl {
+        flex: 1 0 100%;
+        text-align: center;
+        padding: 1px 0 0;
+      }
+      .pb-tog {
+        padding: 0 10px;
+        font-size: 11px;
+      }
+    }
+    .toast {
+      position: fixed;
+      top: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 70;
+      background: var(--pb-obsidian);
+      color: #F4F5F7;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      display: none;
+    }
+  </style>
 </head>
-<body class="orbit-on snow-on">
-<div class="ann">Soil Association Certified Organic · Free UK Delivery Over £35 · Live Storefront Preview</div>
-<nav class="nav">
-  <div class="nav-in">
-    <a class="logo" href="./">Nature's Root</a>
-    <div class="nav-links">
-      <a href="#range">Superfoods</a>
-      <a href="#range">GoMush® Extracts</a>
-      <a href="#range">Ayurvedic Herbs</a>
-      <a href="./alchemist.html">Blend Lab</a>
-    </div>
-    <button id="bagBtn" class="bag-btn">Basket £0.00</button>
-  </div>
-</nav>
-
-<main class="container">
-  <section class="hero">
-    <div>
-      <p class="eyebrow">Organic Superfoods &amp; Botanicals</p>
-      <h1>Pure daily rituals, harvested with care.</h1>
-      <p class="lead">
-        Explore Nature's Root's full organic catalogue — toggle the Play Brand layers at the bottom to compare a standard static 2D storefront against a calm, living webshop.
-      </p>
-      <div class="hero-ctas">
-        <button class="btn-primary" onclick="document.getElementById('range').scrollIntoView({behavior:'smooth'})">Shop Bestsellers</button>
-        <button class="btn-ghost" onclick="window.location.href='./alchemist.html'">Open Blend Alchemist</button>
+<body class="orbit-on snow-on" data-surface="titanium">
+  <div class="ann" id="annBar">Loading store preview...</div>
+  <nav class="nav">
+    <div class="nav-in">
+      <a class="logo" id="brandLogo" href="index.html">Storefront</a>
+      <div class="nav-links" id="navLinks"></div>
+      <div class="nav-right">
+        <div id="pbConfigSwitcher"></div>
+        <button id="bagBtn" class="bag-btn" type="button">Basket GBP 0.00</button>
       </div>
     </div>
+  </nav>
 
-    <div class="hero-visual">
-      <!-- BEFORE: Ordinary Static 2D Hero -->
-      <div class="static-hero">
-        <img id="staticImg" src="" alt="Organic Cacao Powder" />
-      </div>
-
-      <!-- AFTER: Seamless 60fps 30-Degree Living Product Orbit in Nature's Root's own light palette -->
-      <div id="orbitStage" class="orbit-stage">
-        <div class="orbit-ring"></div>
-        <button id="hubBtn" class="orbit-hub" type="button">
-          <span style="font-size:8px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#B6924E">Range</span>
-          <span id="hubLbl" style="font-size:12px;font-weight:700;margin-top:2px">All</span>
-          <span style="font-size:8.5px;color:#4C6B5B;margin-top:1px">Tap hub</span>
-        </button>
-        <div id="orbitItems"></div>
-        <div class="orbit-caption">
-          <div>
-            <strong id="orbName" style="color:#0B2A1B"></strong>
-            <span id="orbPrice" style="color:#4C6B5B;margin-left:6px"></span>
-          </div>
-          <button id="orbInspect" type="button" style="border:0;background:#0B2A1B;color:#FFF;border-radius:999px;padding:5px 12px;font-size:11px;font-weight:600;cursor:pointer">Inspect</button>
+  <main class="container">
+    <section class="hero">
+      <div>
+        <p class="eyebrow" id="heroEyebrow">Loading...</p>
+        <h1 id="heroTitle">Loading storefront...</h1>
+        <p class="lead" id="heroLead"></p>
+        <div class="hero-ctas">
+          <button class="pb-btn-cta" id="heroPrimaryBtn" type="button">Explore Collection</button>
+          <a class="pb-btn-ghost" id="heroSecondaryLink" href="alchemist.html">Open Blend Lab</a>
         </div>
       </div>
-    </div>
-  </section>
 
-  <div id="range" class="sec-head">
-    <h2>Shop the Organic Collection</h2>
-    <span style="font-size:12px;color:var(--muted)">12 real Nature's Root products</span>
-  </div>
-  <section id="grid" class="grid"></section>
-</main>
+      <div class="hero-visual">
+        <div class="static-hero">
+          <img id="staticImg" src="" alt="Featured product" />
+        </div>
 
-<!-- Calm Living Side-Stream -->
-<aside id="streamRail" class="stream-rail" aria-label="Living product cascade"></aside>
-
-<!-- Soothing Whisper Snowfall -->
-<canvas id="snowCanvas"></canvas>
-
-<!-- Product Quick-Inspect Modal -->
-<div id="modalBg" class="modal-bg"><div id="modalCard" class="modal"></div></div>
-<div id="toast" class="toast"></div>
-
-<!-- Before / After Play Brand Layer Switcher -->
-<div class="pb-dock" role="toolbar" aria-label="Toggle Play Brand embedded layers">
-  <span class="pb-lbl">Play Brand</span>
-  <button id="tOff" class="pb-tog">Static 2D</button>
-  <button id="tOrbit" class="pb-tog on">30° Hero Orbit</button>
-  <button id="tStream" class="pb-tog">Side Stream</button>
-  <button id="tSnow" class="pb-tog on">Soothing Snow</button>
-  <a href="./alchemist.html" class="pb-tog" style="text-decoration:none;display:inline-flex;align-items:center">Blend Lab ↗</a>
-</div>
-
-<script>
-const PRODS = [{"id": "organic-cacao-powder", "name": "Organic Cacao Powder", "cat": "Cacao", "price": 6.99, "priceStr": "\u00a36.99", "perCup": 0.28, "variants": [{"size": "125g", "price": 6.99}, {"size": "250g", "price": 12.99}, {"size": "500g", "price": 22.99}, {"size": "1kg", "price": 39.99}], "blurb": "Peruvian fat-reduced organic cacao for rich hot drinks & baking.", "img": "./assets/nr/organic-cacao-powder.webp"}, {"id": "gomush-lions-mane-mushroom-extract-powder", "name": "GoMush\u00ae Lion's Mane", "cat": "Mushrooms", "price": 44.0, "priceStr": "\u00a344.00", "perCup": 1.47, "variants": [{"size": "60g", "price": 44.0}], "blurb": "2,000mg dual-extract fruiting body for daily focus & clarity.", "img": "./assets/nr/gomush-lions-mane-mushroom-extract-powder.webp"}, {"id": "organic-matcha-green-tea-powder", "name": "Organic Matcha Green Tea", "cat": "Superfoods", "price": 8.5, "priceStr": "\u00a38.50", "perCup": 0.14, "variants": [{"size": "60g", "price": 8.5}, {"size": "125g", "price": 13.99}, {"size": "250g", "price": 23.99}, {"size": "500g", "price": 42.99}], "blurb": "Stone-ground ceremonial grade matcha for calm clean energy.", "img": "./assets/nr/organic-matcha-green-tea-powder.webp"}, {"id": "organic-ashwagandha-powder", "name": "Organic Ashwagandha", "cat": "Ayurvedic", "price": 8.49, "priceStr": "\u00a38.49", "perCup": 0.21, "variants": [{"size": "125g", "price": 8.49}, {"size": "250g", "price": 12.99}, {"size": "500g", "price": 22.99}, {"size": "1kg", "price": 41.99}], "blurb": "Traditional KSM-grade root powder for evening calm & balance.", "img": "./assets/nr/organic-ashwagandha-powder.webp"}, {"id": "gomush-reishi-mushroom-extract-powder", "name": "GoMush\u00ae Reishi Extract", "cat": "Mushrooms", "price": 44.0, "priceStr": "\u00a344.00", "perCup": 1.47, "variants": [{"size": "60g", "price": 44.0}], "blurb": "Soothing evening mushroom extract for rest & immunity.", "img": "./assets/nr/gomush-reishi-mushroom-extract-powder.webp"}, {"id": "premium-shilajit-resin", "name": "Premium Shilajit Resin", "cat": "Ayurvedic", "price": 29.99, "priceStr": "\u00a329.99", "perCup": 0.5, "variants": [{"size": "30g", "price": 29.99}, {"size": "50g", "price": 47.99}], "blurb": "Pure Himalayan mineral resin rich in fulvic acid.", "img": "./assets/nr/premium-shilajit-resin.webp"}, {"id": "organic-cacao-nibs", "name": "Organic Cacao Nibs", "cat": "Cacao", "price": 10.99, "priceStr": "\u00a310.99", "perCup": 0.44, "variants": [{"size": "125g", "price": 10.99}, {"size": "500g", "price": 28.57}], "blurb": "Crunchy raw Peruvian cacao nibs for bowls & smoothies.", "img": "./assets/nr/organic-cacao-nibs.webp"}, {"id": "organic-turmeric-powder", "name": "Organic Turmeric Powder", "cat": "Ayurvedic", "price": 8.49, "priceStr": "\u00a38.49", "perCup": 0.17, "variants": [{"size": "125g", "price": 8.49}, {"size": "250g", "price": 11.49}, {"size": "500g", "price": 16.99}, {"size": "1kg", "price": 28.99}], "blurb": "High-curcumin golden root for warming lattes & cooking.", "img": "./assets/nr/organic-turmeric-powder.webp"}, {"id": "organic-acai-powder", "name": "Organic Acai Powder", "cat": "Superfoods", "price": 16.99, "priceStr": "\u00a316.99", "perCup": 0.57, "variants": [{"size": "125g", "price": 16.99}, {"size": "500g", "price": 44.17}], "blurb": "Freeze-dried wild Amazonian berry packed with antioxidants.", "img": "./assets/nr/organic-acai-powder.webp"}, {"id": "organic-tulsi-powder", "name": "Organic Tulsi (Holy Basil)", "cat": "Ayurvedic", "price": 10.49, "priceStr": "\u00a310.49", "perCup": 0.26, "variants": [{"size": "125g", "price": 10.49}, {"size": "500g", "price": 27.27}], "blurb": "Soil Association certified adaptogenic herbal infusion.", "img": "./assets/nr/organic-tulsi-powder.webp"}, {"id": "gomush-cordyceps-mushroom-extract-powder", "name": "GoMush\u00ae Cordyceps", "cat": "Mushrooms", "price": 44.0, "priceStr": "\u00a344.00", "perCup": 1.47, "variants": [{"size": "60g", "price": 44.0}], "blurb": "Natural stamina & endurance extract for active mornings.", "img": "./assets/nr/gomush-cordyceps-mushroom-extract-powder.webp"}, {"id": "organic-spirulina-powder", "name": "Organic Spirulina", "cat": "Superfoods", "price": 6.99, "priceStr": "\u00a36.99", "perCup": 0.17, "variants": [{"size": "125g", "price": 6.99}, {"size": "250g", "price": 9.5}, {"size": "500g", "price": 13.99}, {"size": "1kg", "price": 23.99}], "blurb": "Nutrient-dense blue-green algae for daily green smoothies.", "img": "./assets/nr/organic-spirulina-powder.webp"}];
-document.getElementById("staticImg").src = PRODS[0].img;
-let basket = 0;
-
-function toast(m) {
-  const t = document.getElementById("toast");
-  t.textContent = m; t.style.display = "block";
-  clearTimeout(window._tt); window._tt = setTimeout(() => t.style.display = "none", 2200);
-}
-
-function addBag(p, v) {
-  const vr = v || p.variants[0];
-  basket += vr.price;
-  document.getElementById("bagBtn").textContent = `Basket £${basket.toFixed(2)}`;
-  toast(`Added ${p.name} (${vr.size})`);
-}
-
-function openInspect(p) {
-  let vi = 0;
-  const bg = document.getElementById("modalBg"), card = document.getElementById("modalCard");
-  function draw() {
-    const vr = p.variants[vi];
-    card.innerHTML = `
-      <button id="mX" style="position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--bg);font-size:18px;cursor:pointer">×</button>
-      <img src="${p.img}" alt="${p.name}" />
-      <p class="eyebrow" style="margin-top:8px">${p.cat} · £${p.perCup.toFixed(2)} / serving</p>
-      <h3 style="font-family:Georgia,serif;font-size:20px;font-weight:500;margin:4px 0 6px">${p.name}</h3>
-      <p style="font-size:12.5px;color:var(--muted);margin:0">${p.blurb}</p>
-      <div class="sizes">
-        ${p.variants.map((x, idx) => `<button class="sz ${idx===vi?'on':''}" data-i="${idx}">${x.size} · £${x.price.toFixed(2)}</button>`).join("")}
+        <div id="orbitStage" class="orbit-stage">
+          <div class="orbit-ring"></div>
+          <button id="hubBtn" class="orbit-hub" type="button">
+            <span style="font-size:8px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--shop-accent)">Range</span>
+            <span id="hubLbl" style="font-size:12px;font-weight:600;margin-top:2px">All</span>
+            <span style="font-size:8.5px;color:var(--pb-ink-soft);margin-top:1px">Tap hub</span>
+          </button>
+          <div id="orbitItems"></div>
+          <div class="orbit-caption">
+            <div>
+              <strong id="orbName" style="color:var(--pb-ink)"></strong>
+              <span id="orbPrice" style="color:var(--pb-ink-muted);margin-left:6px;font-variant-numeric:tabular-nums"></span>
+            </div>
+            <button id="orbInspect" type="button" style="border:1px solid var(--pb-hairline-strong);background:var(--pb-obsidian);color:#F4F5F7;border-radius:999px;padding:5px 12px;font-size:11px;font-weight:600;cursor:pointer">Inspect</button>
+          </div>
+        </div>
       </div>
-      <button id="mAdd" class="btn-primary" style="width:100%">Add ${vr.size} to basket — £${vr.price.toFixed(2)}</button>
-    `;
-    card.querySelectorAll("[data-i]").forEach(b => b.onclick = () => { vi = Number(b.dataset.i); draw(); });
-    document.getElementById("mX").onclick = () => bg.classList.remove("open");
-    document.getElementById("mAdd").onclick = () => { addBag(p, vr); bg.classList.remove("open"); };
-  }
-  draw();
-  bg.classList.add("open");
-}
-document.getElementById("modalBg").onclick = (e) => { if (e.target.id === "modalBg") e.target.classList.remove("open"); };
+    </section>
 
-// Render real Nature's Root product grid
-document.getElementById("grid").innerHTML = PRODS.map((p, i) => `
-  <article class="pcard">
-    <div class="pimg-wrap" style="cursor:pointer" data-open="${i}"><img src="${p.img}" alt="${p.name}" /></div>
-    <span class="pcat">${p.cat}</span>
-    <h3 class="pname">${p.name}</h3>
-    <p class="pdesc">${p.blurb}</p>
-    <div class="prow">
-      <span class="pprice">${p.priceStr}</span>
-      <button class="padd" data-add="${i}">Add</button>
+    <div id="range" class="sec-head">
+      <h2 id="collectionHeading">Collection</h2>
+      <span id="collectionMeta" style="font-size:12px;color:var(--pb-ink-muted)">EXAMPLE DATA</span>
     </div>
-  </article>`).join("");
-document.querySelectorAll("[data-open]").forEach(el => el.onclick = () => openInspect(PRODS[Number(el.dataset.open)]));
-document.querySelectorAll("[data-add]").forEach(el => el.onclick = () => addBag(PRODS[Number(el.dataset.add)]));
+    <section id="grid" class="grid"></section>
 
-// --- LAYER 1: 60FPS 30-DEGREE HERO ORBIT (Light Botanical Edition) ---
-const orbitStage = document.getElementById("orbitStage");
-const orbitWrap = document.getElementById("orbitItems");
-let orbitCat = "All", orbitRot = 0, orbitVel = 0, orbitTarget = null, orbitDrag = false, lastX = 0, moved = false;
-let orbitList = PRODS.slice(0, 8), orbitImgs = [], frontProd = PRODS[0];
+    <div id="commercialOfferMount"></div>
+  </main>
 
-function buildOrbitNodes() {
-  orbitList = orbitCat === "All" ? PRODS.slice(0, 8) : PRODS.filter(p => p.cat === orbitCat);
-  document.getElementById("hubLbl").textContent = orbitCat;
-  orbitWrap.innerHTML = orbitList.map((p, i) => `<img class="orbit-item" data-oi="${i}" draggable="false" src="${p.img}" alt="${p.name}" />`).join("");
-  orbitImgs = Array.from(orbitWrap.querySelectorAll(".orbit-item"));
-  orbitImgs.forEach((im, idx) => im.onclick = (e) => {
-    if (moved) return;
-    e.stopPropagation();
-    orbitVel = 0;
-    const des = -(idx / orbitList.length) * Math.PI * 2;
-    let d = (des - orbitRot) % (Math.PI*2); if (d > Math.PI) d -= Math.PI*2; if (d < -Math.PI) d += Math.PI*2;
-    orbitTarget = orbitRot + d;
-  });
-}
-buildOrbitNodes();
+  <aside id="streamRail" class="stream-rail" aria-label="Living product cascade"></aside>
+  <canvas id="snowCanvas"></canvas>
 
-document.getElementById("hubBtn").onclick = () => {
-  const cats = ["All", "Cacao", "Mushrooms", "Ayurvedic", "Superfoods"];
-  orbitCat = cats[(cats.indexOf(orbitCat) + 1) % cats.length];
-  orbitRot = 0; orbitVel = 0; orbitTarget = null;
-  buildOrbitNodes();
-};
-document.getElementById("orbInspect").onclick = () => openInspect(frontProd);
+  <div id="modalBg" class="modal-bg"><div id="modalCard" class="modal"></div></div>
+  <div id="toast" class="toast"></div>
 
-orbitStage.onpointerdown = (e) => {
-  if (e.target.closest("button")) return;
-  orbitDrag = true; moved = false; lastX = e.clientX; orbitVel = 0; orbitTarget = null;
-  try { orbitStage.setPointerCapture(e.pointerId); } catch {}
-};
-orbitStage.onpointermove = (e) => {
-  if (!orbitDrag) return;
-  const dx = e.clientX - lastX; lastX = e.clientX;
-  if (Math.abs(dx) > 2) moved = true;
-  orbitRot += dx * 0.011; orbitVel = dx * 0.011;
-};
-orbitStage.onpointerup = () => { orbitDrag = false; };
-orbitStage.onwheel = (e) => {
-  e.preventDefault(); orbitTarget = null;
-  const d = (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * 0.004;
-  orbitRot -= d; orbitVel = -d * 0.35;
-};
+  <div class="pb-dock" role="toolbar" aria-label="Toggle Play Brand embedded layers">
+    <span class="pb-lbl">Play Brand</span>
+    <button id="tOff" class="pb-tog" type="button">Static 2D</button>
+    <button id="tOrbit" class="pb-tog on" type="button">30-Deg Orbit</button>
+    <button id="tStream" class="pb-tog" type="button">Side Stream</button>
+    <button id="tSnow" class="pb-tog on" type="button">Ambient Drift</button>
+    <a id="dockBlendLink" href="alchemist.html" class="pb-tog">Blend Lab</a>
+  </div>
 
-// --- LAYER 2: CALM LIVING SIDE-STREAM ---
-const rail = document.getElementById("streamRail");
-let streamHover = false, streamSpeed = 0.65;
-const streamNodes = PRODS.map((p, idx) => {
-  const b = document.createElement("button");
-  b.className = "s-item";
-  b.innerHTML = `<img src="${p.img}" alt="${p.name}" draggable="false" /><span class="s-tag">${p.name} · ${p.priceStr}</span>`;
-  b.onpointerenter = () => { streamHover = true; };
-  b.onpointerleave = () => { streamHover = false; };
-  b.onclick = () => openInspect(p);
-  rail.appendChild(b);
-  return { el: b, y: idx * 96 - 96, ph: idx * 0.8 };
-});
+  <script src="assets/js/client-config.js"></script>
+  <script>
+    (async function () {
+      const PB = window.PBClientConfig;
+      const config = await PB.loadClientConfig();
+      const currency = (config.locale && config.locale.currency) || "GBP";
+      const PRODS = (config.storefront && config.storefront.featuredProducts) || [];
 
-// --- LAYER 3: SOOTHING WHISPER SNOWFALL (Ultra-calm, delicate, never busy) ---
-const sc = document.getElementById("snowCanvas");
-const sctx = sc.getContext("2d");
-let SW = window.innerWidth, SH = window.innerHeight;
-function resizeSnow() {
-  SW = window.innerWidth; SH = window.innerHeight;
-  sc.width = SW; sc.height = SH;
-}
-resizeSnow();
-window.addEventListener("resize", resizeSnow);
-const flakes = Array.from({length: 34}, () => ({
-  x: Math.random() * SW, y: Math.random() * SH,
-  r: 1.8 + Math.random() * 2.8,
-  vy: 0.32 + Math.random() * 0.45,
-  ph: Math.random() * 6.28,
-  al: 0.25 + Math.random() * 0.38
-}));
+      PB.renderConfigSwitcher(document.getElementById("pbConfigSwitcher"), config);
+      PB.renderCommercialFooter(document.getElementById("commercialOfferMount"), config);
 
-// Master 60fps loop
-function tick() {
-  // Update Orbit
-  if (document.body.classList.contains("orbit-on")) {
-    if (!orbitDrag) {
-      if (orbitTarget !== null) {
-        const diff = orbitTarget - orbitRot;
-        orbitRot += diff * 0.14;
-        if (Math.abs(diff) < 0.002) { orbitRot = orbitTarget; orbitTarget = null; }
-      } else if (Math.abs(orbitVel) > 0.0007) {
-        orbitRot += orbitVel; orbitVel *= 0.92;
-      } else {
-        orbitRot += 0.0018; // Ultra-gentle calming drift
+      document.title = config.brand.name + " · Live Storefront · Play Brand";
+      document.getElementById("annBar").textContent = config.brand.announcement;
+      document.getElementById("brandLogo").textContent = config.brand.name;
+      document.getElementById("heroEyebrow").textContent = config.storefront.eyebrow;
+      document.getElementById("heroTitle").textContent = config.storefront.headline;
+      document.getElementById("heroLead").textContent = config.storefront.lead;
+      document.getElementById("heroPrimaryBtn").textContent = config.storefront.primaryCtaLabel;
+      document.getElementById("heroSecondaryLink").textContent = config.storefront.secondaryCtaLabel;
+      document.getElementById("heroSecondaryLink").href = PB.withActiveConfig(config.storefront.secondaryCtaHref);
+      document.getElementById("dockBlendLink").href = PB.withActiveConfig("alchemist.html");
+      document.getElementById("collectionHeading").textContent = config.storefront.collectionHeading;
+      document.getElementById("collectionMeta").textContent =
+        PRODS.length + " featured items · " + config.brand.name + " · " + config.dataLabel;
+
+      document.getElementById("navLinks").innerHTML = (config.nav || [])
+        .map((n) => '<a href="' + PB.escapeHtml(PB.withActiveConfig(n.href)) + '">' + PB.escapeHtml(n.label) + "</a>")
+        .join("");
+
+      document.getElementById("heroPrimaryBtn").onclick = () => {
+        document.getElementById("range").scrollIntoView({ behavior: "smooth" });
+      };
+
+      if (PRODS.length) {
+        document.getElementById("staticImg").src = PRODS[0].img;
+        document.getElementById("staticImg").alt = PRODS[0].name;
       }
-    }
-    let best = 0, bestZ = -9;
-    const tilt = 0.5;
-    for (let i = 0; i < orbitList.length; i++) {
-      const a = (i / orbitList.length) * Math.PI * 2 + orbitRot;
-      const x = Math.sin(a) * 124, z = Math.cos(a), y = z * 102 * tilt;
-      if (z > bestZ) { bestZ = z; best = i; }
-      const norm = (z + 1) / 2;
-      const sc = 0.56 + norm * 0.62;
-      const im = orbitImgs[i];
-      if (im) {
-        im.style.transform = `translate3d(calc(-50% + ${x.toFixed(1)}px), calc(-50% + ${y.toFixed(1)}px), 0) scale(${sc.toFixed(3)})`;
-        im.style.opacity = (0.36 + norm * 0.64).toFixed(2);
-        im.style.zIndex = String(Math.round(10 + norm * 30));
-        im.style.filter = z < -0.25 ? "blur(1.1px)" : "drop-shadow(0 16px 18px rgba(11,42,27,0.22))";
+
+      let basket = 0;
+      document.getElementById("bagBtn").textContent = "Basket " + PB.formatMoney(0, currency);
+
+      function toast(m) {
+        const t = document.getElementById("toast");
+        t.textContent = m;
+        t.style.display = "block";
+        clearTimeout(window._tt);
+        window._tt = setTimeout(() => { t.style.display = "none"; }, 2200);
       }
-    }
-    frontProd = orbitList[best];
-    document.getElementById("orbName").textContent = frontProd.name;
-    document.getElementById("orbPrice").textContent = frontProd.priceStr;
-  }
 
-  // Update Calm Side Stream
-  if (document.body.classList.contains("stream-on")) {
-    const targetSp = streamHover ? 0 : 0.65;
-    streamSpeed += (targetSp - streamSpeed) * 0.12;
-    const totalH = streamNodes.length * 96;
-    streamNodes.forEach(n => {
-      n.y += streamSpeed;
-      if (n.y > totalH - 96) n.y -= totalH;
-      const sw = Math.sin(n.y * 0.014 + n.ph) * 4;
-      n.el.style.transform = `translate3d(${sw.toFixed(1)}px, ${n.y.toFixed(1)}px, 0)`;
-    });
-  }
+      function addBag(p, v) {
+        const vr = v || p.variants[0];
+        basket += vr.price;
+        document.getElementById("bagBtn").textContent = "Basket " + PB.formatMoney(basket, currency);
+        toast("Added " + p.name + " (" + vr.size + ")");
+      }
 
-  // Update Soothing Whisper Snowfall
-  if (document.body.classList.contains("snow-on")) {
-    sctx.clearRect(0, 0, SW, SH);
-    flakes.forEach(f => {
-      f.y += f.vy; f.ph += 0.012; f.x += Math.sin(f.ph) * 0.35;
-      if (f.y > SH + 8) { f.y = -8; f.x = Math.random() * SW; }
-      const g = sctx.createRadialGradient(f.x, f.y, 0.2, f.x, f.y, f.r * 1.4);
-      g.addColorStop(0, `rgba(255,255,255,${f.al.toFixed(2)})`);
-      g.addColorStop(0.6, `rgba(218,232,224,${(f.al*0.55).toFixed(2)})`);
-      g.addColorStop(1, "rgba(255,255,255,0)");
-      sctx.fillStyle = g;
-      sctx.beginPath(); sctx.arc(f.x, f.y, f.r * 1.4, 0, Math.PI*2); sctx.fill();
-    });
-  }
+      function openInspect(p) {
+        let vi = 0;
+        const bg = document.getElementById("modalBg");
+        const card = document.getElementById("modalCard");
+        function draw() {
+          const vr = p.variants[vi];
+          const perServingHtml = p.perCup > 0
+            ? " · " + PB.formatMoney(p.perCup, currency) + " / serving"
+            : "";
+          card.innerHTML =
+            '<button id="mX" type="button" style="position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:50%;border:1px solid var(--pb-hairline-strong);background:var(--pb-surface-alt);font-size:16px;cursor:pointer">&times;</button>' +
+            '<img src="' + PB.escapeHtml(p.img) + '" alt="' + PB.escapeHtml(p.name) + '" />' +
+            '<p class="eyebrow" style="margin-top:10px">' + PB.escapeHtml(p.cat) + PB.escapeHtml(perServingHtml) + "</p>" +
+            '<h3 style="font-size:19px;font-weight:600;margin:6px 0">' + PB.escapeHtml(p.name) + "</h3>" +
+            (p.externalUseOnly ? '<div style="margin-bottom:8px">' + PB.externalUseBadgeHtml(p) + "</div>" : "") +
+            '<p style="font-size:12.5px;color:var(--pb-ink-muted);margin:0">' + PB.escapeHtml(p.blurb) + "</p>" +
+            '<div class="sizes">' +
+            p.variants.map((x, idx) =>
+              '<button type="button" class="sz ' + (idx === vi ? "on" : "") + '" data-i="' + idx + '">' +
+              PB.escapeHtml(x.size) + " · " + PB.escapeHtml(PB.formatMoney(x.price, currency)) + "</button>"
+            ).join("") +
+            "</div>" +
+            '<button id="mAdd" type="button" class="pb-btn-cta" style="width:100%">Add ' + PB.escapeHtml(vr.size) + " to basket — " + PB.escapeHtml(PB.formatMoney(vr.price, currency)) + "</button>";
+          card.querySelectorAll("[data-i]").forEach((b) => {
+            b.onclick = () => { vi = Number(b.dataset.i); draw(); };
+          });
+          document.getElementById("mX").onclick = () => bg.classList.remove("open");
+          document.getElementById("mAdd").onclick = () => { addBag(p, vr); bg.classList.remove("open"); };
+        }
+        draw();
+        bg.classList.add("open");
+      }
 
-  requestAnimationFrame(tick);
-}
-requestAnimationFrame(tick);
+      document.getElementById("modalBg").onclick = (e) => {
+        if (e.target.id === "modalBg") e.target.classList.remove("open");
+      };
 
-// Before / After Dock Controls
-function syncDock() {
-  const o = document.body.classList.contains("orbit-on");
-  const s = document.body.classList.contains("stream-on");
-  const w = document.body.classList.contains("snow-on");
-  document.getElementById("tOff").classList.toggle("on", !o && !s && !w);
-  document.getElementById("tOrbit").classList.toggle("on", o);
-  document.getElementById("tStream").classList.toggle("on", s);
-  document.getElementById("tSnow").classList.toggle("on", w);
-}
-document.getElementById("tOff").onclick = () => { document.body.classList.remove("orbit-on","stream-on","snow-on"); syncDock(); };
-document.getElementById("tOrbit").onclick = () => { document.body.classList.toggle("orbit-on"); syncDock(); };
-document.getElementById("tStream").onclick = () => { document.body.classList.toggle("stream-on"); syncDock(); };
-document.getElementById("tSnow").onclick = () => { document.body.classList.toggle("snow-on"); syncDock(); };
-</script>
+      document.getElementById("grid").innerHTML = PRODS.map((p, i) =>
+        '<article class="pcard">' +
+        '<div class="pimg-wrap" data-open="' + i + '"><img src="' + PB.escapeHtml(p.img) + '" alt="' + PB.escapeHtml(p.name) + '" /></div>' +
+        '<div class="pcat-row"><span class="pcat">' + PB.escapeHtml(p.cat) + "</span>" + PB.externalUseBadgeHtml(p) + "</div>" +
+        '<h3 class="pname">' + PB.escapeHtml(p.name) + "</h3>" +
+        '<p class="pdesc">' + PB.escapeHtml(p.blurb) + "</p>" +
+        '<div class="prow"><span class="pprice">' + PB.escapeHtml(PB.formatMoney(p.price, currency)) + "</span>" +
+        '<button type="button" class="padd" data-add="' + i + '">Add</button></div>' +
+        "</article>"
+      ).join("");
+
+      document.querySelectorAll("[data-open]").forEach((el) => {
+        el.onclick = () => openInspect(PRODS[Number(el.dataset.open)]);
+      });
+      document.querySelectorAll("[data-add]").forEach((el) => {
+        el.onclick = () => addBag(PRODS[Number(el.dataset.add)]);
+      });
+
+      // Layer 1: 30-Degree Hero Orbit
+      const orbitStage = document.getElementById("orbitStage");
+      const orbitWrap = document.getElementById("orbitItems");
+      const uniqueCats = ["All"].concat(Array.from(new Set(PRODS.map((p) => p.cat))));
+      let orbitCat = "All", orbitRot = 0, orbitVel = 0, orbitTarget = null, orbitDrag = false, lastX = 0, moved = false;
+      let orbitList = PRODS.slice(0, 8), orbitImgs = [], frontProd = PRODS[0];
+
+      function buildOrbitNodes() {
+        orbitList = orbitCat === "All" ? PRODS.slice(0, 8) : PRODS.filter((p) => p.cat === orbitCat);
+        document.getElementById("hubLbl").textContent = orbitCat;
+        orbitWrap.innerHTML = orbitList.map((p, i) =>
+          '<img class="orbit-item" data-oi="' + i + '" draggable="false" src="' + PB.escapeHtml(p.img) + '" alt="' + PB.escapeHtml(p.name) + '" />'
+        ).join("");
+        orbitImgs = Array.from(orbitWrap.querySelectorAll(".orbit-item"));
+        orbitImgs.forEach((im, idx) => {
+          im.onclick = (e) => {
+            if (moved) return;
+            e.stopPropagation();
+            orbitVel = 0;
+            const des = -(idx / orbitList.length) * Math.PI * 2;
+            let d = (des - orbitRot) % (Math.PI * 2);
+            if (d > Math.PI) d -= Math.PI * 2;
+            if (d < -Math.PI) d += Math.PI * 2;
+            orbitTarget = orbitRot + d;
+          };
+        });
+      }
+      buildOrbitNodes();
+
+      document.getElementById("hubBtn").onclick = () => {
+        orbitCat = uniqueCats[(uniqueCats.indexOf(orbitCat) + 1) % uniqueCats.length];
+        orbitRot = 0; orbitVel = 0; orbitTarget = null;
+        buildOrbitNodes();
+      };
+      document.getElementById("orbInspect").onclick = () => { if (frontProd) openInspect(frontProd); };
+
+      orbitStage.onpointerdown = (e) => {
+        if (e.target.closest("button")) return;
+        orbitDrag = true; moved = false; lastX = e.clientX; orbitVel = 0; orbitTarget = null;
+        try { orbitStage.setPointerCapture(e.pointerId); } catch {}
+      };
+      orbitStage.onpointermove = (e) => {
+        if (!orbitDrag) return;
+        const dx = e.clientX - lastX; lastX = e.clientX;
+        if (Math.abs(dx) > 2) moved = true;
+        orbitRot += dx * 0.011; orbitVel = dx * 0.011;
+      };
+      orbitStage.onpointerup = () => { orbitDrag = false; };
+      orbitStage.onwheel = (e) => {
+        e.preventDefault(); orbitTarget = null;
+        const d = (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * 0.004;
+        orbitRot -= d; orbitVel = -d * 0.35;
+      };
+
+      // Layer 2: Calm Living Side-Stream
+      const rail = document.getElementById("streamRail");
+      let streamHover = false, streamSpeed = 0.65;
+      const streamNodes = PRODS.map((p, idx) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "s-item";
+        b.innerHTML = '<img src="' + PB.escapeHtml(p.img) + '" alt="' + PB.escapeHtml(p.name) + '" draggable="false" />' +
+          '<span class="s-tag">' + PB.escapeHtml(p.name) + " · " + PB.escapeHtml(PB.formatMoney(p.price, currency)) + "</span>";
+        b.onpointerenter = () => { streamHover = true; };
+        b.onpointerleave = () => { streamHover = false; };
+        b.onclick = () => openInspect(p);
+        rail.appendChild(b);
+        return { el: b, y: idx * 96 - 96, ph: idx * 0.8 };
+      });
+
+      // Layer 3: Subtle Ambient Particle Drift
+      const sc = document.getElementById("snowCanvas");
+      const sctx = sc.getContext("2d");
+      let SW = window.innerWidth, SH = window.innerHeight;
+      function resizeSnow() {
+        SW = window.innerWidth; SH = window.innerHeight;
+        sc.width = SW; sc.height = SH;
+      }
+      resizeSnow();
+      window.addEventListener("resize", resizeSnow);
+      const flakes = Array.from({ length: 30 }, () => ({
+        x: Math.random() * SW,
+        y: Math.random() * SH,
+        r: 1.6 + Math.random() * 2.4,
+        vy: 0.28 + Math.random() * 0.42,
+        ph: Math.random() * 6.28,
+        al: 0.22 + Math.random() * 0.32
+      }));
+
+      function tick() {
+        if (document.body.classList.contains("orbit-on") && orbitList.length) {
+          if (!orbitDrag) {
+            if (orbitTarget !== null) {
+              const diff = orbitTarget - orbitRot;
+              orbitRot += diff * 0.14;
+              if (Math.abs(diff) < 0.002) { orbitRot = orbitTarget; orbitTarget = null; }
+            } else if (Math.abs(orbitVel) > 0.0007) {
+              orbitRot += orbitVel; orbitVel *= 0.92;
+            } else {
+              orbitRot += 0.0018;
+            }
+          }
+          let best = 0, bestZ = -9;
+          const tilt = 0.5;
+          for (let i = 0; i < orbitList.length; i++) {
+            const a = (i / orbitList.length) * Math.PI * 2 + orbitRot;
+            const x = Math.sin(a) * 124, z = Math.cos(a), y = z * 102 * tilt;
+            if (z > bestZ) { bestZ = z; best = i; }
+            const norm = (z + 1) / 2;
+            const scale = 0.56 + norm * 0.62;
+            const im = orbitImgs[i];
+            if (im) {
+              im.style.transform = "translate3d(calc(-50% + " + x.toFixed(1) + "px), calc(-50% + " + y.toFixed(1) + "px), 0) scale(" + scale.toFixed(3) + ")";
+              im.style.opacity = (0.36 + norm * 0.64).toFixed(2);
+              im.style.zIndex = String(Math.round(10 + norm * 30));
+              im.style.filter = z < -0.25 ? "blur(1.1px)" : "drop-shadow(0 14px 16px rgba(13,14,16,0.18))";
+            }
+          }
+          frontProd = orbitList[best];
+          document.getElementById("orbName").textContent = frontProd.name;
+          document.getElementById("orbPrice").textContent = PB.formatMoney(frontProd.price, currency);
+        }
+
+        if (document.body.classList.contains("stream-on")) {
+          const targetSp = streamHover ? 0 : 0.65;
+          streamSpeed += (targetSp - streamSpeed) * 0.12;
+          const totalH = streamNodes.length * 96;
+          streamNodes.forEach((n) => {
+            n.y += streamSpeed;
+            if (n.y > totalH - 96) n.y -= totalH;
+            const sw = Math.sin(n.y * 0.014 + n.ph) * 4;
+            n.el.style.transform = "translate3d(" + sw.toFixed(1) + "px, " + n.y.toFixed(1) + "px, 0)";
+          });
+        }
+
+        if (document.body.classList.contains("snow-on")) {
+          sctx.clearRect(0, 0, SW, SH);
+          flakes.forEach((f) => {
+            f.y += f.vy; f.ph += 0.012; f.x += Math.sin(f.ph) * 0.35;
+            if (f.y > SH + 8) { f.y = -8; f.x = Math.random() * SW; }
+            const g = sctx.createRadialGradient(f.x, f.y, 0.2, f.x, f.y, f.r * 1.4);
+            g.addColorStop(0, "rgba(255,255,255," + f.al.toFixed(2) + ")");
+            g.addColorStop(1, "rgba(255,255,255,0)");
+            sctx.fillStyle = g;
+            sctx.beginPath(); sctx.arc(f.x, f.y, f.r * 1.4, 0, Math.PI * 2); sctx.fill();
+          });
+        }
+
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+
+      function syncDock() {
+        const o = document.body.classList.contains("orbit-on");
+        const s = document.body.classList.contains("stream-on");
+        const w = document.body.classList.contains("snow-on");
+        document.getElementById("tOff").classList.toggle("on", !o && !s && !w);
+        document.getElementById("tOrbit").classList.toggle("on", o);
+        document.getElementById("tStream").classList.toggle("on", s);
+        document.getElementById("tSnow").classList.toggle("on", w);
+      }
+      document.getElementById("tOff").onclick = () => { document.body.classList.remove("orbit-on", "stream-on", "snow-on"); syncDock(); };
+      document.getElementById("tOrbit").onclick = () => { document.body.classList.toggle("orbit-on"); syncDock(); };
+      document.getElementById("tStream").onclick = () => { document.body.classList.toggle("stream-on"); syncDock(); };
+      document.getElementById("tSnow").onclick = () => { document.body.classList.toggle("snow-on"); syncDock(); };
+      PB.propagateConfigLinks(document);
+    })();
+  </script>
 </body>
 </html>

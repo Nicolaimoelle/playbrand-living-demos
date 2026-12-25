@@ -1,0 +1,691 @@
+{
+  "schemaVersion": "1.0.0",
+  "configId": "natures-root",
+  "isExampleData": true,
+  "dataLabel": "EXAMPLE DATA",
+  "brand": {
+    "name": "Nature's Root",
+    "shortName": "Nature's Root",
+    "domain": "naturesroot.co.uk",
+    "storeUrl": "https://naturesroot.co.uk",
+    "tagline": "Organic Botanicals & Pantry Rituals",
+    "announcement": "Soil Association Certified Organic · Free UK Delivery Over GBP 35 · EXAMPLE DATA Preview",
+    "categoryPlural": "organic botanicals",
+    "hubKicker": "naturesroot.co.uk · EXAMPLE DATA",
+    "hubTitle": "Nature's Root Storefront",
+    "hubDescription": "Full 60-product transparent cutout catalogue embedded into a calm precision storefront.",
+    "hubBadge": "UK · 60 Products",
+    "hubThumb": "assets/ritual-f2.webp"
+  },
+  "theme": {
+    "shopAccent": "#1F4E3D",
+    "ctaGold": "#C9A96E",
+    "defaultSurface": "titanium",
+    "darkSurface": "#0D0E10",
+    "darkRaised": "#14161A",
+    "lightSurface": "#F4F5F7",
+    "lightRaised": "#FFFFFF"
+  },
+  "locale": {
+    "language": "en-GB",
+    "currency": "GBP",
+    "freeDeliveryThreshold": 35,
+    "countryName": "Great Britain",
+    "regionCode": "GB"
+  },
+  "nav": [
+    { "label": "Superfoods", "href": "#range" },
+    { "label": "GoMush Extracts", "href": "#range" },
+    { "label": "Botanical Herbs", "href": "#range" },
+    { "label": "Blend Lab", "href": "alchemist.html" }
+  ],
+  "catalog": {
+    "sourceUrl": "assets/nr-catalog-60.json",
+    "defaultPackLabel": "250g resealable kraft pouch",
+    "packSizes": [
+      { "label": "125g", "multiplier": 0.72 },
+      { "label": "250g", "multiplier": 1.0 },
+      { "label": "500g", "multiplier": 1.78 },
+      { "label": "1kg", "multiplier": 3.15 }
+    ],
+    "categoriesOrder": [
+      "All",
+      "Mushrooms",
+      "Matcha & Cacao",
+      "Superfoods",
+      "Adaptogens",
+      "Proteins & Pantry"
+    ]
+  },
+  "storefront": {
+    "eyebrow": "Organic Botanicals & Culinary Pantry · EXAMPLE DATA",
+    "headline": "Pure daily culinary rituals, harvested with care.",
+    "lead": "Explore the Nature's Root organic catalogue. Toggle the Play Brand embedded layers below to compare a static 2D storefront against a calm, living webshop.",
+    "primaryCtaLabel": "Explore Bestsellers",
+    "secondaryCtaLabel": "Open Blend Lab",
+    "secondaryCtaHref": "alchemist.html",
+    "collectionHeading": "Shop the Organic Collection",
+    "featuredProducts": [
+      {
+        "id": "organic-cacao-powder",
+        "name": "Organic Cacao Powder",
+        "cat": "Cacao",
+        "price": 6.99,
+        "perCup": 0.28,
+        "externalUseOnly": false,
+        "variants": [
+          { "size": "125g", "price": 6.99 },
+          { "size": "250g", "price": 12.99 },
+          { "size": "500g", "price": 22.99 },
+          { "size": "1kg", "price": 39.99 }
+        ],
+        "blurb": "Peruvian fat-reduced organic cacao milled for rich hot drinks and everyday baking.",
+        "img": "assets/nr/organic-cacao-powder.webp"
+      },
+      {
+        "id": "gomush-lions-mane-mushroom-extract-powder",
+        "name": "GoMush Lion's Mane",
+        "cat": "Mushrooms",
+        "price": 44.0,
+        "perCup": 1.47,
+        "externalUseOnly": false,
+        "variants": [
+          { "size": "60g", "price": 44.0 }
+        ],
+        "blurb": "Dual-extracted organic fruiting body mushroom powder for warm coffee and cacao blends.",
+        "img": "assets/nr/gomush-lions-mane-mushroom-extract-powder.webp"
+      },
+      {
+        "id": "organic-matcha-green-tea-powder",
+        "name": "Organic Matcha Green Tea",
+        "cat": "Superfoods",
+        "price": 8.5,
+        "perCup": 0.14,
+        "externalUseOnly": false,
+        "variants": [
+          { "size": "60g", "price": 8.5 },
+          { "size": "125g", "price": 13.99 },
+          { "size": "250g", "price": 23.99 },
+          { "size": "500g", "price": 42.99 }
+        ],
+        "blurb": "Stone-ground ceremonial-grade green tea powder with a smooth, vibrant vegetal taste.",
+        "img": "assets/nr/organic-matcha-green-tea-powder.webp"
+      },
+      {
+        "id": "organic-ashwagandha-powder",
+        "name": "Organic Ashwagandha",
+        "cat": "Botanicals",
+        "price": 8.49,
+        "perCup": 0.21,
+        "externalUseOnly": false,
+        "variants": [
+          { "size": "125g", "price": 8.49 },
+          { "size": "250g", "price": 12.99 },
+          { "size": "500g", "price": 22.99 },
+          { "size": "1kg", "price": 41.99 }
+        ],
+        "blurb": "Finely milled traditional botanical root powder suited to warm spiced evening drinks.",
+        "img": "assets/nr/organic-ashwagandha-powder.webp"
+      },
+      {
+        "id": "gomush-reishi-mushroom-extract-powder",
+        "name": "GoMush Reishi Extract",
+        "cat": "Mushrooms",
+        "price": 44.0,
+        "perCup": 1.47,
+        "externalUseOnly": false,
+        "variants": [
+          { "size": "60g", "price": 44.0 }
+        ],
+        "blurb": "Earthy fruiting body mushroom extract prepared for smooth evening cacao infusions.",
+        "img": "assets/nr/gomush-reishi-mushroom-extract-powder.webp"
+      },
+      {
+        "id": "premium-shilajit-resin",
+        "name": "Premium Shilajit Resin",
+        "cat": "Botanicals",
+        "price": 29.99,
+        "perCup": 0.5,
+        "externalUseOnly": false,
+        "variants": [
+          { "size": "30g", "price": 29.99 },
+          { "size": "50g", "price": 47.99 }
+        ],
+        "blurb": "Traditional mineral-rich mountain resin dissolved gently into warm water or tea.",
+        "img": "assets/nr/premium-shilajit-resin.webp"
+      },
+      {
+        "id": "organic-cacao-nibs",
+        "name": "Organic Cacao Nibs",
+        "cat": "Cacao",
+        "price": 10.99,
+        "perCup": 0.44,
+        "externalUseOnly": false,
+        "variants": [
+          { "size": "125g", "price": 10.99 },
+          { "size": "500g", "price": 28.57 }
+        ],
+        "blurb": "Crisp roasted Peruvian cacao nibs for breakfast bowls, porridge, and home baking.",
+        "img": "assets/nr/organic-cacao-nibs.webp"
+      },
+      {
+        "id": "organic-turmeric-powder",
+        "name": "Organic Turmeric Powder",
+        "cat": "Botanicals",
+        "price": 8.49,
+        "perCup": 0.17,
+        "externalUseOnly": false,
+        "variants": [
+          { "size": "125g", "price": 8.49 },
+          { "size": "250g", "price": 11.49 },
+          { "size": "500g", "price": 16.99 },
+          { "size": "1kg", "price": 28.99 }
+        ],
+        "blurb": "Aromatic golden root powder crafted for spiced lattes, broths, and kitchen recipes.",
+        "img": "assets/nr/organic-turmeric-powder.webp"
+      },
+      {
+        "id": "organic-acai-powder",
+        "name": "Organic Acai Powder",
+        "cat": "Superfoods",
+        "price": 16.99,
+        "perCup": 0.57,
+        "externalUseOnly": false,
+        "variants": [
+          { "size": "125g", "price": 16.99 },
+          { "size": "500g", "price": 44.17 }
+        ],
+        "blurb": "Freeze-dried wild Amazonian berry powder with deep purple colour for smoothie bowls.",
+        "img": "assets/nr/organic-acai-powder.webp"
+      },
+      {
+        "id": "organic-tulsi-powder",
+        "name": "Organic Tulsi (Holy Basil)",
+        "cat": "Botanicals",
+        "price": 10.49,
+        "perCup": 0.26,
+        "externalUseOnly": false,
+        "variants": [
+          { "size": "125g", "price": 10.49 },
+          { "size": "500g", "price": 27.27 }
+        ],
+        "blurb": "Soil Association certified dried holy basil leaf powder for fragrant herbal infusions.",
+        "img": "assets/nr/organic-tulsi-powder.webp"
+      },
+      {
+        "id": "gomush-cordyceps-mushroom-extract-powder",
+        "name": "GoMush Cordyceps",
+        "cat": "Mushrooms",
+        "price": 44.0,
+        "perCup": 1.47,
+        "externalUseOnly": false,
+        "variants": [
+          { "size": "60g", "price": 44.0 }
+        ],
+        "blurb": "Fine dual-extracted mushroom powder blended smoothly into morning coffee or oats.",
+        "img": "assets/nr/gomush-cordyceps-mushroom-extract-powder.webp"
+      },
+      {
+        "id": "organic-spirulina-powder",
+        "name": "Organic Spirulina",
+        "cat": "Superfoods",
+        "price": 6.99,
+        "perCup": 0.17,
+        "externalUseOnly": false,
+        "variants": [
+          { "size": "125g", "price": 6.99 },
+          { "size": "250g", "price": 9.5 },
+          { "size": "500g", "price": 13.99 },
+          { "size": "1kg", "price": 23.99 }
+        ],
+        "blurb": "Deep-green micro-algae powder finely milled for smoothies and chilled breakfast bowls.",
+        "img": "assets/nr/organic-spirulina-powder.webp"
+      }
+    ]
+  },
+  "orbit": {
+    "eyebrow": "30-Degree Spatial Stage",
+    "allLabel": "Botanicals",
+    "searchPlaceholder": "Filter catalogue...",
+    "footerNote": "Virtualised 8-slot 30-degree ring · Scales cleanly from 6 to 500+ items · EXAMPLE DATA"
+  },
+  "stream": {
+    "eyebrow": "Organic Botanicals · Mushrooms · Culinary Pantry · EXAMPLE DATA",
+    "headline": "Your entire catalogue, quietly alive along the margin.",
+    "lead": "Shoppers browse naturally while every transparent cutout glides down the anodised glass edge. Swipe or scroll on the rail, hover to inspect, or tap any item to add to bag.",
+    "gridHeading": "Featured Botanicals",
+    "footerNote": "Virtualised 60fps side-stream · Pauses off-tab · EXAMPLE DATA"
+  },
+  "scrollStory": {
+    "subtitle": "Flagship 03 · Cinema Scroll Stage",
+    "bundleTitle": "Morning Craft Ritual Trio",
+    "bundlePrice": 49.97,
+    "perServingPrice": 0.62,
+    "perServingUnit": "cup",
+    "spoonImg": "assets/brass-spoon.webp",
+    "stageFrames": [
+      { "src": "assets/ritual-f1.webp", "alt": "Fluted glass prepared on studio counter" },
+      { "src": "assets/ritual-f-milk.webp", "alt": "Warm oat milk poured cleanly" },
+      { "src": "assets/ritual-f2.webp", "alt": "Organic Cacao added to warm milk" },
+      { "src": "assets/ritual-f-matcha.webp", "alt": "Ceremonial Matcha folded into vessel" },
+      { "src": "assets/ritual-f3.webp", "alt": "Whisked into a smooth velvet vortex" },
+      { "src": "assets/ritual-f-crema.webp", "alt": "Silky botanical crema settling" },
+      { "src": "assets/ritual-f4.webp", "alt": "Completed Morning Craft Ritual" }
+    ],
+    "actorImages": [
+      { "id": "actor1", "src": "assets/nr/organic-cacao-powder.webp", "alt": "Organic Cacao Powder" },
+      { "id": "actor2", "src": "assets/nr/organic-matcha-green-tea-powder.webp", "alt": "Organic Matcha Green Tea" },
+      { "id": "actor3", "src": "assets/nr/gomush-lions-mane-mushroom-extract-powder.webp", "alt": "GoMush Lion's Mane" }
+    ],
+    "chapters": [
+      {
+        "at": 0,
+        "eyebrow": "Chapter I · Vessel",
+        "num": "01 / 05",
+        "title": "Start with warm oat milk and a clean fluted glass.",
+        "body": "Scroll gently to craft the Morning Ritual. Every transition uses inertial cinema damping for smooth performance on mobile and desktop.",
+        "img": "assets/nr/organic-cacao-powder.webp",
+        "productName": "Organic Raw Cacao Powder",
+        "productSub": "Base · GBP 12.99 · Peruvian heirloom beans · EXAMPLE DATA",
+        "externalUseOnly": false
+      },
+      {
+        "at": 0.22,
+        "eyebrow": "Chapter II · Cacao Pour",
+        "num": "02 / 05",
+        "title": "One spoon of single-origin Raw Cacao.",
+        "body": "Cold-pressed Peruvian cacao folds smoothly into the warm base, adding deep unsweetened chocolate richness to the cup.",
+        "img": "assets/nr/organic-cacao-powder.webp",
+        "productName": "Organic Raw Cacao Powder",
+        "productSub": "1 tbsp · GBP 12.99 · Rich dark cocoa tasting profile",
+        "externalUseOnly": false
+      },
+      {
+        "at": 0.44,
+        "eyebrow": "Chapter III · Ceremonial Matcha",
+        "num": "03 / 05",
+        "title": "Stone-ground Japanese Matcha for crisp balance.",
+        "body": "Shade-grown first-harvest leaves pair neatly with dual-extracted mushroom powder for a rounded, savoury-sweet morning cup.",
+        "img": "assets/nr/organic-matcha-green-tea-powder.webp",
+        "productName": "Organic Matcha Green Tea Powder",
+        "productSub": "0.5 tsp · GBP 18.99 · First-harvest shade grown",
+        "externalUseOnly": false
+      },
+      {
+        "at": 0.65,
+        "eyebrow": "Chapter IV · Velvet Vortex",
+        "num": "04 / 05",
+        "title": "Stirred into a silky botanical crema.",
+        "body": "Watch the brushed brass spoon swirl cacao, matcha, and Lion's Mane into one seamless emerald-amber emulsion.",
+        "img": "assets/nr/gomush-lions-mane-mushroom-extract-powder.webp",
+        "productName": "GoMush Lion's Mane Extract",
+        "productSub": "0.5 tsp · GBP 17.99 · Dual-extracted fruiting body",
+        "externalUseOnly": false
+      },
+      {
+        "at": 0.86,
+        "eyebrow": "Chapter V · Ready to Serve",
+        "num": "05 / 05",
+        "title": "Cafe-grade ritual at GBP 0.62 per cup (EXAMPLE DATA).",
+        "body": "Compare a GBP 4.60 high-street latte against three organic pantry pouches yielding over 40 morning servings.",
+        "img": "assets/nr/organic-matcha-green-tea-powder.webp",
+        "productName": "Complete Morning Craft Trio",
+        "productSub": "3 full pouches · GBP 49.97 · Free UK delivery · EXAMPLE DATA",
+        "externalUseOnly": false
+      }
+    ]
+  },
+  "alchemist": {
+    "kicker": "Nature's Root · Interactive Blend Lab · EXAMPLE DATA",
+    "title": "Live Blend Lab",
+    "emptyLabel": "Empty studio glass",
+    "benchmarkLabel": "vs GBP 4.60 High-Street Cafe Drink (EXAMPLE DATA)",
+    "benchmarkPrice": 4.6,
+    "unitLabel": "cup",
+    "annualServings": 300,
+    "maxIngredients": 4,
+    "meters": ["Richness", "Smoothness", "Aroma"],
+    "defaultSelectedIds": ["organic-cacao-powder", "gomush-lions-mane-mushroom-extract-powder"],
+    "presets": [
+      {
+        "requireIds": ["organic-cacao-powder", "gomush-lions-mane-mushroom-extract-powder"],
+        "title": "Velvet Cacao Mocha Blend"
+      },
+      {
+        "requireIds": ["organic-matcha-green-tea-powder", "organic-ashwagandha-powder"],
+        "title": "Spiced Ceremonial Matcha"
+      }
+    ],
+    "fallbackTitles": ["Rich Culinary Blend", "Smooth Evening Infusion", "Bright Botanical Cup"],
+    "items": [
+      {
+        "id": "organic-cacao-powder",
+        "name": "Organic Cacao",
+        "price": 6.99,
+        "servings": 25,
+        "perCup": 0.28,
+        "rgb": [86, 46, 30],
+        "powder": "#9A5B3E",
+        "scores": [45, 35, 30],
+        "note": "Velvety Peruvian chocolate base",
+        "img": "assets/nr/organic-cacao-powder.webp",
+        "externalUseOnly": false
+      },
+      {
+        "id": "gomush-lions-mane-mushroom-extract-powder",
+        "name": "GoMush Lion's Mane",
+        "price": 44.0,
+        "servings": 30,
+        "perCup": 1.47,
+        "rgb": [196, 154, 72],
+        "powder": "#C9A96E",
+        "scores": [30, 50, 25],
+        "note": "Fine dual-extract fruiting body powder",
+        "img": "assets/nr/gomush-lions-mane-mushroom-extract-powder.webp",
+        "externalUseOnly": false
+      },
+      {
+        "id": "organic-matcha-green-tea-powder",
+        "name": "Organic Matcha",
+        "price": 8.5,
+        "servings": 60,
+        "perCup": 0.14,
+        "rgb": [68, 128, 62],
+        "powder": "#7DB064",
+        "scores": [25, 35, 55],
+        "note": "Stone-ground ceremonial green tea",
+        "img": "assets/nr/organic-matcha-green-tea-powder.webp",
+        "externalUseOnly": false
+      },
+      {
+        "id": "organic-ashwagandha-powder",
+        "name": "Organic Ashwagandha",
+        "price": 8.49,
+        "servings": 40,
+        "perCup": 0.21,
+        "rgb": [168, 134, 92],
+        "powder": "#C8B18E",
+        "scores": [20, 55, 20],
+        "note": "Earthy root powder for warm milk blends",
+        "img": "assets/nr/organic-ashwagandha-powder.webp",
+        "externalUseOnly": false
+      },
+      {
+        "id": "organic-turmeric-powder",
+        "name": "Organic Turmeric",
+        "price": 8.49,
+        "servings": 50,
+        "perCup": 0.17,
+        "rgb": [214, 142, 34],
+        "powder": "#D69E36",
+        "scores": [30, 35, 45],
+        "note": "Warm golden kitchen spice",
+        "img": "assets/nr/organic-turmeric-powder.webp",
+        "externalUseOnly": false
+      },
+      {
+        "id": "organic-acai-powder",
+        "name": "Organic Acai",
+        "price": 16.99,
+        "servings": 30,
+        "perCup": 0.57,
+        "rgb": [118, 44, 114],
+        "powder": "#9B5698",
+        "scores": [35, 30, 45],
+        "note": "Tart Amazonian berry powder",
+        "img": "assets/nr/organic-acai-powder.webp",
+        "externalUseOnly": false
+      }
+    ]
+  },
+  "seasons": {
+    "kicker": "Nature's Root · Studio Gallery Edition · EXAMPLE DATA",
+    "title": "Seasonal Showcase Themes",
+    "stageBg": "assets/studio-stage.webp",
+    "props": {
+      "egg": "assets/easter-egg.webp",
+      "vault": "assets/bf-vault.webp",
+      "star": "assets/birthday-star.webp",
+      "lotus": "assets/mothers-lotus.webp",
+      "balloon": "assets/summer-balloon.webp",
+      "cauldron": "assets/halloween-cauldron.webp"
+    },
+    "products": [
+      { "id": "cacao", "name": "Organic Cacao", "price": 6.99, "img": "assets/nr/organic-cacao-powder.webp", "externalUseOnly": false },
+      { "id": "lionsmane", "name": "GoMush Lion's Mane", "price": 44.0, "img": "assets/nr/gomush-lions-mane-mushroom-extract-powder.webp", "externalUseOnly": false },
+      { "id": "matcha", "name": "Organic Matcha", "price": 14.99, "img": "assets/nr/organic-matcha-green-tea-powder.webp", "externalUseOnly": false },
+      { "id": "ashwa", "name": "Organic Ashwagandha", "price": 9.99, "img": "assets/nr/organic-ashwagandha-powder.webp", "externalUseOnly": false },
+      { "id": "reishi", "name": "GoMush Reishi", "price": 44.0, "img": "assets/nr/gomush-reishi-mushroom-extract-powder.webp", "externalUseOnly": false },
+      { "id": "shilajit", "name": "Shilajit Resin", "price": 29.99, "img": "assets/nr/premium-shilajit-resin.webp", "externalUseOnly": false },
+      { "id": "cordyceps", "name": "GoMush Cordyceps", "price": 44.0, "img": "assets/nr/gomush-cordyceps-mushroom-extract-powder.webp", "externalUseOnly": false },
+      { "id": "acai", "name": "Organic Acai", "price": 16.99, "img": "assets/nr/organic-acai-powder.webp", "externalUseOnly": false }
+    ],
+    "events": [
+      {
+        "id": "easter",
+        "month": "April",
+        "short": "Easter",
+        "title": "Sculptural Emerald Egg Reveal",
+        "sub": "3 Sculptural Vessels",
+        "hint": "Tap each sculptural egg to part it and reveal featured pouches",
+        "cta": "Reveal All",
+        "toastOnOpen": "All 3 sculptural eggs parted cleanly.",
+        "toastOnClose": "Eggs closed."
+      },
+      {
+        "id": "mothers",
+        "month": "March",
+        "short": "Mother's Day",
+        "title": "Rose-Quartz Crystal Lotus",
+        "sub": "Evening Pantry Trio",
+        "hint": "Tap the crystal lotus to elevate the Mother's Day gift trio",
+        "cta": "Open Trio",
+        "toastOnOpen": "Mother's Day gift trio presented.",
+        "toastOnClose": "Lotus resting."
+      },
+      {
+        "id": "bf",
+        "month": "November",
+        "short": "Black Friday",
+        "title": "Carbon-Titanium Vault Drop",
+        "sub": "Example 30% Offer (EXAMPLE DATA)",
+        "hint": "Tap the machined dial to unlock the seasonal collection",
+        "cta": "Unlock Vault",
+        "toastOnOpen": "Black Friday vault unlocked (EXAMPLE DATA).",
+        "toastOnClose": "Vault locked."
+      },
+      {
+        "id": "bday",
+        "month": "Year-Round",
+        "short": "Birthday",
+        "title": "Faceted Gold Star Reveal",
+        "sub": "3-Tap Reveal",
+        "hint": "Tap the suspended geometric star 3 times to release gifts",
+        "cta": "Tap Star",
+        "toastOnOpen": "Birthday collection revealed (EXAMPLE DATA).",
+        "toastOnClose": "Star reset."
+      },
+      {
+        "id": "fathers",
+        "month": "June",
+        "short": "Father's Day",
+        "title": "Machined Safe Dial",
+        "sub": "Resin & Mushroom Set",
+        "hint": "Rotate the titanium wheel to reveal the Father's Day gift set",
+        "cta": "Open Safe",
+        "toastOnOpen": "Father's Day gift set unlocked.",
+        "toastOnClose": "Safe locked."
+      },
+      {
+        "id": "summer",
+        "month": "July",
+        "short": "Summer",
+        "title": "Emerald Silk Balloon Fleet",
+        "sub": "Chilled Smoothie Trio",
+        "hint": "Tap any floating silk balloon to lower its summer selection",
+        "cta": "Lower Trio",
+        "toastOnOpen": "Summer smoothie trio landed on plinth.",
+        "toastOnClose": "Balloons lifted."
+      },
+      {
+        "id": "halloween",
+        "month": "October",
+        "short": "Halloween",
+        "title": "Obsidian Apothecary Vessel",
+        "sub": "Autumn Blend Trio",
+        "hint": "Tap orbiting pouches to lower them into the brass vessel",
+        "cta": "Assemble Trio",
+        "toastOnOpen": "Autumn blend trio assembled.",
+        "toastOnClose": "Vessel resting."
+      }
+    ]
+  },
+  "regionalDrop": {
+    "editionLabel": "Play Brand · Great Britain Edition · EXAMPLE DATA",
+    "mapImg": "assets/uk-luxury-map.webp",
+    "santaImg": "assets/santa-reindeer.webp",
+    "bowImg": "assets/cupid-bow.webp",
+    "batteryImg": "assets/newyear-battery.webp",
+    "initialDeliveredCount": 2480,
+    "regions": [
+      { "id": "london", "name": "London & South East", "short": "London", "nx": 0.74, "ny": 0.78, "rx": 0.11, "ry": 0.08 },
+      { "id": "midlands", "name": "Midlands & Heart of England", "short": "Midlands", "nx": 0.62, "ny": 0.66, "rx": 0.11, "ry": 0.09 },
+      { "id": "north", "name": "Manchester, Leeds & North", "short": "North", "nx": 0.56, "ny": 0.52, "rx": 0.12, "ry": 0.10 },
+      { "id": "scotland", "name": "Edinburgh, Glasgow & Highlands", "short": "Scotland", "nx": 0.44, "ny": 0.25, "rx": 0.14, "ry": 0.14 },
+      { "id": "wales", "name": "Cardiff & Wales", "short": "Wales", "nx": 0.47, "ny": 0.72, "rx": 0.08, "ry": 0.09 },
+      { "id": "southwest", "name": "Bristol, Devon & Cornwall", "short": "South West", "nx": 0.48, "ny": 0.85, "rx": 0.12, "ry": 0.08 }
+    ],
+    "products": [
+      { "id": "organic-cacao-powder", "name": "Organic Cacao Powder", "price": 6.99, "img": "assets/nr/organic-cacao-powder.webp", "externalUseOnly": false },
+      { "id": "gomush-lions-mane-mushroom-extract-powder", "name": "GoMush Lion's Mane", "price": 44.0, "img": "assets/nr/gomush-lions-mane-mushroom-extract-powder.webp", "externalUseOnly": false },
+      { "id": "organic-matcha-green-tea-powder", "name": "Organic Matcha", "price": 8.5, "img": "assets/nr/organic-matcha-green-tea-powder.webp", "externalUseOnly": false },
+      { "id": "organic-ashwagandha-powder", "name": "Organic Ashwagandha", "price": 8.49, "img": "assets/nr/organic-ashwagandha-powder.webp", "externalUseOnly": false },
+      { "id": "gomush-reishi-mushroom-extract-powder", "name": "GoMush Reishi", "price": 44.0, "img": "assets/nr/gomush-reishi-mushroom-extract-powder.webp", "externalUseOnly": false },
+      { "id": "premium-shilajit-resin", "name": "Shilajit Resin", "price": 29.99, "img": "assets/nr/premium-shilajit-resin.webp", "externalUseOnly": false },
+      { "id": "organic-cacao-nibs", "name": "Organic Cacao Nibs", "price": 10.99, "img": "assets/nr/organic-cacao-nibs.webp", "externalUseOnly": false },
+      { "id": "organic-tulsi-powder", "name": "Organic Tulsi", "price": 10.49, "img": "assets/nr/organic-tulsi-powder.webp", "externalUseOnly": false },
+      { "id": "gomush-cordyceps-mushroom-extract-powder", "name": "GoMush Cordyceps", "price": 44.0, "img": "assets/nr/gomush-cordyceps-mushroom-extract-powder.webp", "externalUseOnly": false },
+      { "id": "organic-turmeric-powder", "name": "Organic Turmeric", "price": 8.49, "img": "assets/nr/organic-turmeric-powder.webp", "externalUseOnly": false },
+      { "id": "organic-acai-powder", "name": "Organic Acai", "price": 16.99, "img": "assets/nr/organic-acai-powder.webp", "externalUseOnly": false },
+      { "id": "organic-spirulina-powder", "name": "Organic Spirulina", "price": 6.99, "img": "assets/nr/organic-spirulina-powder.webp", "externalUseOnly": false }
+    ],
+    "modes": {
+      "xmas": {
+        "label": "Christmas",
+        "badgeKicker": "Winter Sleigh Delivering Over",
+        "hint": "Products scale into perspective over GB · Tap to catch",
+        "cta": "Release Drop"
+      },
+      "val": {
+        "label": "Valentine's",
+        "badgeKicker": "Valentine's Cupid Bow",
+        "badgeSub": "Draw back and aim across GB",
+        "hint": "Pull back the brushed bow or tap GB to land gift picks",
+        "cta": "Launch Arrow"
+      },
+      "ny": {
+        "label": "New Year",
+        "badgeKicker": "New Year Launch Salvo",
+        "hint": "Rockets burst cleanly and products land onto GB regions",
+        "cta": "Launch Salvo"
+      }
+    }
+  },
+  "stage3d": {
+    "kicker": "True WebGL PBR Product Stage",
+    "title": "Play Brand 3D",
+    "models": [
+      {
+        "key": "rainbow",
+        "tabLabel": "01 · Nordic Wooden Rainbow (Sculpted)",
+        "brand": "Studio Showcase · Timber",
+        "spec": "6 Nested Wood Arches · AR Ready",
+        "title": "Nordic Wooden Rainbow — Matte Finish",
+        "note": "Drag to rotate 360 degrees and inspect the chamfered solid wood arches, matte stain, and soft studio shadows. Select Layered 3D View to separate every nested arch in space.",
+        "price": 349,
+        "currency": "DKK",
+        "material": "FSC Lime Wood · Matte",
+        "layeredLabel": "Layered 3D View",
+        "externalUseOnly": false,
+        "palette": ["#95A48B", "#C89B5E", "#C9968B", "#B6735B", "#D6B796", "#E5D3B8"]
+      },
+      {
+        "key": "tower",
+        "tabLabel": "02 · Tapered Stacking Tower (Sculpted)",
+        "brand": "Studio Showcase · Form",
+        "spec": "7 Tapered Matte Cups · AR Ready",
+        "title": "Tapered Stacking Tower — Earth Tones",
+        "note": "Rotate 360 degrees around 7 matte stacking cups with sculpted rims and hollow interiors. Select Layered 3D View to separate the vertical column.",
+        "price": 129,
+        "currency": "DKK",
+        "material": "BPA-Free Matte Polypropylene",
+        "layeredLabel": "Layered 3D View",
+        "externalUseOnly": false,
+        "palette": ["#C58874", "#DFC49E", "#CA9E84", "#91A38F", "#CFC1B4", "#DFCDC4", "#E7DFCE"]
+      },
+      {
+        "key": "jar",
+        "tabLabel": "03 · Smoked Glass & Brass Vessel (Nature's Root)",
+        "brand": "Nature's Root · Apothecary",
+        "spec": "Smoked Glass & Brushed Brass",
+        "title": "Pure Himalayan Shilajit Resin Jar",
+        "note": "Real metallic reflections on the machined brushed-brass lid and dark smoked-glass jar. Select Layered Lid View to unscrew and inspect the dark resin surface inside.",
+        "price": 34.99,
+        "currency": "GBP",
+        "material": "Smoked Glass · Brushed Brass",
+        "layeredLabel": "Layered Lid View",
+        "externalUseOnly": false
+      }
+    ]
+  },
+  "ideas100": {
+    "kicker": "Nature's Root · naturesroot.co.uk · EXAMPLE DATA",
+    "title": "100 Living Webshop Concepts (10s Previews)",
+    "searchPlaceholder": "Search all 100 interactive concepts (e.g. Easter, Vault, Orbit, Layered)...",
+    "stageBg": "assets/studio-stage.webp",
+    "props": {
+      "egg": "assets/easter-egg.webp",
+      "vault": "assets/bf-vault.webp",
+      "lotus": "assets/mothers-lotus.webp"
+    },
+    "tokens": {
+      "BRAND": "Nature's Root",
+      "DOMAIN": "naturesroot.co.uk",
+      "CATEGORY_PLURAL": "organic botanicals",
+      "CURRENCY": "GBP",
+      "SKU_1": "Organic Cacao Powder",
+      "SKU_2": "GoMush Reishi Extract",
+      "SKU_3": "GoMush Lion's Mane",
+      "SKU_4": "Organic Ashwagandha",
+      "SKU_5": "Organic Matcha Green Tea",
+      "SKU_6": "Shilajit Resin"
+    },
+    "products": [
+      { "id": "cacao", "name": "Organic Cacao Powder", "price": 6.99, "img": "assets/nr/organic-cacao-powder.webp", "externalUseOnly": false },
+      { "id": "lionsmane", "name": "GoMush Lion's Mane", "price": 44.0, "img": "assets/nr/gomush-lions-mane-mushroom-extract-powder.webp", "externalUseOnly": false },
+      { "id": "matcha", "name": "Organic Matcha", "price": 14.99, "img": "assets/nr/organic-matcha-green-tea-powder.webp", "externalUseOnly": false },
+      { "id": "ashwa", "name": "Organic Ashwagandha", "price": 9.99, "img": "assets/nr/organic-ashwagandha-powder.webp", "externalUseOnly": false },
+      { "id": "reishi", "name": "GoMush Reishi", "price": 44.0, "img": "assets/nr/gomush-reishi-mushroom-extract-powder.webp", "externalUseOnly": false },
+      { "id": "shilajit", "name": "Premium Shilajit Resin", "price": 29.99, "img": "assets/nr/premium-shilajit-resin.webp", "externalUseOnly": false },
+      { "id": "nibs", "name": "Organic Cacao Nibs", "price": 10.99, "img": "assets/nr/organic-cacao-nibs.webp", "externalUseOnly": false },
+      { "id": "tulsi", "name": "Organic Tulsi", "price": 10.49, "img": "assets/nr/organic-tulsi-powder.webp", "externalUseOnly": false },
+      { "id": "cordyceps", "name": "GoMush Cordyceps", "price": 44.0, "img": "assets/nr/gomush-cordyceps-mushroom-extract-powder.webp", "externalUseOnly": false },
+      { "id": "turmeric", "name": "Organic Turmeric", "price": 7.99, "img": "assets/nr/organic-turmeric-powder.webp", "externalUseOnly": false },
+      { "id": "spirulina", "name": "Organic Spirulina", "price": 11.99, "img": "assets/nr/organic-spirulina-powder.webp", "externalUseOnly": false },
+      { "id": "acai", "name": "Organic Acai", "price": 16.99, "img": "assets/nr/organic-acai-powder.webp", "externalUseOnly": false }
+    ],
+    "defaultShortlist": [1, 4, 41]
+  },
+  "commercialOffer": {
+    "enabled": true,
+    "eyebrow": "Play Brand · Commercial Deployment · EXAMPLE DATA",
+    "headline": "Deploy living 3D storefront layers from a single JSON configuration.",
+    "introFeeText": "Introductory deployment package: 3,999 GBP (PROPOSED, requires UK solicitor review).",
+    "termsText": "Optional performance guarantee and incremental profit-share structure (PROPOSED, requires UK solicitor review). All figures shown across these demos are EXAMPLE DATA.",
+    "legalMarker": "PROPOSED, requires UK solicitor review",
+    "dataMarker": "EXAMPLE DATA",
+    "selfServeCtaLabel": "Start Self-Serve Setup",
+    "selfServeCtaHref": "storefront.html",
+    "complianceNote": "Self-serve configuration only. All UK product copy uses neutral culinary or lifestyle descriptions with no medical claims and no allergen-absence guarantees."
+  }
+}

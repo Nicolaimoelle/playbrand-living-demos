@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="48%" r="60%">
+      <stop offset="0%" stop-color="#1D2228"/>
+      <stop offset="100%" stop-color="#0D0E10"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <line x1="120" y1="360" x2="680" y2="360" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1"/>
+  <ellipse cx="400" cy="364" rx="115" ry="18" fill="#000000" fill-opacity="0.45"/>
+  
+  <path d="M324 140 L334 344 Q400 362 466 344 L476 140" fill="none" stroke="#E5E7EB" stroke-opacity="0.55" stroke-width="2"/>
+  <ellipse cx="400" cy="140" rx="76" ry="12" fill="none" stroke="#E5E7EB" stroke-opacity="0.4" stroke-width="1.5"/>
+  
+  <text x="400" y="424" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="600" letter-spacing="3" fill="#9CA3AF">01 · WARM CARAFE · EXAMPLE DATA</text>
+</svg>

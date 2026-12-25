@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Brushed Brass Incense Holder">
+  <defs>
+    <radialGradient id="sh" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0D0E10" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#0D0E10" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="120" cy="212" rx="64" ry="12" fill="url(#sh)"/>
+  
+      <path d="M84 72 C70 96 68 158 82 194 C86 202 154 202 158 194 C172 158 170 96 156 72 Z" fill="#5C5242" stroke="#2A2F36" stroke-width="1.5"/>
+      <ellipse cx="120" cy="72" rx="36" ry="9" fill="#1F242B" stroke="#4B5563" stroke-width="1.2"/>
+      <path d="M82 132 H158" stroke="#C9A96E" stroke-width="2" opacity="0.8"/>
+      <text x="120" y="154" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5" font-weight="600" letter-spacing="1.2" fill="#F4F5F7">INCENSE</text>
+    
+</svg>

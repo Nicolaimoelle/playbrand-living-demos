@@ -1,62 +1,15 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-  <title>Play Brand · True 3D WebGL PBR Product Stage (Bang &amp; Olufsen Standard)</title>
+  <title>Play Brand · True 3D WebGL PBR Product Stage</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/pb-industrial.css" />
   <style>
-    :root {
-      --bg: #F5F3EE;
-      --bg-raised: #FFFFFF;
-      --surface: #ECE8DF;
-      --ink: #171A18;
-      --ink-muted: #58605B;
-      --ink-soft: #858D88;
-      --brass: #9E7B4F;
-      --line: rgba(23, 26, 24, 0.10);
-      --line-strong: rgba(23, 26, 24, 0.22);
-      --btn-bg: #171A18;
-      --btn-fg: #F5F3EE;
-      --font-serif: "Newsreader", Georgia, serif;
-      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-    }
-    body[data-theme="sand"] {
-      --bg: #F8F4EC;
-      --bg-raised: #FFFFFF;
-      --surface: #EFE8DB;
-      --ink: #26211D;
-      --ink-muted: #5F564F;
-      --ink-soft: #8A7F76;
-      --brass: #9E836B;
-      --btn-bg: #26211D;
-      --btn-fg: #F8F4EC;
-    }
-    body[data-theme="obsidian"] {
-      --bg: #0E100F;
-      --bg-raised: #161A18;
-      --surface: #1F2421;
-      --ink: #F3F0E8;
-      --ink-muted: #A6AEA9;
-      --ink-soft: #757E79;
-      --brass: #C9A876;
-      --line: rgba(243, 240, 232, 0.11);
-      --line-strong: rgba(243, 240, 232, 0.22);
-      --btn-bg: #F3F0E8;
-      --btn-fg: #0E100F;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body {
-      min-height: 100%;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: var(--font-sans);
-      -webkit-font-smoothing: antialiased;
-      transition: background 300ms ease, color 300ms ease;
-    }
+    html, body { min-height: 100%; transition: background 260ms ease, color 260ms ease; }
 
     .topbar {
       position: sticky;
@@ -67,40 +20,37 @@
       justify-content: space-between;
       gap: 10px;
       padding: 12px clamp(14px, 4vw, 48px);
-      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      background: var(--pb-topbar-bg);
       backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--line);
+      border-bottom: 1px solid var(--pb-hairline);
     }
-    .brand { display: flex; align-items: baseline; gap: 12px; text-decoration: none; color: var(--ink); }
-    .brand-name { font-family: var(--font-serif); font-size: 20px; font-weight: 500; }
-    .brand-sub { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); display: none; }
+    .brand { display: flex; align-items: baseline; gap: 12px; text-decoration: none; color: var(--pb-ink); }
+    .brand-name { font-size: 17px; font-weight: 600; letter-spacing: -0.02em; }
+    .brand-sub { font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--pb-ink-soft); display: none; }
     @media (min-width: 780px) { .brand-sub { display: inline; } }
 
-    .controls { display: flex; align-items: center; gap: 8px; }
+    .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .theme-dots {
       display: inline-flex;
       gap: 5px;
       padding: 4px 8px;
       border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--line);
+      background: var(--pb-surface-alt);
+      border: 1px solid var(--pb-hairline);
     }
     .t-dot {
       width: 12px;
       height: 12px;
       border-radius: 50%;
-      border: 1.5px solid rgba(128,128,128,0.35);
+      border: 1px solid rgba(128, 128, 128, 0.4);
       cursor: pointer;
       padding: 0;
     }
-    .t-dot[aria-pressed="true"] {
-      transform: scale(1.18);
-      box-shadow: 0 0 0 2px var(--bg-raised), 0 0 0 3.5px var(--brass);
-    }
+    .t-dot[aria-pressed="true"] { outline: 2px solid var(--shop-accent); outline-offset: 2px; }
     .nav-pill {
-      border: 1px solid var(--line-strong);
-      background: var(--bg-raised);
-      color: var(--ink);
+      border: 1px solid var(--pb-hairline-strong);
+      background: var(--pb-surface);
+      color: var(--pb-ink);
       font-size: 11px;
       font-weight: 500;
       padding: 6px 12px;
@@ -109,60 +59,41 @@
       white-space: nowrap;
     }
 
-    .shell {
-      max-width: 1360px;
-      margin: 0 auto;
-      padding: 16px clamp(14px, 4vw, 48px) 48px;
-    }
-
-    .obj-tabs {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      padding-bottom: 14px;
-    }
+    .shell { max-width: 1360px; margin: 0 auto; padding: 18px clamp(14px, 4vw, 48px) 48px; }
+    .obj-tabs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 16px; }
     .obj-tabs::-webkit-scrollbar { display: none; }
     .obj-btn {
       flex: 0 0 auto;
-      border: 1px solid var(--line);
+      border: 1px solid var(--pb-hairline);
       background: transparent;
-      color: var(--ink-muted);
-      font-family: var(--font-sans);
+      color: var(--pb-ink-muted);
+      font-family: var(--pb-font);
       font-size: 12px;
       font-weight: 500;
       padding: 7px 14px;
       border-radius: 999px;
       cursor: pointer;
-      transition: all 180ms ease;
     }
     .obj-btn[aria-pressed="true"] {
-      background: var(--bg-raised);
-      color: var(--ink);
-      border-color: var(--line-strong);
-      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      background: var(--pb-surface);
+      color: var(--pb-ink);
+      border-color: var(--shop-accent);
+      font-weight: 600;
     }
 
-    .stage-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 22px;
-      align-items: center;
-    }
+    .stage-grid { display: grid; grid-template-columns: 1fr; gap: 24px; align-items: center; }
     @media (min-width: 960px) {
-      .stage-grid { grid-template-columns: minmax(0, 1.38fr) minmax(340px, 0.62fr); gap: 44px; min-height: calc(100vh - 160px); }
+      .stage-grid { grid-template-columns: minmax(0, 1.38fr) minmax(340px, 0.62fr); gap: 44px; min-height: calc(100vh - 170px); }
     }
 
-    /* Real Three.js WebGL Stage */
     .gl-wrap {
       position: relative;
       width: 100%;
       aspect-ratio: 4 / 3.2;
       max-height: 600px;
-      border-radius: 26px;
+      border-radius: var(--pb-radius-lg);
       overflow: hidden;
-      border: 1px solid var(--line);
-      box-shadow: 0 26px 64px rgba(0, 0, 0, 0.09);
+      border: 1px solid var(--pb-hairline);
       cursor: grab;
       touch-action: none;
     }
@@ -176,12 +107,11 @@
       z-index: 10;
       font-size: 10px;
       font-weight: 600;
-      letter-spacing: 0.16em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--brass);
-      background: color-mix(in srgb, var(--bg-raised) 82%, transparent);
-      backdrop-filter: blur(10px);
-      border: 1px solid var(--line);
+      color: var(--shop-accent);
+      background: var(--pb-surface);
+      border: 1px solid var(--pb-hairline);
       padding: 6px 12px;
       border-radius: 999px;
       pointer-events: none;
@@ -201,86 +131,53 @@
     }
     .gl-pill {
       pointer-events: auto;
-      border: 1px solid var(--line-strong);
-      background: color-mix(in srgb, var(--bg-raised) 88%, transparent);
-      backdrop-filter: blur(12px);
-      color: var(--ink);
-      font-family: var(--font-sans);
+      border: 1px solid var(--pb-hairline-strong);
+      background: var(--pb-surface);
+      color: var(--pb-ink);
+      font-family: var(--pb-font);
       font-size: 11.5px;
       font-weight: 500;
       padding: 7px 14px;
       border-radius: 999px;
       cursor: pointer;
-      transition: all 180ms ease;
     }
     .gl-pill[aria-pressed="true"] {
-      background: var(--btn-bg);
-      color: var(--btn-fg);
-      border-color: var(--btn-bg);
+      background: var(--pb-obsidian);
+      color: #F4F5F7;
+      border-color: var(--pb-obsidian);
     }
     .gl-hint {
-      font-size: 10.5px;
+      font-size: 10px;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--ink-soft);
+      color: var(--pb-ink-soft);
       display: none;
     }
     @media (min-width: 640px) { .gl-hint { display: inline; } }
 
-    /* Editorial Plinth */
     .plinth { display: flex; flex-direction: column; gap: 14px; }
-    .meta { display: flex; justify-content: space-between; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
-    .eyebrow { font-size: 10.5px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--brass); }
-    .spec { font-size: 11px; color: var(--ink-soft); }
-    .p-title { font-family: var(--font-serif); font-size: clamp(26px, 3.2vw, 40px); font-weight: 400; line-height: 1.08; }
-    .p-note { font-size: 14px; line-height: 1.6; color: var(--ink-muted); max-width: 44ch; }
-    .p-price { font-family: var(--font-serif); font-size: 28px; font-weight: 500; }
+    .meta { display: flex; justify-content: space-between; border-bottom: 1px solid var(--pb-hairline); padding-bottom: 10px; gap: 8px; }
+    .eyebrow { font-size: 10.5px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--shop-accent); }
+    .spec { font-size: 11px; color: var(--pb-ink-soft); }
+    .p-title { font-size: clamp(24px, 3vw, 34px); font-weight: 600; letter-spacing: -0.025em; line-height: 1.1; margin: 0; }
+    .p-note { font-size: 14px; line-height: 1.6; color: var(--pb-ink-muted); max-width: 44ch; margin: 0; }
+    .p-price { font-size: 26px; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 
-    .spec-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-    }
-    .spec-card {
-      background: var(--bg-raised);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 10px 12px;
-    }
-    .spec-k { font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 2px; }
-    .spec-v { font-size: 12.5px; font-weight: 500; color: var(--ink); }
+    .spec-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .spec-card { background: var(--pb-surface); border: 1px solid var(--pb-hairline); border-radius: 10px; padding: 10px 12px; }
+    .spec-k { font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--pb-ink-soft); margin-bottom: 3px; }
+    .spec-v { font-size: 12.5px; font-weight: 500; color: var(--pb-ink); }
 
     .cta-row { display: flex; gap: 8px; margin-top: 4px; }
-    .btn-primary {
-      flex: 1;
-      border: 0;
-      background: var(--btn-bg);
-      color: var(--btn-fg);
-      font-size: 13.5px;
-      font-weight: 500;
-      padding: 14px 20px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-    .btn-ghost {
-      border: 1px solid var(--line-strong);
-      background: transparent;
-      color: var(--ink);
-      font-size: 12.5px;
-      font-weight: 500;
-      padding: 14px 16px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
 
     .toast {
       position: fixed;
       left: 50%;
       bottom: 22px;
       transform: translate(-50%, 16px);
-      background: var(--btn-bg);
-      color: var(--btn-fg);
-      font-size: 12.5px;
+      background: var(--pb-obsidian);
+      color: #F4F5F7;
+      font-size: 12px;
       padding: 10px 18px;
       border-radius: 999px;
       opacity: 0;
@@ -293,39 +190,35 @@
     footer {
       margin-top: 32px;
       padding-top: 16px;
-      border-top: 1px solid var(--line);
+      border-top: 1px solid var(--pb-hairline);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       gap: 10px;
       font-size: 11.5px;
-      color: var(--ink-soft);
+      color: var(--pb-ink-soft);
     }
-    footer a { color: var(--ink-muted); text-decoration: none; margin-left: 14px; }
+    footer a { color: var(--pb-ink-muted); text-decoration: none; margin-left: 14px; }
   </style>
 </head>
-<body data-theme="alabaster">
+<body data-surface="titanium">
   <header class="topbar">
     <a class="brand" href="index.html">
-      <span class="brand-name">Play Brand 3D</span>
-      <span class="brand-sub">True WebGL PBR Product Stage</span>
+      <span class="brand-name" id="stageBrandName">Play Brand 3D</span>
+      <span class="brand-sub" id="stageKicker">True WebGL PBR Product Stage</span>
     </a>
     <div class="controls">
-      <div class="theme-dots" role="group" aria-label="Brand surface">
-        <button class="t-dot" data-theme-set="alabaster" aria-pressed="true" aria-label="Alabaster" style="background:#F5F3EE"></button>
-        <button class="t-dot" data-theme-set="sand" aria-pressed="false" aria-label="Nordic Sand" style="background:#EAE1D3"></button>
-        <button class="t-dot" data-theme-set="obsidian" aria-pressed="false" aria-label="Obsidian Dark" style="background:#141816"></button>
+      <div id="pbConfigSwitcher"></div>
+      <div class="theme-dots" role="group" aria-label="Surface finish">
+        <button class="t-dot" type="button" data-surface-set="titanium" aria-pressed="true" aria-label="Titanium Light" style="background:#F4F5F7"></button>
+        <button class="t-dot" type="button" data-surface-set="obsidian" aria-pressed="false" aria-label="Obsidian Dark" style="background:#0D0E10"></button>
       </div>
-      <a class="nav-pill" href="babyriget-giftbox.html">BabyRiget Gift Box</a>
+      <a class="nav-pill" href="storefront.html">Live Storefront</a>
     </div>
   </header>
 
   <main class="shell">
-    <div class="obj-tabs" role="group" aria-label="3D Hero Models">
-      <button class="obj-btn" data-model="rainbow" aria-pressed="true">01 · GRIMMS Wooden Rainbow (BabyRiget)</button>
-      <button class="obj-btn" data-model="tower" aria-pressed="false">02 · Mushie Stacking Tower (BabyRiget)</button>
-      <button class="obj-btn" data-model="jar" aria-pressed="false">03 · Shilajit Brass &amp; Glass Jar (Nature’s Root)</button>
-    </div>
+    <div class="obj-tabs" id="objTabs" role="group" aria-label="3D Hero Models"></div>
 
     <section class="stage-grid">
       <div class="gl-wrap" id="glWrap" aria-label="Interactive 3D WebGL stage">
@@ -333,48 +226,50 @@
         <canvas id="glCanvas"></canvas>
         <div class="gl-hud">
           <div style="display:flex;gap:6px">
-            <button class="gl-pill" id="explodeBtn" type="button" aria-pressed="false">Explode 3D</button>
+            <button class="gl-pill" id="layeredBtn" type="button" aria-pressed="false">Layered 3D View</button>
             <button class="gl-pill" id="resetBtn" type="button">Reset Angle</button>
           </div>
-          <span class="gl-hint">Drag 360° · Pinch or scroll to zoom</span>
+          <span class="gl-hint">Drag 360 degrees · Pinch or scroll to zoom</span>
         </div>
       </div>
 
       <aside class="plinth">
         <div class="meta">
-          <span class="eyebrow" id="mBrand">BabyRiget · GRIMMS</span>
+          <span class="eyebrow" id="mBrand">Studio Showcase</span>
           <span class="spec" id="mSpec">True 3D PBR · AR Ready</span>
         </div>
-        <h1 class="p-title" id="mTitle">GRIMMS Wooden Rainbow — Nordic Pastels</h1>
-        <p class="p-note" id="mNote">Drag to spin 360° and inspect the chamfered solid wood arches, matte water-based stain, and studio floor shadow. Tap Explode 3D to separate every nested arch in space.</p>
-        <div class="p-price" id="mPrice">349 kr.</div>
+        <h1 class="p-title" id="mTitle">Loading 3D model...</h1>
+        <div id="mExtBadge"></div>
+        <p class="p-note" id="mNote"></p>
+        <div class="p-price" id="mPrice">GBP 0.00</div>
 
         <div class="spec-grid">
-          <div class="spec-card"><div class="spec-k">Material</div><div class="spec-v" id="sMat">FSC Lime Wood · Matte</div></div>
+          <div class="spec-card"><div class="spec-k">Material</div><div class="spec-v" id="sMat">Studio Material</div></div>
           <div class="spec-card"><div class="spec-k">Lighting</div><div class="spec-v">HDRI Studio Softbox</div></div>
-          <div class="spec-card"><div class="spec-k">Integration</div><div class="spec-v">1 Surgical Shadow DOM Slot</div></div>
+          <div class="spec-card"><div class="spec-k">Integration</div><div class="spec-v">1 Shadow DOM Slot</div></div>
           <div class="spec-card"><div class="spec-k">Mobile Speed</div><div class="spec-v">Lazy-Loaded · 60fps</div></div>
         </div>
 
         <div class="cta-row">
-          <button class="btn-primary" id="addBtn" type="button">Add to bag</button>
-          <button class="btn-ghost" id="arBtn" type="button">View in Room (AR)</button>
+          <button class="pb-btn-cta" style="flex:1" id="addBtn" type="button">Add to bag</button>
+          <button class="pb-btn-ghost" id="arBtn" type="button">View in Room (AR)</button>
         </div>
       </aside>
     </section>
 
     <footer>
-      <span>True 3D WebGL Stage — elevates already-stunning web shops without changing their layout.</span>
+      <span>True 3D WebGL Stage · Config-driven PBR models with Layered 3D inspection · EXAMPLE DATA</span>
       <div>
-        <a href="babyriget-giftbox.html">BabyRiget Gift Box Composer</a>
-        <a href="orbit.html?v=4">Flagship 01 Orbit</a>
-        <a href="stream.html?v=4">Flagship 02 Side-Stream</a>
+        <a href="storefront.html">Storefront</a>
+        <a href="orbit.html">Flagship 01 Orbit</a>
+        <a href="stream.html">Flagship 02 Side-Stream</a>
       </div>
     </footer>
   </main>
 
   <div class="toast" id="toast" role="status"></div>
 
+  <script src="assets/js/client-config.js"></script>
   <script type="importmap">
     {
       "imports": {
@@ -389,31 +284,24 @@
     import { OrbitControls } from "three/addons/controls/OrbitControls.js";
     import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
-    const MODELS_META = {
-      rainbow: {
-        brand: "BabyRiget · GRIMMS", spec: "6 Nested Wood Arches · AR Ready",
-        title: "GRIMMS Wooden Rainbow — Nordic Pastels",
-        note: "Drag to spin 360° and inspect the chamfered solid wood arches, matte stain, and soft studio shadows. Tap Explode 3D to float every nested arch apart.",
-        price: "349 kr.", mat: "FSC Lime Wood · Matte", explodeLabel: "Explode 3D"
-      },
-      tower: {
-        brand: "BabyRiget · Mushie", spec: "7 Tapered Matte Cups · AR Ready",
-        title: "Mushie Stacking Tower — Earth Tones",
-        note: "Spin 360° around the 7 Danish matte stacking cups with sculpted rims and hollow interiors. Tap Explode 3D to separate the full column.",
-        price: "129 kr.", mat: "BPA-Free Matte Polypropylene", explodeLabel: "Explode 3D"
-      },
-      jar: {
-        brand: "Nature’s Root · Apothecary", spec: "Smoked Glass & Brushed Brass",
-        title: "Pure Himalayan Shilajit Resin Jar",
-        note: "Real metallic reflections on the machined brushed-brass lid and dark smoked-glass jar. Tap Open Lid 3D to unscrew and inspect the amber resin inside.",
-        price: "£34.99", mat: "Smoked Glass · Brushed Brass", explodeLabel: "Open Lid 3D"
-      }
-    };
+    const PB = window.PBClientConfig;
+    const config = await PB.loadClientConfig();
+    const stage3d = config.stage3d;
+    const MODELS = stage3d.models;
 
-    const THEME_BG = {
-      alabaster: { bg: 0xF1EFE8, floor: 0xE7E3D9, shadowOpacity: 0.20 },
-      sand: { bg: 0xF3EDE2, floor: 0xE8DFD0, shadowOpacity: 0.22 },
-      obsidian: { bg: 0x131715, floor: 0x0C0F0E, shadowOpacity: 0.50 }
+    PB.renderConfigSwitcher(document.getElementById("pbConfigSwitcher"), config);
+    document.title = stage3d.title + " · " + config.brand.name + " · Play Brand";
+    document.getElementById("stageBrandName").textContent = stage3d.title;
+    document.getElementById("stageKicker").textContent = stage3d.kicker;
+
+    const tabsEl = document.getElementById("objTabs");
+    tabsEl.innerHTML = MODELS.map((m, i) =>
+      '<button class="obj-btn" type="button" data-model="' + PB.escapeHtml(m.key) + '" aria-pressed="' + (i === 0 ? "true" : "false") + '">' + PB.escapeHtml(m.tabLabel) + "</button>"
+    ).join("");
+
+    const SURFACE_BG = {
+      titanium: { bg: 0xF4F5F7, shadowOpacity: 0.18 },
+      obsidian: { bg: 0x0D0E10, shadowOpacity: 0.48 }
     };
 
     const canvas = document.getElementById("glCanvas");
@@ -430,12 +318,12 @@
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: "high-performance" });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.08;
+    renderer.toneMappingExposure = 1.06;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(THEME_BG.alabaster.bg);
+    scene.background = new THREE.Color(SURFACE_BG.titanium.bg);
 
     const pmrem = new THREE.PMREMGenerator(renderer);
     scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
@@ -452,10 +340,7 @@
     controls.autoRotate = !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
     controls.autoRotateSpeed = 1.1;
 
-    // Studio Softbox Lighting
-    const hemi = new THREE.HemisphereLight(0xFFFFFF, 0xD8D0C3, 0.75);
-    scene.add(hemi);
-
+    scene.add(new THREE.HemisphereLight(0xFFFFFF, 0xD8D8DC, 0.75));
     const keyLight = new THREE.DirectionalLight(0xFFFDF8, 2.0);
     keyLight.position.set(3.5, 6.2, 3.8);
     keyLight.castShadow = true;
@@ -469,26 +354,24 @@
     keyLight.shadow.bias = -0.0004;
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0xEAE4D6, 0.7);
+    const rimLight = new THREE.DirectionalLight(0xEAEAEF, 0.7);
     rimLight.position.set(-4, 3, -3);
     scene.add(rimLight);
 
-    // Subtle Studio Shadow Catcher Plane
-    const shadowMat = new THREE.ShadowMaterial({ opacity: 0.20 });
+    const shadowMat = new THREE.ShadowMaterial({ opacity: SURFACE_BG.titanium.shadowOpacity });
     const floor = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), shadowMat);
     floor.rotation.x = -Math.PI / 2;
     floor.position.y = -0.01;
     floor.receiveShadow = true;
     scene.add(floor);
 
-    // Procedural subtle wood grain texture
     function makeWoodTex(hex) {
       const c = document.createElement("canvas");
       c.width = 256; c.height = 256;
       const ctx = c.getContext("2d");
       ctx.fillStyle = hex;
       ctx.fillRect(0, 0, 256, 256);
-      ctx.strokeStyle = "rgba(40,30,20,0.06)";
+      ctx.strokeStyle = "rgba(20,20,20,0.06)";
       for (let i = 0; i < 64; i++) {
         ctx.beginPath();
         const y = i * 4;
@@ -505,12 +388,12 @@
     scene.add(rootGroup);
 
     let activeParts = [];
-    let exploded = false;
-    let currentKey = "rainbow";
+    let isLayered = false;
+    let currentModel = MODELS[0];
 
-    function buildRainbow() {
+    function buildRainbow(palette) {
       const grp = new THREE.Group();
-      const colors = ["#95A48B", "#C89B5E", "#C9968B", "#B6735B", "#D6B796", "#E5D3B8"];
+      const colors = palette && palette.length >= 6 ? palette : ["#5A6D7E", "#8A9BA8", "#B5B2A8", "#7B8A82", "#C9A96E", "#D8D4CC"];
       const parts = [];
       for (let i = 0; i < colors.length; i++) {
         const outerR = 1.48 - i * 0.21;
@@ -522,39 +405,22 @@
           shape.absarc(0, 0, innerR, Math.PI, 0, true);
         }
         shape.closePath();
-
         const geo = new THREE.ExtrudeGeometry(shape, {
-          depth: 0.44,
-          bevelEnabled: true,
-          bevelThickness: 0.025,
-          bevelSize: 0.022,
-          bevelSegments: 4,
-          curveSegments: 40
+          depth: 0.44, bevelEnabled: true, bevelThickness: 0.025, bevelSize: 0.022, bevelSegments: 4, curveSegments: 40
         });
         geo.translate(0, 0, -0.22);
-        const mat = new THREE.MeshStandardMaterial({
-          map: makeWoodTex(colors[i]),
-          roughness: 0.74,
-          metalness: 0.02
-        });
+        const mat = new THREE.MeshStandardMaterial({ map: makeWoodTex(colors[i]), roughness: 0.74, metalness: 0.02 });
         const mesh = new THREE.Mesh(geo, mat);
-        mesh.castShadow = true;
-        mesh.receiveShadow = true;
+        mesh.castShadow = true; mesh.receiveShadow = true;
         grp.add(mesh);
-        parts.push({
-          mesh,
-          baseY: 0.025,
-          expY: 0.025 + (colors.length - 1 - i) * 0.26,
-          baseZ: 0,
-          expZ: (i - 2.5) * 0.18
-        });
+        parts.push({ mesh, baseY: 0.025, layerY: 0.025 + (colors.length - 1 - i) * 0.26, baseZ: 0, layerZ: (i - 2.5) * 0.18 });
       }
       return { grp, parts };
     }
 
-    function buildTower() {
+    function buildTower(palette) {
       const grp = new THREE.Group();
-      const colors = [0xC58874, 0xDFC49E, 0xCA9E84, 0x91A38F, 0xCFC1B4, 0xDFCDC4, 0xE7DFCE];
+      const colors = palette && palette.length >= 7 ? palette : ["#4A5866", "#6A7885", "#8B97A2", "#A9B2BA", "#C2C7CC", "#D6D9DD", "#E6E8EB"];
       const parts = [];
       let yCursor = 0;
       for (let i = 0; i < colors.length; i++) {
@@ -562,29 +428,18 @@
         const rTop = rBot - 0.045;
         const h = 0.34;
         const pts = [
-          new THREE.Vector2(rBot + 0.03, 0),
-          new THREE.Vector2(rBot + 0.03, 0.035),
-          new THREE.Vector2(rBot, 0.045),
-          new THREE.Vector2(rTop, h),
-          new THREE.Vector2(rTop - 0.035, h),
-          new THREE.Vector2(rBot - 0.035, 0.06),
-          new THREE.Vector2(0.01, 0.06),
-          new THREE.Vector2(0.01, 0)
+          new THREE.Vector2(rBot + 0.03, 0), new THREE.Vector2(rBot + 0.03, 0.035),
+          new THREE.Vector2(rBot, 0.045), new THREE.Vector2(rTop, h),
+          new THREE.Vector2(rTop - 0.035, h), new THREE.Vector2(rBot - 0.035, 0.06),
+          new THREE.Vector2(0.01, 0.06), new THREE.Vector2(0.01, 0)
         ];
         const geo = new THREE.LatheGeometry(pts, 48);
-        const mat = new THREE.MeshStandardMaterial({ color: colors[i], roughness: 0.62, metalness: 0.03 });
+        const mat = new THREE.MeshStandardMaterial({ color: new THREE.Color(colors[i]), roughness: 0.62, metalness: 0.03 });
         const mesh = new THREE.Mesh(geo, mat);
-        mesh.castShadow = true;
-        mesh.receiveShadow = true;
+        mesh.castShadow = true; mesh.receiveShadow = true;
         mesh.position.y = yCursor;
         grp.add(mesh);
-        parts.push({
-          mesh,
-          baseY: yCursor,
-          expY: yCursor + i * 0.22,
-          baseZ: 0,
-          expZ: 0
-        });
+        parts.push({ mesh, baseY: yCursor, layerY: yCursor + i * 0.22, baseZ: 0, layerZ: 0 });
         yCursor += h * 0.88;
       }
       return { grp, parts };
@@ -593,68 +448,57 @@
     function buildJar() {
       const grp = new THREE.Group();
       const parts = [];
-
-      // Smoked obsidian glass body
       const bodyGeo = new THREE.CylinderGeometry(0.76, 0.72, 1.05, 56);
-      const bodyMat = new THREE.MeshPhysicalMaterial({
-        color: 0x161B18,
-        roughness: 0.14,
-        metalness: 0.08,
-        clearcoat: 1.0,
-        clearcoatRoughness: 0.08
-      });
+      const bodyMat = new THREE.MeshPhysicalMaterial({ color: 0x14161A, roughness: 0.14, metalness: 0.08, clearcoat: 1.0, clearcoatRoughness: 0.08 });
       const body = new THREE.Mesh(bodyGeo, bodyMat);
-      body.position.y = 0.525;
-      body.castShadow = true;
-      body.receiveShadow = true;
+      body.position.y = 0.525; body.castShadow = true; body.receiveShadow = true;
       grp.add(body);
 
-      // Subtle botanical brass band
       const bandGeo = new THREE.CylinderGeometry(0.768, 0.752, 0.36, 56, 1, true);
-      const bandMat = new THREE.MeshStandardMaterial({ color: 0xC9A876, roughness: 0.38, metalness: 0.78 });
+      const bandMat = new THREE.MeshStandardMaterial({ color: 0xC9A96E, roughness: 0.38, metalness: 0.78 });
       const band = new THREE.Mesh(bandGeo, bandMat);
       band.position.y = 0.52;
       grp.add(band);
 
-      // Inner dark amber shilajit resin surface
-      const resinGeo = new THREE.CylinderGeometry(0.66, 0.66, 0.14, 48);
-      const resinMat = new THREE.MeshPhysicalMaterial({ color: 0x261408, roughness: 0.12, metalness: 0.05, clearcoat: 1.0 });
-      const resin = new THREE.Mesh(resinGeo, resinMat);
-      resin.position.y = 0.96;
-      grp.add(resin);
+      const innerGeo = new THREE.CylinderGeometry(0.66, 0.66, 0.14, 48);
+      const innerMat = new THREE.MeshPhysicalMaterial({ color: 0x241B14, roughness: 0.12, metalness: 0.05, clearcoat: 1.0 });
+      const inner = new THREE.Mesh(innerGeo, innerMat);
+      inner.position.y = 0.96;
+      grp.add(inner);
 
-      // Machined Brushed-Brass Lid
       const lidGeo = new THREE.CylinderGeometry(0.78, 0.78, 0.28, 56);
-      const lidMat = new THREE.MeshStandardMaterial({ color: 0xC9A876, roughness: 0.24, metalness: 0.92 });
+      const lidMat = new THREE.MeshStandardMaterial({ color: 0xC9A96E, roughness: 0.24, metalness: 0.92 });
       const lid = new THREE.Mesh(lidGeo, lidMat);
-      lid.position.y = 1.18;
-      lid.castShadow = true;
+      lid.position.y = 1.18; lid.castShadow = true;
       grp.add(lid);
 
-      parts.push({ mesh: lid, baseY: 1.18, expY: 1.92, baseZ: 0, expZ: 0, spinLid: true });
+      parts.push({ mesh: lid, baseY: 1.18, layerY: 1.92, baseZ: 0, layerZ: 0, spinLid: true });
       return { grp, parts };
     }
 
     function loadModel(key) {
-      currentKey = key;
-      exploded = false;
-      const exBtn = document.getElementById("explodeBtn");
-      exBtn.setAttribute("aria-pressed", "false");
-      exBtn.textContent = MODELS_META[key].explodeLabel;
+      const meta = MODELS.find((m) => m.key === key) || MODELS[0];
+      currentModel = meta;
+      isLayered = false;
+      const layerBtn = document.getElementById("layeredBtn");
+      layerBtn.setAttribute("aria-pressed", "false");
+      layerBtn.textContent = meta.layeredLabel;
 
       while (rootGroup.children.length) rootGroup.remove(rootGroup.children[0]);
-      const built = key === "rainbow" ? buildRainbow() : key === "tower" ? buildTower() : buildJar();
+      const built = meta.key === "rainbow"
+        ? buildRainbow(meta.palette)
+        : (meta.key === "tower" ? buildTower(meta.palette) : buildJar());
       rootGroup.add(built.grp);
       activeParts = built.parts;
 
-      const meta = MODELS_META[key];
       document.getElementById("mBrand").textContent = meta.brand;
       document.getElementById("mSpec").textContent = meta.spec;
       document.getElementById("mTitle").textContent = meta.title;
+      document.getElementById("mExtBadge").innerHTML = PB.externalUseBadgeHtml(meta);
       document.getElementById("mNote").textContent = meta.note;
-      document.getElementById("mPrice").textContent = meta.price;
-      document.getElementById("sMat").textContent = meta.mat;
-      controls.target.set(0, key === "tower" ? 0.95 : 0.72, 0);
+      document.getElementById("mPrice").textContent = PB.formatMoney(meta.price, meta.currency);
+      document.getElementById("sMat").textContent = meta.material;
+      controls.target.set(0, meta.key === "tower" ? 0.95 : 0.72, 0);
     }
 
     function resize() {
@@ -666,16 +510,16 @@
     window.addEventListener("resize", resize);
     resize();
 
-    document.querySelectorAll(".obj-btn").forEach((b) => {
+    tabsEl.querySelectorAll(".obj-btn").forEach((b) => {
       b.addEventListener("click", () => {
-        document.querySelectorAll(".obj-btn").forEach((x) => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+        tabsEl.querySelectorAll(".obj-btn").forEach((x) => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
         loadModel(b.dataset.model);
       });
     });
 
-    document.getElementById("explodeBtn").addEventListener("click", (e) => {
-      exploded = !exploded;
-      e.currentTarget.setAttribute("aria-pressed", exploded ? "true" : "false");
+    document.getElementById("layeredBtn").addEventListener("click", (e) => {
+      isLayered = !isLayered;
+      e.currentTarget.setAttribute("aria-pressed", isLayered ? "true" : "false");
     });
 
     document.getElementById("resetBtn").addEventListener("click", () => {
@@ -685,33 +529,34 @@
 
     document.querySelectorAll(".t-dot").forEach((d) => {
       d.addEventListener("click", () => {
-        const th = d.dataset.themeSet;
-        document.body.dataset.theme = th;
+        const surface = d.dataset.surfaceSet;
+        document.body.dataset.surface = surface;
         document.querySelectorAll(".t-dot").forEach((x) => x.setAttribute("aria-pressed", x === d ? "true" : "false"));
-        scene.background = new THREE.Color(THEME_BG[th].bg);
-        shadowMat.opacity = THEME_BG[th].shadowOpacity;
+        scene.background = new THREE.Color(SURFACE_BG[surface].bg);
+        shadowMat.opacity = SURFACE_BG[surface].shadowOpacity;
       });
     });
 
     document.getElementById("addBtn").addEventListener("click", () => {
-      showToast("Added " + MODELS_META[currentKey].title + " to bag");
+      showToast("Added " + currentModel.title + " (" + PB.formatMoney(currentModel.price, currentModel.currency) + ") to bag");
     });
     document.getElementById("arBtn").addEventListener("click", () => {
       showToast("AR Quick Look (.usdz / .glb) connects directly on client product pages");
     });
 
-    loadModel("rainbow");
+    loadModel(MODELS[0].key);
+    PB.propagateConfigLinks(document);
 
     function animate() {
       if (!document.hidden) {
         controls.update();
         for (const p of activeParts) {
-          const ty = exploded ? p.expY : p.baseY;
-          const tz = exploded ? p.expZ : p.baseZ;
+          const ty = isLayered ? p.layerY : p.baseY;
+          const tz = isLayered ? p.layerZ : p.baseZ;
           p.mesh.position.y += (ty - p.mesh.position.y) * 0.1;
           p.mesh.position.z += (tz - p.mesh.position.z) * 0.1;
           if (p.spinLid) {
-            const tr = exploded ? Math.PI * 0.85 : 0;
+            const tr = isLayered ? Math.PI * 0.85 : 0;
             p.mesh.rotation.y += (tr - p.mesh.rotation.y) * 0.1;
           }
         }

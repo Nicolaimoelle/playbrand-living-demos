@@ -1,0 +1,678 @@
+{
+  "schemaVersion": "1.0.0",
+  "configId": "example-shop",
+  "isExampleData": true,
+  "dataLabel": "EXAMPLE DATA",
+  "brand": {
+    "name": "Alder & Loom Studio",
+    "shortName": "Alder & Loom",
+    "domain": "alderandloom.example",
+    "storeUrl": "https://example.com/alder-and-loom",
+    "tagline": "UK Homeware, Loose-Leaf Tea & Studio Care (EXAMPLE DATA)",
+    "announcement": "EXAMPLE DATA · UK Crafted Homeware & Loose-Leaf Tea · Free UK Delivery Over GBP 40",
+    "categoryPlural": "homeware and loose-leaf tea",
+    "hubKicker": "alderandloom.example · EXAMPLE DATA",
+    "hubTitle": "Alder & Loom Studio Storefront",
+    "hubDescription": "Neutral UK webshop EXAMPLE DATA catalogue embedded into a calm precision storefront.",
+    "hubBadge": "UK · 24 Products",
+    "hubThumb": "assets/example/story-f7.svg"
+  },
+  "theme": {
+    "shopAccent": "#3E5C76",
+    "ctaGold": "#C9A96E",
+    "defaultSurface": "titanium",
+    "darkSurface": "#0D0E10",
+    "darkRaised": "#14161A",
+    "lightSurface": "#F4F5F7",
+    "lightRaised": "#FFFFFF"
+  },
+  "locale": {
+    "language": "en-GB",
+    "currency": "GBP",
+    "freeDeliveryThreshold": 40,
+    "countryName": "Great Britain",
+    "regionCode": "GB"
+  },
+  "nav": [
+    { "label": "Loose-Leaf Tea", "href": "#range" },
+    { "label": "Stoneware", "href": "#range" },
+    { "label": "Table Linen", "href": "#range" },
+    { "label": "Blend Lab", "href": "alchemist.html" }
+  ],
+  "catalog": {
+    "sourceUrl": "configs/example-shop-catalog.json",
+    "defaultPackLabel": "Standard studio edition",
+    "packSizes": [
+      { "label": "Small", "multiplier": 0.75 },
+      { "label": "Standard", "multiplier": 1.0 },
+      { "label": "Studio", "multiplier": 1.65 },
+      { "label": "Refill", "multiplier": 2.4 }
+    ],
+    "categoriesOrder": [
+      "All",
+      "Loose-Leaf Tea",
+      "Stoneware",
+      "Table Linen",
+      "Home Fragrance",
+      "Studio Care"
+    ]
+  },
+  "storefront": {
+    "eyebrow": "UK Homeware, Tea & Studio Care · EXAMPLE DATA",
+    "headline": "Quiet daily rituals for table, kitchen, and home.",
+    "lead": "Explore the Alder & Loom Studio EXAMPLE DATA catalogue. Toggle the Play Brand embedded layers below to compare a static 2D storefront against a calm, living webshop.",
+    "primaryCtaLabel": "Explore Collection",
+    "secondaryCtaLabel": "Open Tea Blend Lab",
+    "secondaryCtaHref": "alchemist.html",
+    "collectionHeading": "Shop the Studio Collection (EXAMPLE DATA)",
+    "featuredProducts": [
+      {
+        "id": "highland-earl-grey",
+        "name": "Highland Earl Grey Tin",
+        "cat": "Loose-Leaf Tea",
+        "price": 11.5,
+        "perCup": 0.23,
+        "externalUseOnly": false,
+        "variants": [
+          { "size": "100g Tin", "price": 11.5 },
+          { "size": "250g Refill", "price": 22.0 },
+          { "size": "500g Caddy", "price": 39.5 }
+        ],
+        "blurb": "Whole-leaf black tea scented with cold-pressed bergamot oil for bright afternoon infusions.",
+        "img": "assets/example/highland-earl-grey.svg"
+      },
+      {
+        "id": "smoked-oolong-reserve",
+        "name": "Smoked Oolong Reserve",
+        "cat": "Loose-Leaf Tea",
+        "price": 14.0,
+        "perCup": 0.28,
+        "externalUseOnly": false,
+        "variants": [
+          { "size": "100g Tin", "price": 14.0 },
+          { "size": "250g Refill", "price": 29.0 }
+        ],
+        "blurb": "Slow-roasted mountain oolong with toasted grain aroma and a clean, dry finish.",
+        "img": "assets/example/smoked-oolong-reserve.svg"
+      },
+      {
+        "id": "fluted-espresso-pair",
+        "name": "Fluted Espresso Cup Pair",
+        "cat": "Stoneware",
+        "price": 24.0,
+        "perCup": 0.0,
+        "externalUseOnly": false,
+        "variants": [
+          { "size": "Pair (2)", "price": 24.0 },
+          { "size": "Set of 4", "price": 44.0 }
+        ],
+        "blurb": "Wheel-thrown stoneware cups finished in a satin mineral glaze for daily coffee service.",
+        "img": "assets/example/fluted-espresso-pair.svg"
+      },
+      {
+        "id": "pour-over-carafe",
+        "name": "Hand-Thrown Pour-Over Carafe",
+        "cat": "Stoneware",
+        "price": 38.0,
+        "perCup": 0.0,
+        "externalUseOnly": false,
+        "variants": [
+          { "size": "600ml", "price": 38.0 }
+        ],
+        "blurb": "600ml stoneware coffee carafe with tactile matte exterior and precision pour lip.",
+        "img": "assets/example/pour-over-carafe.svg"
+      },
+      {
+        "id": "washed-flax-runner",
+        "name": "Washed Flax Table Runner",
+        "cat": "Table Linen",
+        "price": 42.0,
+        "perCup": 0.0,
+        "externalUseOnly": false,
+        "variants": [
+          { "size": "180cm", "price": 42.0 },
+          { "size": "240cm", "price": 52.0 }
+        ],
+        "blurb": "Stone-washed European flax linen runner with mitred hems for understated table settings.",
+        "img": "assets/example/washed-flax-runner.svg"
+      },
+      {
+        "id": "cedar-fig-candle",
+        "name": "Cedar & Fig Soy Candle",
+        "cat": "Home Fragrance",
+        "price": 28.0,
+        "perCup": 0.0,
+        "externalUseOnly": true,
+        "variants": [
+          { "size": "220g Vessel", "price": 28.0 }
+        ],
+        "blurb": "Hand-poured vegetable wax candle with dry cedarwood and green fig leaf scent notes. External use only.",
+        "img": "assets/example/cedar-fig-candle.svg"
+      },
+      {
+        "id": "botanical-hand-wash",
+        "name": "Botanical Hand Wash (300ml)",
+        "cat": "Studio Care",
+        "price": 18.0,
+        "perCup": 0.0,
+        "externalUseOnly": true,
+        "variants": [
+          { "size": "300ml", "price": 18.0 },
+          { "size": "600ml Refill", "price": 31.0 }
+        ],
+        "blurb": "Mild plant-derived cleanser scented with rosemary and petitgrain. External use only.",
+        "img": "assets/example/botanical-hand-wash.svg"
+      },
+      {
+        "id": "oat-shea-hand-balm",
+        "name": "Oat & Shea Hand Balm (75ml)",
+        "cat": "Studio Care",
+        "price": 16.5,
+        "perCup": 0.0,
+        "externalUseOnly": true,
+        "variants": [
+          { "size": "75ml Tube", "price": 16.5 }
+        ],
+        "blurb": "Rich, fast-absorbing daily hand balm packaged in recyclable aluminium. External use only.",
+        "img": "assets/example/oat-shea-hand-balm.svg"
+      },
+      {
+        "id": "chamomile-blossom-leaf",
+        "name": "Chamomile Blossom Loose Leaf",
+        "cat": "Loose-Leaf Tea",
+        "price": 9.5,
+        "perCup": 0.19,
+        "externalUseOnly": false,
+        "variants": [
+          { "size": "80g Tin", "price": 9.5 },
+          { "size": "200g Refill", "price": 19.5 }
+        ],
+        "blurb": "Whole golden chamomile flowers harvested for light floral evening cups.",
+        "img": "assets/example/chamomile-blossom-leaf.svg"
+      },
+      {
+        "id": "basalt-tea-canister",
+        "name": "Matte Basalt Tea Canister",
+        "cat": "Stoneware",
+        "price": 29.0,
+        "perCup": 0.0,
+        "externalUseOnly": false,
+        "variants": [
+          { "size": "150g Caddy", "price": 29.0 }
+        ],
+        "blurb": "Airtight ceramic storage caddy sized for loose-leaf tea or whole coffee beans.",
+        "img": "assets/example/basalt-tea-canister.svg"
+      },
+      {
+        "id": "eucalyptus-bath-oil",
+        "name": "Eucalyptus Bath Oil (200ml)",
+        "cat": "Studio Care",
+        "price": 26.0,
+        "perCup": 0.0,
+        "externalUseOnly": true,
+        "variants": [
+          { "size": "200ml Glass", "price": 26.0 }
+        ],
+        "blurb": "Aromatic bathing oil blended with steamed eucalyptus leaf essence. External use only.",
+        "img": "assets/example/eucalyptus-bath-oil.svg"
+      },
+      {
+        "id": "spiced-chai-blend",
+        "name": "Spiced Chai Blend Tin",
+        "cat": "Loose-Leaf Tea",
+        "price": 12.5,
+        "perCup": 0.25,
+        "externalUseOnly": false,
+        "variants": [
+          { "size": "100g Tin", "price": 12.5 },
+          { "size": "250g Refill", "price": 24.5 }
+        ],
+        "blurb": "Assam leaf blended with cardamom, clove, cinnamon bark, and cracked black pepper.",
+        "img": "assets/example/spiced-chai-blend.svg"
+      }
+    ]
+  },
+  "orbit": {
+    "eyebrow": "30-Degree Spatial Stage · EXAMPLE DATA",
+    "allLabel": "Studio Pieces",
+    "searchPlaceholder": "Filter example catalogue...",
+    "footerNote": "Virtualised 8-slot 30-degree ring · Neutral EXAMPLE DATA configuration"
+  },
+  "stream": {
+    "eyebrow": "Loose-Leaf Tea · Stoneware · Table Linen · Studio Care · EXAMPLE DATA",
+    "headline": "Your entire studio catalogue, quietly alive along the margin.",
+    "lead": "Shoppers browse naturally while every neutral studio object glides down the anodised edge. Swipe or scroll on the rail, hover to inspect, or tap any item to add to bag.",
+    "gridHeading": "Featured Studio Pieces (EXAMPLE DATA)",
+    "footerNote": "Virtualised 60fps side-stream · Pauses off-tab · EXAMPLE DATA"
+  },
+  "scrollStory": {
+    "subtitle": "Flagship 03 · Cinema Scroll Stage · EXAMPLE DATA",
+    "bundleTitle": "Afternoon Tea Tasting Trio",
+    "bundlePrice": 35.0,
+    "perServingPrice": 0.24,
+    "perServingUnit": "cup",
+    "spoonImg": "assets/example/studio-spoon.svg",
+    "stageFrames": [
+      { "src": "assets/example/story-f1.svg", "alt": "Clean studio glass carafe ready" },
+      { "src": "assets/example/story-f2.svg", "alt": "Hot filtered water poured" },
+      { "src": "assets/example/story-f3.svg", "alt": "Highland Earl Grey leaf measured" },
+      { "src": "assets/example/story-f4.svg", "alt": "Smoked Oolong folded in" },
+      { "src": "assets/example/story-f5.svg", "alt": "Gentle infusion developing" },
+      { "src": "assets/example/story-f6.svg", "alt": "Warm amber tea settling" },
+      { "src": "assets/example/story-f7.svg", "alt": "Completed Afternoon Tasting Ritual" }
+    ],
+    "actorImages": [
+      { "id": "actor1", "src": "assets/example/highland-earl-grey.svg", "alt": "Highland Earl Grey Tin" },
+      { "id": "actor2", "src": "assets/example/smoked-oolong-reserve.svg", "alt": "Smoked Oolong Reserve" },
+      { "id": "actor3", "src": "assets/example/chamomile-blossom-leaf.svg", "alt": "Chamomile Blossom Loose Leaf" }
+    ],
+    "chapters": [
+      {
+        "at": 0,
+        "eyebrow": "Chapter I · Carafe · EXAMPLE DATA",
+        "num": "01 / 05",
+        "title": "Begin with a pre-warmed studio glass vessel.",
+        "body": "Scroll gently to step through the afternoon infusion story. Inertial damping keeps frame transitions fluid on phones and desktops.",
+        "img": "assets/example/highland-earl-grey.svg",
+        "productName": "Highland Earl Grey Tin",
+        "productSub": "Base · GBP 11.50 · Whole-leaf bergamot blend · EXAMPLE DATA",
+        "externalUseOnly": false
+      },
+      {
+        "at": 0.22,
+        "eyebrow": "Chapter II · First Measure",
+        "num": "02 / 05",
+        "title": "One measure of Highland Earl Grey.",
+        "body": "Cold-pressed citrus oils open cleanly in hot water, delivering bright aroma without bitterness.",
+        "img": "assets/example/highland-earl-grey.svg",
+        "productName": "Highland Earl Grey Tin",
+        "productSub": "1 tsp · GBP 11.50 · Whole-leaf black tea",
+        "externalUseOnly": false
+      },
+      {
+        "at": 0.44,
+        "eyebrow": "Chapter III · Roasted Depth",
+        "num": "03 / 05",
+        "title": "Layer in Smoked Oolong Reserve.",
+        "body": "Slow-roasted mountain leaf contributes toasted grain character and a clean, structured finish.",
+        "img": "assets/example/smoked-oolong-reserve.svg",
+        "productName": "Smoked Oolong Reserve",
+        "productSub": "1 tsp · GBP 14.00 · Small-batch roasted leaf",
+        "externalUseOnly": false
+      },
+      {
+        "at": 0.65,
+        "eyebrow": "Chapter IV · Floral Finish",
+        "num": "04 / 05",
+        "title": "Stirred gently with a brushed brass spoon.",
+        "body": "Whole chamomile blossoms round out the infusion before decanting into satin stoneware cups.",
+        "img": "assets/example/chamomile-blossom-leaf.svg",
+        "productName": "Chamomile Blossom Loose Leaf",
+        "productSub": "Pinch · GBP 9.50 · Whole dried flowers",
+        "externalUseOnly": false
+      },
+      {
+        "at": 0.86,
+        "eyebrow": "Chapter V · Ready to Serve",
+        "num": "05 / 05",
+        "title": "Studio tea service at GBP 0.24 per cup (EXAMPLE DATA).",
+        "body": "Three reusable tins provide over 120 loose-leaf servings at home with zero single-use bags.",
+        "img": "assets/example/pour-over-carafe.svg",
+        "productName": "Afternoon Tea Tasting Trio",
+        "productSub": "3 full tins · GBP 35.00 · EXAMPLE DATA",
+        "externalUseOnly": false
+      }
+    ]
+  },
+  "alchemist": {
+    "kicker": "Alder & Loom Studio · Interactive Tea Lab · EXAMPLE DATA",
+    "title": "Live Tea Blend Lab",
+    "emptyLabel": "Empty tasting vessel",
+    "benchmarkLabel": "vs GBP 3.90 High-Street Tea Bar (EXAMPLE DATA)",
+    "benchmarkPrice": 3.9,
+    "unitLabel": "cup",
+    "annualServings": 280,
+    "maxIngredients": 4,
+    "meters": ["Body", "Aroma", "Finish"],
+    "defaultSelectedIds": ["highland-earl-grey", "smoked-oolong-reserve"],
+    "presets": [
+      {
+        "requireIds": ["highland-earl-grey", "smoked-oolong-reserve"],
+        "title": "Smoked Bergamot House Blend"
+      },
+      {
+        "requireIds": ["chamomile-blossom-leaf", "peppermint-garden-leaf"],
+        "title": "Garden Herbal Infusion"
+      }
+    ],
+    "fallbackTitles": ["Full-Bodied House Tea", "Aromatic Studio Blend", "Crisp Botanical Steep"],
+    "items": [
+      {
+        "id": "highland-earl-grey",
+        "name": "Earl Grey Leaf",
+        "price": 11.5,
+        "servings": 50,
+        "perCup": 0.23,
+        "rgb": [128, 76, 42],
+        "powder": "#A06B44",
+        "scores": [40, 45, 30],
+        "note": "Whole-leaf black tea with bergamot",
+        "img": "assets/example/highland-earl-grey.svg",
+        "externalUseOnly": false
+      },
+      {
+        "id": "smoked-oolong-reserve",
+        "name": "Smoked Oolong",
+        "price": 14.0,
+        "servings": 50,
+        "perCup": 0.28,
+        "rgb": [108, 68, 44],
+        "powder": "#8C6244",
+        "scores": [50, 30, 45],
+        "note": "Toasted mountain oolong",
+        "img": "assets/example/smoked-oolong-reserve.svg",
+        "externalUseOnly": false
+      },
+      {
+        "id": "chamomile-blossom-leaf",
+        "name": "Chamomile Leaf",
+        "price": 9.5,
+        "servings": 50,
+        "perCup": 0.19,
+        "rgb": [194, 158, 72],
+        "powder": "#C9A96E",
+        "scores": [20, 50, 40],
+        "note": "Light floral whole blossoms",
+        "img": "assets/example/chamomile-blossom-leaf.svg",
+        "externalUseOnly": false
+      },
+      {
+        "id": "darjeeling-first-flush",
+        "name": "Darjeeling Leaf",
+        "price": 15.5,
+        "servings": 50,
+        "perCup": 0.31,
+        "rgb": [168, 118, 58],
+        "powder": "#B7884F",
+        "scores": [30, 45, 50],
+        "note": "Crisp spring-harvest muscatel notes",
+        "img": "assets/example/darjeeling-first-flush.svg",
+        "externalUseOnly": false
+      },
+      {
+        "id": "peppermint-garden-leaf",
+        "name": "Peppermint Leaf",
+        "price": 8.9,
+        "servings": 45,
+        "perCup": 0.2,
+        "rgb": [74, 118, 96],
+        "powder": "#6A9E84",
+        "scores": [15, 45, 55],
+        "note": "Cool British cut garden leaf",
+        "img": "assets/example/peppermint-garden-leaf.svg",
+        "externalUseOnly": false
+      },
+      {
+        "id": "spiced-chai-blend",
+        "name": "Spiced Chai",
+        "price": 12.5,
+        "servings": 50,
+        "perCup": 0.25,
+        "rgb": [132, 74, 46],
+        "powder": "#A86646",
+        "scores": [55, 40, 35],
+        "note": "Cardamom, clove, and Assam leaf",
+        "img": "assets/example/spiced-chai-blend.svg",
+        "externalUseOnly": false
+      }
+    ]
+  },
+  "seasons": {
+    "kicker": "Alder & Loom Studio · Gallery Edition · EXAMPLE DATA",
+    "title": "Seasonal Showcase Themes",
+    "stageBg": "assets/example/studio-stage.svg",
+    "props": {
+      "egg": "assets/easter-egg.webp",
+      "vault": "assets/bf-vault.webp",
+      "star": "assets/birthday-star.webp",
+      "lotus": "assets/mothers-lotus.webp",
+      "balloon": "assets/summer-balloon.webp",
+      "cauldron": "assets/halloween-cauldron.webp"
+    },
+    "products": [
+      { "id": "earl-grey", "name": "Highland Earl Grey Tin", "price": 11.5, "img": "assets/example/highland-earl-grey.svg", "externalUseOnly": false },
+      { "id": "carafe", "name": "Pour-Over Carafe", "price": 38.0, "img": "assets/example/pour-over-carafe.svg", "externalUseOnly": false },
+      { "id": "oolong", "name": "Smoked Oolong Reserve", "price": 14.0, "img": "assets/example/smoked-oolong-reserve.svg", "externalUseOnly": false },
+      { "id": "candle", "name": "Cedar & Fig Soy Candle", "price": 28.0, "img": "assets/example/cedar-fig-candle.svg", "externalUseOnly": true },
+      { "id": "runner", "name": "Washed Flax Runner", "price": 42.0, "img": "assets/example/washed-flax-runner.svg", "externalUseOnly": false },
+      { "id": "canister", "name": "Matte Basalt Canister", "price": 29.0, "img": "assets/example/basalt-tea-canister.svg", "externalUseOnly": false },
+      { "id": "hand-wash", "name": "Botanical Hand Wash", "price": 18.0, "img": "assets/example/botanical-hand-wash.svg", "externalUseOnly": true },
+      { "id": "chai", "name": "Spiced Chai Blend Tin", "price": 12.5, "img": "assets/example/spiced-chai-blend.svg", "externalUseOnly": false }
+    ],
+    "events": [
+      {
+        "id": "easter",
+        "month": "April",
+        "short": "Easter",
+        "title": "Sculptural Spring Vessel Reveal",
+        "sub": "3 Spring Editions · EXAMPLE DATA",
+        "hint": "Tap each sculptural vessel to reveal featured studio pieces",
+        "cta": "Reveal All",
+        "toastOnOpen": "All 3 spring vessels opened (EXAMPLE DATA).",
+        "toastOnClose": "Vessels closed."
+      },
+      {
+        "id": "mothers",
+        "month": "March",
+        "short": "Mother's Day",
+        "title": "Crystal Lotus Table Set",
+        "sub": "Tea & Fragrance Trio",
+        "hint": "Tap the crystal lotus to present the Mother's Day edit",
+        "cta": "Open Trio",
+        "toastOnOpen": "Mother's Day edit presented (EXAMPLE DATA).",
+        "toastOnClose": "Lotus resting."
+      },
+      {
+        "id": "bf",
+        "month": "November",
+        "short": "Black Friday",
+        "title": "Carbon-Titanium Vault Drop",
+        "sub": "Example 25% Offer (EXAMPLE DATA)",
+        "hint": "Tap the machined dial to unlock the seasonal studio drop",
+        "cta": "Unlock Vault",
+        "toastOnOpen": "Black Friday vault unlocked (EXAMPLE DATA).",
+        "toastOnClose": "Vault locked."
+      },
+      {
+        "id": "bday",
+        "month": "Year-Round",
+        "short": "Birthday",
+        "title": "Faceted Gold Star Reveal",
+        "sub": "3-Tap Reveal",
+        "hint": "Tap the suspended geometric star 3 times to release gifts",
+        "cta": "Tap Star",
+        "toastOnOpen": "Birthday collection revealed (EXAMPLE DATA).",
+        "toastOnClose": "Star reset."
+      },
+      {
+        "id": "fathers",
+        "month": "June",
+        "short": "Father's Day",
+        "title": "Machined Safe Dial",
+        "sub": "Stoneware & Tea Set",
+        "hint": "Rotate the titanium wheel to reveal the Father's Day set",
+        "cta": "Open Safe",
+        "toastOnOpen": "Father's Day set unlocked (EXAMPLE DATA).",
+        "toastOnClose": "Safe locked."
+      },
+      {
+        "id": "summer",
+        "month": "July",
+        "short": "Summer",
+        "title": "Silk Balloon Table Fleet",
+        "sub": "Summer Iced Tea Trio",
+        "hint": "Tap any floating silk balloon to lower its summer selection",
+        "cta": "Lower Trio",
+        "toastOnOpen": "Summer table trio landed on plinth.",
+        "toastOnClose": "Balloons lifted."
+      },
+      {
+        "id": "halloween",
+        "month": "October",
+        "short": "Halloween",
+        "title": "Obsidian Apothecary Vessel",
+        "sub": "Autumn Chai & Candle Set",
+        "hint": "Tap orbiting pieces to assemble the autumn collection",
+        "cta": "Assemble Trio",
+        "toastOnOpen": "Autumn collection assembled.",
+        "toastOnClose": "Vessel resting."
+      }
+    ]
+  },
+  "regionalDrop": {
+    "editionLabel": "Play Brand · Great Britain Edition · EXAMPLE DATA",
+    "mapImg": "assets/uk-luxury-map.webp",
+    "santaImg": "assets/santa-reindeer.webp",
+    "bowImg": "assets/cupid-bow.webp",
+    "batteryImg": "assets/newyear-battery.webp",
+    "initialDeliveredCount": 1420,
+    "regions": [
+      { "id": "london", "name": "London & South East", "short": "London", "nx": 0.74, "ny": 0.78, "rx": 0.11, "ry": 0.08 },
+      { "id": "midlands", "name": "Midlands & Heart of England", "short": "Midlands", "nx": 0.62, "ny": 0.66, "rx": 0.11, "ry": 0.09 },
+      { "id": "north", "name": "Manchester, Leeds & North", "short": "North", "nx": 0.56, "ny": 0.52, "rx": 0.12, "ry": 0.10 },
+      { "id": "scotland", "name": "Edinburgh, Glasgow & Highlands", "short": "Scotland", "nx": 0.44, "ny": 0.25, "rx": 0.14, "ry": 0.14 },
+      { "id": "wales", "name": "Cardiff & Wales", "short": "Wales", "nx": 0.47, "ny": 0.72, "rx": 0.08, "ry": 0.09 },
+      { "id": "southwest", "name": "Bristol, Devon & Cornwall", "short": "South West", "nx": 0.48, "ny": 0.85, "rx": 0.12, "ry": 0.08 }
+    ],
+    "products": [
+      { "id": "highland-earl-grey", "name": "Highland Earl Grey Tin", "price": 11.5, "img": "assets/example/highland-earl-grey.svg", "externalUseOnly": false },
+      { "id": "smoked-oolong-reserve", "name": "Smoked Oolong Reserve", "price": 14.0, "img": "assets/example/smoked-oolong-reserve.svg", "externalUseOnly": false },
+      { "id": "fluted-espresso-pair", "name": "Fluted Espresso Pair", "price": 24.0, "img": "assets/example/fluted-espresso-pair.svg", "externalUseOnly": false },
+      { "id": "pour-over-carafe", "name": "Pour-Over Carafe", "price": 38.0, "img": "assets/example/pour-over-carafe.svg", "externalUseOnly": false },
+      { "id": "washed-flax-runner", "name": "Washed Flax Runner", "price": 42.0, "img": "assets/example/washed-flax-runner.svg", "externalUseOnly": false },
+      { "id": "cedar-fig-candle", "name": "Cedar & Fig Soy Candle", "price": 28.0, "img": "assets/example/cedar-fig-candle.svg", "externalUseOnly": true },
+      { "id": "botanical-hand-wash", "name": "Botanical Hand Wash", "price": 18.0, "img": "assets/example/botanical-hand-wash.svg", "externalUseOnly": true },
+      { "id": "basalt-tea-canister", "name": "Matte Basalt Canister", "price": 29.0, "img": "assets/example/basalt-tea-canister.svg", "externalUseOnly": false },
+      { "id": "spiced-chai-blend", "name": "Spiced Chai Blend Tin", "price": 12.5, "img": "assets/example/spiced-chai-blend.svg", "externalUseOnly": false },
+      { "id": "oat-shea-hand-balm", "name": "Oat & Shea Hand Balm", "price": 16.5, "img": "assets/example/oat-shea-hand-balm.svg", "externalUseOnly": true }
+    ],
+    "modes": {
+      "xmas": {
+        "label": "Christmas",
+        "badgeKicker": "Winter Sleigh Delivering Over",
+        "hint": "Studio pieces scale into perspective over GB · Tap to catch",
+        "cta": "Release Drop"
+      },
+      "val": {
+        "label": "Valentine's",
+        "badgeKicker": "Valentine's Cupid Bow",
+        "badgeSub": "Draw back and aim across GB",
+        "hint": "Pull back the brushed bow or tap GB to land gift picks",
+        "cta": "Launch Arrow"
+      },
+      "ny": {
+        "label": "New Year",
+        "badgeKicker": "New Year Launch Salvo",
+        "hint": "Rockets burst cleanly and studio pieces land onto GB regions",
+        "cta": "Launch Salvo"
+      }
+    }
+  },
+  "stage3d": {
+    "kicker": "True WebGL PBR Product Stage · EXAMPLE DATA",
+    "title": "Play Brand 3D",
+    "models": [
+      {
+        "key": "rainbow",
+        "tabLabel": "01 · Sculpted Timber Arches (EXAMPLE DATA)",
+        "brand": "Alder & Loom · Timber",
+        "spec": "6 Nested Wood Arches · AR Ready",
+        "title": "Sculpted Timber Arch Set — Mineral Palette",
+        "note": "Drag to rotate 360 degrees and inspect the chamfered solid wood arches, matte stain, and soft studio shadows. Select Layered 3D View to separate every nested arch in space.",
+        "price": 48.0,
+        "currency": "GBP",
+        "material": "FSC Lime Wood · Matte",
+        "layeredLabel": "Layered 3D View",
+        "externalUseOnly": false,
+        "palette": ["#5A6D7E", "#8A9BA8", "#B5B2A8", "#7B8A82", "#C9A96E", "#D8D4CC"]
+      },
+      {
+        "key": "tower",
+        "tabLabel": "02 · Nesting Stoneware Cups (EXAMPLE DATA)",
+        "brand": "Alder & Loom · Ceramics",
+        "spec": "7 Tapered Matte Cups · AR Ready",
+        "title": "Nesting Ceramic Tasting Cups — Slate Set",
+        "note": "Rotate 360 degrees around 7 matte stoneware cups with precision rims and hollow interiors. Select Layered 3D View to separate the vertical column.",
+        "price": 34.0,
+        "currency": "GBP",
+        "material": "Satin Glazed Stoneware",
+        "layeredLabel": "Layered 3D View",
+        "externalUseOnly": false,
+        "palette": ["#4A5866", "#6A7885", "#8B97A2", "#A9B2BA", "#C2C7CC", "#D6D9DD", "#E6E8EB"]
+      },
+      {
+        "key": "jar",
+        "tabLabel": "03 · Smoked Glass & Brass Canister (EXAMPLE DATA)",
+        "brand": "Alder & Loom · Studio Care",
+        "spec": "Smoked Glass & Brushed Brass · External Use Only",
+        "title": "Botanical Balm Vessel — Brushed Brass Lid",
+        "note": "Real metallic reflections on the machined brushed-brass lid and dark smoked-glass jar. Select Layered Lid View to unscrew and inspect the balm surface inside. External use only.",
+        "price": 28.0,
+        "currency": "GBP",
+        "material": "Smoked Glass · Brushed Brass",
+        "layeredLabel": "Layered Lid View",
+        "externalUseOnly": true
+      }
+    ]
+  },
+  "ideas100": {
+    "kicker": "Alder & Loom Studio · alderandloom.example · EXAMPLE DATA",
+    "title": "100 Living Webshop Concepts (10s Previews)",
+    "searchPlaceholder": "Search all 100 interactive concepts (e.g. Easter, Vault, Orbit, Layered)...",
+    "stageBg": "assets/example/studio-stage.svg",
+    "props": {
+      "egg": "assets/easter-egg.webp",
+      "vault": "assets/bf-vault.webp",
+      "lotus": "assets/mothers-lotus.webp"
+    },
+    "tokens": {
+      "BRAND": "Alder & Loom Studio",
+      "DOMAIN": "alderandloom.example",
+      "CATEGORY_PLURAL": "homeware and loose-leaf tea",
+      "CURRENCY": "GBP",
+      "SKU_1": "Highland Earl Grey Tin",
+      "SKU_2": "Pour-Over Carafe",
+      "SKU_3": "Smoked Oolong Reserve",
+      "SKU_4": "Washed Flax Runner",
+      "SKU_5": "Cedar & Fig Soy Candle",
+      "SKU_6": "Matte Basalt Canister"
+    },
+    "products": [
+      { "id": "highland-earl-grey", "name": "Highland Earl Grey Tin", "price": 11.5, "img": "assets/example/highland-earl-grey.svg", "externalUseOnly": false },
+      { "id": "smoked-oolong-reserve", "name": "Smoked Oolong Reserve", "price": 14.0, "img": "assets/example/smoked-oolong-reserve.svg", "externalUseOnly": false },
+      { "id": "fluted-espresso-pair", "name": "Fluted Espresso Cup Pair", "price": 24.0, "img": "assets/example/fluted-espresso-pair.svg", "externalUseOnly": false },
+      { "id": "pour-over-carafe", "name": "Pour-Over Carafe", "price": 38.0, "img": "assets/example/pour-over-carafe.svg", "externalUseOnly": false },
+      { "id": "washed-flax-runner", "name": "Washed Flax Runner", "price": 42.0, "img": "assets/example/washed-flax-runner.svg", "externalUseOnly": false },
+      { "id": "cedar-fig-candle", "name": "Cedar & Fig Soy Candle", "price": 28.0, "img": "assets/example/cedar-fig-candle.svg", "externalUseOnly": true },
+      { "id": "botanical-hand-wash", "name": "Botanical Hand Wash", "price": 18.0, "img": "assets/example/botanical-hand-wash.svg", "externalUseOnly": true },
+      { "id": "oat-shea-hand-balm", "name": "Oat & Shea Hand Balm", "price": 16.5, "img": "assets/example/oat-shea-hand-balm.svg", "externalUseOnly": true },
+      { "id": "chamomile-blossom-leaf", "name": "Chamomile Blossom Leaf", "price": 9.5, "img": "assets/example/chamomile-blossom-leaf.svg", "externalUseOnly": false },
+      { "id": "basalt-tea-canister", "name": "Matte Basalt Canister", "price": 29.0, "img": "assets/example/basalt-tea-canister.svg", "externalUseOnly": false },
+      { "id": "eucalyptus-bath-oil", "name": "Eucalyptus Bath Oil", "price": 26.0, "img": "assets/example/eucalyptus-bath-oil.svg", "externalUseOnly": true },
+      { "id": "spiced-chai-blend", "name": "Spiced Chai Blend Tin", "price": 12.5, "img": "assets/example/spiced-chai-blend.svg", "externalUseOnly": false }
+    ],
+    "defaultShortlist": [1, 4, 41]
+  },
+  "commercialOffer": {
+    "enabled": true,
+    "eyebrow": "Play Brand · Commercial Deployment · EXAMPLE DATA",
+    "headline": "Deploy living 3D storefront layers from a single JSON configuration.",
+    "introFeeText": "Introductory deployment package: 3,999 GBP (PROPOSED, requires UK solicitor review).",
+    "termsText": "Optional performance guarantee and incremental profit-share structure (PROPOSED, requires UK solicitor review). All figures shown across these demos are EXAMPLE DATA.",
+    "legalMarker": "PROPOSED, requires UK solicitor review",
+    "dataMarker": "EXAMPLE DATA",
+    "selfServeCtaLabel": "Start Self-Serve Setup",
+    "selfServeCtaHref": "storefront.html",
+    "complianceNote": "Self-serve configuration only. All UK product copy uses neutral culinary or lifestyle descriptions with no medical claims and no allergen-absence guarantees."
+  }
+}

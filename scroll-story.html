@@ -1,68 +1,16 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-  <title>Flagship 03 — Cinema-Smooth Scroll Stage · Nature's Root × Play Brand</title>
+  <title>Flagship 03 · Cinema-Smooth Scroll Stage · Play Brand</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/pb-industrial.css" />
   <style>
-    :root {
-      --bg: #F5F3EE;
-      --bg-raised: #FFFFFF;
-      --surface: #ECE8DF;
-      --topbar-bg: rgba(245, 243, 238, 0.88);
-      --ink: #0F1F18;
-      --ink-muted: #52635A;
-      --ink-soft: #7E8C84;
-      --brass: #9E7B4F;
-      --line: rgba(15, 31, 24, 0.10);
-      --line-strong: rgba(15, 31, 24, 0.22);
-      --btn-bg: #0F1F18;
-      --btn-fg: #F5F3EE;
-      --font-serif: "Newsreader", Georgia, serif;
-      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-    }
-    body[data-theme="obsidian"] {
-      --bg: #0E1210;
-      --bg-raised: #161C19;
-      --surface: #1F2723;
-      --topbar-bg: rgba(14, 18, 16, 0.88);
-      --ink: #F3F0E8;
-      --ink-muted: #A7B3AC;
-      --ink-soft: #78867E;
-      --brass: #C9A876;
-      --line: rgba(243, 240, 232, 0.10);
-      --line-strong: rgba(243, 240, 232, 0.22);
-      --btn-bg: #F3F0E8;
-      --btn-fg: #0E1210;
-    }
-    body[data-theme="sage"] {
-      --bg: #E7ECE7;
-      --bg-raised: #F4F7F4;
-      --surface: #DBE3DC;
-      --topbar-bg: rgba(231, 236, 231, 0.88);
-      --ink: #11261C;
-      --ink-muted: #455D51;
-      --ink-soft: #6C8276;
-      --brass: #8E6E44;
-      --line: rgba(17, 38, 28, 0.10);
-      --line-strong: rgba(17, 38, 28, 0.22);
-      --btn-bg: #11261C;
-      --btn-fg: #F4F7F4;
-    }
+    html, body { transition: background 260ms ease, color 260ms ease; }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body {
-      background: var(--bg);
-      color: var(--ink);
-      font-family: var(--font-sans);
-      -webkit-font-smoothing: antialiased;
-      transition: background 300ms ease, color 300ms ease;
-    }
-
-    /* Top Architectural Bar */
     .topbar {
       position: sticky;
       top: 0;
@@ -70,80 +18,54 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
       padding: 12px clamp(14px, 4vw, 48px);
-      background: var(--topbar-bg);
+      background: var(--pb-topbar-bg);
       backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--line);
+      border-bottom: 1px solid var(--pb-hairline);
     }
-    .brand {
-      display: flex;
-      align-items: baseline;
-      gap: 12px;
-      text-decoration: none;
-      color: var(--ink);
-    }
-    .brand-name {
-      font-family: var(--font-serif);
-      font-size: clamp(17px, 2.2vw, 20px);
-      font-weight: 500;
-      white-space: nowrap;
-    }
-    .brand-sub {
-      font-size: 11px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--ink-soft);
-      display: none;
-    }
+    .brand { display: flex; align-items: baseline; gap: 12px; text-decoration: none; color: var(--pb-ink); }
+    .brand-name { font-size: 17px; font-weight: 600; letter-spacing: -0.02em; white-space: nowrap; }
+    .brand-sub { font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--pb-ink-soft); display: none; }
     @media (min-width: 820px) { .brand-sub { display: inline; } }
 
-    .controls { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+    .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .theme-dots {
       display: inline-flex;
       align-items: center;
       gap: 5px;
       padding: 4px 7px;
       border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--line);
+      background: var(--pb-surface-alt);
+      border: 1px solid var(--pb-hairline);
     }
     .t-dot {
       width: 12px;
       height: 12px;
       border-radius: 50%;
-      border: 1.5px solid rgba(128,128,128,0.35);
+      border: 1px solid rgba(128, 128, 128, 0.4);
       cursor: pointer;
       padding: 0;
     }
-    .t-dot[aria-pressed="true"] {
-      transform: scale(1.18);
-      box-shadow: 0 0 0 2px var(--bg-raised), 0 0 0 3.5px var(--brass);
-    }
+    .t-dot[aria-pressed="true"] { outline: 2px solid var(--shop-accent); outline-offset: 2px; }
     .ctrl-pill {
-      border: 1px solid var(--line-strong);
-      background: var(--bg-raised);
-      color: var(--ink);
-      font-family: var(--font-sans);
+      border: 1px solid var(--pb-hairline-strong);
+      background: var(--pb-surface);
+      color: var(--pb-ink);
+      font-family: var(--pb-font);
       font-size: 11px;
       font-weight: 500;
       padding: 6px 12px;
       border-radius: 999px;
-      white-space: nowrap;
       cursor: pointer;
     }
     .ctrl-pill[aria-pressed="true"] {
-      background: var(--btn-bg);
-      color: var(--btn-fg);
-      border-color: var(--btn-bg);
+      background: var(--pb-obsidian);
+      color: #F4F5F7;
+      border-color: var(--pb-obsidian);
     }
 
-    /* Sticky Scroll Runway (380vh gives silky editorial pacing) */
-    .runway {
-      position: relative;
-      height: 360vh;
-    }
+    .runway { position: relative; height: 360vh; }
     .sticky-frame {
       position: sticky;
       top: 56px;
@@ -165,27 +87,19 @@
       }
     }
 
-    /* Cinema Studio Viewport */
     .cinema-box {
       position: relative;
       width: 100%;
       height: 100%;
-      max-height: 640px;
-      border-radius: 26px;
+      max-height: 620px;
+      border-radius: var(--pb-radius-lg);
       overflow: hidden;
-      background: #141210;
-      border: 1px solid var(--line);
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.14);
+      background: #0D0E10;
+      border: 1px solid var(--pb-hairline);
     }
-    @media (max-width: 640px) {
-      .cinema-box { border-radius: 20px; max-height: 46vh; }
-    }
+    @media (max-width: 640px) { .cinema-box { max-height: 46vh; } }
 
-    .frame-stack {
-      position: absolute;
-      inset: 0;
-      will-change: transform;
-    }
+    .frame-stack { position: absolute; inset: 0; will-change: transform; }
     .r-frame {
       position: absolute;
       inset: 0;
@@ -199,37 +113,33 @@
     }
     .r-frame:first-child { opacity: 1; }
 
-    /* Choreographed Real Nature's Root Pouches */
     .pouch-actor {
       position: absolute;
       top: 8%;
       right: 10%;
-      width: clamp(92px, 16vw, 154px);
+      width: clamp(92px, 16vw, 152px);
       height: auto;
       object-fit: contain;
       z-index: 12;
       opacity: 0;
       pointer-events: none;
-      filter: drop-shadow(0 20px 26px rgba(0, 0, 0, 0.42));
+      filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.44));
       will-change: transform, opacity;
     }
 
-    /* Optical-Masked 3D Brushed Brass Spoon */
     .spoon-actor {
       position: absolute;
       left: 50%;
       top: 44%;
-      width: clamp(60px, 10vw, 104px);
-      margin-left: calc(clamp(60px, 10vw, 104px) / -2);
+      width: clamp(60px, 10vw, 100px);
+      margin-left: calc(clamp(60px, 10vw, 100px) / -2);
       z-index: 14;
       opacity: 0;
       pointer-events: none;
       mix-blend-mode: screen;
-      filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.35));
       will-change: transform, opacity;
     }
 
-    /* Ultra-thin Bottom Hairline Progress (Zero side dots) */
     .cinema-progress {
       position: absolute;
       left: 0;
@@ -239,128 +149,79 @@
       background: rgba(255, 255, 255, 0.14);
       z-index: 20;
     }
-    .cinema-bar {
-      height: 100%;
-      width: 0%;
-      background: var(--brass);
-    }
+    .cinema-bar { height: 100%; width: 0%; background: var(--shop-accent); }
 
     .scroll-cue {
       position: absolute;
       left: 18px;
       bottom: 16px;
       z-index: 20;
-      font-size: 10.5px;
+      font-size: 10px;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.86);
-      background: rgba(14, 18, 16, 0.56);
-      backdrop-filter: blur(10px);
+      color: rgba(244, 245, 247, 0.88);
+      background: rgba(13, 14, 16, 0.72);
       padding: 6px 12px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.14);
     }
 
-    /* Editorial Chapter Plinth */
-    .story-panel {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
+    .story-panel { display: flex; flex-direction: column; gap: 16px; }
     .chapter-meta {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-bottom: 1px solid var(--line);
+      border-bottom: 1px solid var(--pb-hairline);
       padding-bottom: 10px;
     }
     .ch-eyebrow {
       font-size: 10.5px;
       font-weight: 600;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--brass);
+      color: var(--shop-accent);
     }
-    .ch-num {
-      font-size: 11.5px;
-      font-variant-numeric: tabular-nums;
-      letter-spacing: 0.1em;
-      color: var(--ink-soft);
-    }
+    .ch-num { font-size: 11.5px; letter-spacing: 0.1em; color: var(--pb-ink-soft); }
     .ch-title {
-      font-family: var(--font-serif);
-      font-size: clamp(26px, 3.2vw, 42px);
-      font-weight: 400;
-      line-height: 1.08;
-      letter-spacing: -0.015em;
+      font-size: clamp(24px, 3vw, 36px);
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      margin: 0;
     }
-    .ch-body {
-      font-size: 14px;
-      line-height: 1.6;
-      color: var(--ink-muted);
-      max-width: 44ch;
-    }
+    .ch-body { font-size: 14px; line-height: 1.6; color: var(--pb-ink-muted); max-width: 44ch; margin: 0; }
 
     .active-ingredient {
       display: flex;
       align-items: center;
       gap: 14px;
       padding: 12px 14px;
-      border-radius: 16px;
-      background: var(--bg-raised);
-      border: 1px solid var(--line);
+      border-radius: var(--pb-radius-md);
+      background: var(--pb-surface);
+      border: 1px solid var(--pb-hairline);
     }
     .active-ingredient img {
-      width: 50px;
-      height: 50px;
+      width: 52px;
+      height: 52px;
       object-fit: contain;
-      background: var(--surface);
-      border-radius: 10px;
+      background: var(--pb-surface-alt);
+      border-radius: 8px;
       padding: 4px;
     }
-    .ing-name {
-      font-family: var(--font-serif);
-      font-size: 16.5px;
-      line-height: 1.2;
-    }
-    .ing-sub {
-      font-size: 11.5px;
-      color: var(--ink-soft);
-      margin-top: 2px;
-    }
+    .ing-name { font-size: 15px; font-weight: 600; line-height: 1.25; }
+    .ing-sub { font-size: 11.5px; color: var(--pb-ink-soft); margin-top: 2px; }
 
-    .ritual-cta {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-top: 2px;
-    }
-    .btn-primary {
-      flex: 1;
-      border: 0;
-      background: var(--btn-bg);
-      color: var(--btn-fg);
-      font-family: var(--font-sans);
-      font-size: 13px;
-      font-weight: 500;
-      padding: 14px 20px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-    .cost-badge {
-      font-size: 11.5px;
-      color: var(--ink-muted);
-      white-space: nowrap;
-    }
+    .ritual-cta { display: flex; align-items: center; gap: 12px; margin-top: 2px; }
+    .cost-badge { font-size: 12px; font-weight: 500; color: var(--pb-ink-muted); white-space: nowrap; }
 
     .toast {
       position: fixed;
       left: 50%;
       bottom: 22px;
       transform: translate(-50%, 16px);
-      background: var(--btn-bg);
-      color: var(--btn-fg);
-      font-size: 12.5px;
+      background: var(--pb-obsidian);
+      color: #F4F5F7;
+      font-size: 12px;
       padding: 10px 18px;
       border-radius: 999px;
       opacity: 0;
@@ -374,29 +235,29 @@
       max-width: 1380px;
       margin: 0 auto;
       padding: 20px clamp(14px, 4vw, 48px) 36px;
-      border-top: 1px solid var(--line);
+      border-top: 1px solid var(--pb-hairline);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       gap: 12px;
       font-size: 12px;
-      color: var(--ink-soft);
+      color: var(--pb-ink-soft);
     }
-    .foot-bar a { color: var(--ink-muted); text-decoration: none; margin-left: 16px; }
-    .foot-bar a:hover { color: var(--ink); }
+    .foot-bar a { color: var(--pb-ink-muted); text-decoration: none; margin-left: 16px; }
+    .foot-bar a:hover { color: var(--pb-ink); }
   </style>
 </head>
-<body data-theme="alabaster">
+<body data-surface="titanium">
   <header class="topbar">
     <a class="brand" href="index.html">
-      <span class="brand-name">Nature’s Root</span>
-      <span class="brand-sub">Flagship 03 · Cinema Scroll Stage</span>
+      <span class="brand-name" id="brandName">Storefront</span>
+      <span class="brand-sub" id="brandSub">Flagship 03 · Cinema Scroll Stage</span>
     </a>
     <div class="controls">
-      <div class="theme-dots" role="group" aria-label="Surface theme">
-        <button class="t-dot" data-set-theme="alabaster" aria-pressed="true" aria-label="Alabaster light" style="background:#F5F3EE"></button>
-        <button class="t-dot" data-set-theme="sage" aria-pressed="false" aria-label="Sage stone" style="background:#CFD9D0"></button>
-        <button class="t-dot" data-set-theme="obsidian" aria-pressed="false" aria-label="Obsidian dark" style="background:#141A17"></button>
+      <div id="pbConfigSwitcher"></div>
+      <div class="theme-dots" role="group" aria-label="Surface finish">
+        <button class="t-dot" type="button" data-set-surface="titanium" aria-pressed="true" aria-label="Titanium light" style="background:#F4F5F7"></button>
+        <button class="t-dot" type="button" data-set-surface="obsidian" aria-pressed="false" aria-label="Obsidian dark" style="background:#0D0E10"></button>
       </div>
       <button class="ctrl-pill" id="autoPlayBtn" type="button" aria-pressed="false">Auto-play</button>
     </div>
@@ -404,71 +265,85 @@
 
   <section class="runway" id="runway">
     <div class="sticky-frame">
-      <div class="cinema-box" aria-label="Scroll-choreographed ritual assembly">
-        <div class="frame-stack" id="frameStack">
-          <img class="r-frame" src="assets/ritual-f1.webp" alt="Fluted glass ready" />
-          <img class="r-frame" src="assets/ritual-f-milk.webp" alt="Warm oat milk poured" />
-          <img class="r-frame" src="assets/ritual-f2.webp" alt="Organic Cacao added" />
-          <img class="r-frame" src="assets/ritual-f-matcha.webp" alt="Ceremonial Matcha folded in" />
-          <img class="r-frame" src="assets/ritual-f3.webp" alt="Whisked into a velvet vortex" />
-          <img class="r-frame" src="assets/ritual-f-crema.webp" alt="Silky botanical crema settling" />
-          <img class="r-frame" src="assets/ritual-f4.webp" alt="Finished Morning Focus Ritual" />
-        </div>
+      <div class="cinema-box" aria-label="Scroll-choreographed assembly">
+        <div class="frame-stack" id="frameStack"></div>
+        <div id="actorMount"></div>
+        <img class="spoon-actor" id="spoonActor" src="" alt="" />
 
-        <img class="pouch-actor" id="pouchCacao" src="assets/nr/organic-cacao-powder.webp" alt="Organic Cacao Powder" />
-        <img class="pouch-actor" id="pouchMatcha" src="assets/nr/organic-matcha-green-tea-powder.webp" alt="Organic Matcha Green Tea" />
-        <img class="pouch-actor" id="pouchLion" src="assets/nr/gomush-lions-mane-mushroom-extract-powder.webp" alt="GoMush Lion's Mane" />
-        <img class="spoon-actor" id="spoonActor" src="assets/brass-spoon.webp" alt="" />
-
-        <div class="scroll-cue" id="scrollCue">Scroll gently to craft ritual · 0%</div>
+        <div class="scroll-cue" id="scrollCue">Scroll gently to explore · 0%</div>
         <div class="cinema-progress"><div class="cinema-bar" id="cinemaBar"></div></div>
       </div>
 
       <aside class="story-panel" aria-live="polite">
         <div class="chapter-meta">
-          <span class="ch-eyebrow" id="chEyebrow">Chapter I · Vessel</span>
+          <span class="ch-eyebrow" id="chEyebrow">Chapter I</span>
           <span class="ch-num" id="chNum">01 / 05</span>
         </div>
-        <h1 class="ch-title" id="chTitle">Start with warm oat milk and a clean fluted glass.</h1>
-        <p class="ch-body" id="chBody">Every frame responds smoothly to your scroll with inertial cinema damping — turning a static product page into a tactile morning ritual.</p>
+        <h1 class="ch-title" id="chTitle">Loading story...</h1>
+        <p class="ch-body" id="chBody"></p>
 
         <div class="active-ingredient">
-          <img id="ingImg" src="assets/nr/organic-cacao-powder.webp" alt="" />
+          <img id="ingImg" src="" alt="" />
           <div>
-            <div class="ing-name" id="ingName">Organic Raw Cacao Powder</div>
-            <div class="ing-sub" id="ingSub">1 tbsp · £12.99 · Rich magnesium &amp; mood lift</div>
+            <div class="ing-name" id="ingName"></div>
+            <div class="ing-sub" id="ingSub"></div>
           </div>
         </div>
 
         <div class="ritual-cta">
-          <button class="btn-primary" id="addTrioBtn" type="button">Add Ritual Trio · £49.97</button>
-          <span class="cost-badge">£0.62 / cup</span>
+          <button class="pb-btn-cta" style="flex:1" id="addTrioBtn" type="button">Add Ritual Trio</button>
+          <span class="cost-badge" id="costBadge">EXAMPLE DATA</span>
         </div>
       </aside>
     </div>
   </section>
 
   <footer class="foot-bar">
-    <span>Flagship 03 — Cinema-Smooth Scroll Stage. Reusable for food, beverage, skincare, or hardware assembly stories.</span>
+    <span>Flagship 03 · Cinema-Smooth Scroll Stage · Reusable for food, beverage, homeware, or hardware assembly · EXAMPLE DATA</span>
     <div>
-      <a href="orbit.html?v=4">Flagship 01 · 30° Orbit</a>
-      <a href="stream.html?v=4">Flagship 02 · Side-Stream</a>
-      <a href="index.html">Feedback Hub</a>
+      <a href="orbit.html">Flagship 01 · 30-Deg Orbit</a>
+      <a href="stream.html">Flagship 02 · Side-Stream</a>
+      <a href="index.html">Directory Hub</a>
     </div>
   </footer>
 
   <div class="toast" id="toast" role="status"></div>
 
+  <script src="assets/js/client-config.js"></script>
   <script>
-    (function () {
+    (async function () {
+      const PB = window.PBClientConfig;
+      const config = await PB.loadClientConfig();
+      const currency = (config.locale && config.locale.currency) || "GBP";
+      const story = config.scrollStory;
+
+      PB.renderConfigSwitcher(document.getElementById("pbConfigSwitcher"), config);
+      document.title = story.subtitle + " · " + config.brand.name + " · Play Brand";
+      document.getElementById("brandName").textContent = config.brand.name;
+      document.getElementById("brandSub").textContent = story.subtitle;
+
+      const frameStack = document.getElementById("frameStack");
+      frameStack.innerHTML = story.stageFrames.map((f) =>
+        '<img class="r-frame" src="' + PB.escapeHtml(f.src) + '" alt="' + PB.escapeHtml(f.alt) + '" />'
+      ).join("");
+
+      const actorMount = document.getElementById("actorMount");
+      actorMount.innerHTML = story.actorImages.map((a) =>
+        '<img class="pouch-actor" id="' + PB.escapeHtml(a.id) + '" src="' + PB.escapeHtml(a.src) + '" alt="' + PB.escapeHtml(a.alt) + '" />'
+      ).join("");
+
+      const spoon = document.getElementById("spoonActor");
+      spoon.src = story.spoonImg;
+
+      const addTrioBtn = document.getElementById("addTrioBtn");
+      addTrioBtn.textContent = "Add " + story.bundleTitle + " · " + PB.formatMoney(story.bundlePrice, currency);
+      document.getElementById("costBadge").textContent =
+        PB.formatMoney(story.perServingPrice, currency) + " / " + story.perServingUnit;
+
       const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const runway = document.getElementById("runway");
-      const frameStack = document.getElementById("frameStack");
       const frames = Array.from(document.querySelectorAll(".r-frame"));
-      const pouchCacao = document.getElementById("pouchCacao");
-      const pouchMatcha = document.getElementById("pouchMatcha");
-      const pouchLion = document.getElementById("pouchLion");
-      const spoon = document.getElementById("spoonActor");
+      const actors = Array.from(document.querySelectorAll(".pouch-actor"));
       const cinemaBar = document.getElementById("cinemaBar");
       const scrollCue = document.getElementById("scrollCue");
       const chEyebrow = document.getElementById("chEyebrow");
@@ -480,45 +355,9 @@
       const ingSub = document.getElementById("ingSub");
       const autoPlayBtn = document.getElementById("autoPlayBtn");
       const toastEl = document.getElementById("toast");
+      const CHAPTERS = story.chapters;
 
-      const CHAPTERS = [
-        {
-          at: 0, eyebrow: "Chapter I · Vessel", num: "01 / 05",
-          title: "Start with warm oat milk and a clean fluted glass.",
-          body: "Scroll gently to craft the Morning Focus Ritual. Every transition uses inertial cinema damping for zero jitter on phones.",
-          img: "assets/nr/organic-cacao-powder.webp", name: "Organic Raw Cacao Powder", sub: "Base · £12.99 · Peruvian heirloom beans"
-        },
-        {
-          at: 0.22, eyebrow: "Chapter II · Cacao Pour", num: "02 / 05",
-          title: "One spoon of single-origin Raw Cacao.",
-          body: "Cold-pressed Peruvian cacao folds cleanly into the warm base, releasing natural theobromine without a caffeine crash.",
-          img: "assets/nr/organic-cacao-powder.webp", name: "Organic Raw Cacao Powder", sub: "1 tbsp · £12.99 · Rich magnesium & mood lift"
-        },
-        {
-          at: 0.44, eyebrow: "Chapter III · Ceremonial Matcha", num: "03 / 05",
-          title: "Stone-ground Japanese Matcha for calm alertness.",
-          body: "Shade-grown first-harvest leaves deliver L-theanine alongside Lion’s Mane dual extract for four hours of steady focus.",
-          img: "assets/nr/organic-matcha-green-tea-powder.webp", name: "Organic Matcha Green Tea Powder", sub: "½ tsp · £18.99 · First-harvest shade grown"
-        },
-        {
-          at: 0.65, eyebrow: "Chapter IV · Velvet Vortex", num: "04 / 05",
-          title: "Stirred into a silky botanical crema.",
-          body: "Watch the brushed brass spoon swirl cacao, matcha, and Lion’s Mane into one seamless emerald-amber emulsion.",
-          img: "assets/nr/gomush-lions-mane-mushroom-extract-powder.webp", name: "GoMush Lion’s Mane Extract", sub: "½ tsp · £17.99 · Dual-extracted fruiting body"
-        },
-        {
-          at: 0.86, eyebrow: "Chapter V · Ready to Serve", num: "05 / 05",
-          title: "Café-grade ritual at £0.62 per cup.",
-          body: "Replace a £4.60 high-street latte with three organic pouches that last over 40 mornings.",
-          img: "assets/nr/organic-matcha-green-tea-powder.webp", name: "Complete Morning Focus Trio", sub: "3 full pouches · £49.97 · Free UK delivery"
-        }
-      ];
-
-      let targetP = 0;
-      let smoothP = 0;
-      let autoPlaying = false;
-      let lastChapter = -1;
-
+      let targetP = 0, smoothP = 0, autoPlaying = false, lastChapter = -1;
       function clamp01(v) { return Math.max(0, Math.min(1, v)); }
 
       function readScrollProgress() {
@@ -527,12 +366,13 @@
         return clamp01(-rect.top / total);
       }
 
-      function animatePouch(el, p, start, peak, end) {
+      function animateActor(el, p, start, peak, end) {
+        if (!el) return;
         if (p < start || p > end) { el.style.opacity = "0"; return; }
         const inT = clamp01((p - start) / (peak - start));
         const outT = clamp01((end - p) / (end - peak));
         const vis = Math.min(inT, outT);
-        const tilt = -26 * vis;
+        const tilt = -24 * vis;
         const tx = (1 - inT) * 44 - (1 - outT) * 24;
         const ty = (1 - vis) * -18;
         el.style.opacity = vis.toFixed(3);
@@ -555,12 +395,10 @@
         const zoom = 1 + p * 0.045;
         frameStack.style.transform = "scale(" + zoom.toFixed(4) + ")";
 
-        // Choreographed pouch pours
-        animatePouch(pouchCacao, p, 0.16, 0.28, 0.42);
-        animatePouch(pouchMatcha, p, 0.38, 0.50, 0.62);
-        animatePouch(pouchLion, p, 0.54, 0.63, 0.72);
+        animateActor(actors[0], p, 0.16, 0.28, 0.42);
+        animateActor(actors[1], p, 0.38, 0.50, 0.62);
+        animateActor(actors[2], p, 0.54, 0.63, 0.72);
 
-        // Brushed brass stirring spoon vortex (56% -> 84%)
         if (p >= 0.56 && p <= 0.84) {
           const sp = (p - 0.56) / 0.28;
           const fade = Math.sin(sp * Math.PI);
@@ -575,7 +413,7 @@
         }
 
         cinemaBar.style.width = (p * 100).toFixed(1) + "%";
-        scrollCue.textContent = p > 0.96 ? "Ritual complete · 100%" : "Scroll gently to craft ritual · " + Math.round(p * 100) + "%";
+        scrollCue.textContent = p > 0.96 ? "Sequence complete · 100%" : "Scroll gently to craft ritual · " + Math.round(p * 100) + "%";
 
         let chIdx = 0;
         for (let c = CHAPTERS.length - 1; c >= 0; c--) {
@@ -589,8 +427,9 @@
           chTitle.textContent = ch.title;
           chBody.textContent = ch.body;
           ingImg.src = ch.img;
-          ingName.textContent = ch.name;
-          ingSub.textContent = ch.sub;
+          ingImg.alt = ch.productName;
+          ingName.textContent = ch.productName;
+          ingSub.textContent = ch.productSub;
         }
       }
 
@@ -637,13 +476,13 @@
 
       document.querySelectorAll(".t-dot").forEach((d) => {
         d.addEventListener("click", () => {
-          document.body.dataset.theme = d.dataset.setTheme;
+          document.body.dataset.surface = d.dataset.setSurface;
           document.querySelectorAll(".t-dot").forEach((x) => x.setAttribute("aria-pressed", x === d ? "true" : "false"));
         });
       });
 
-      document.getElementById("addTrioBtn").addEventListener("click", () => {
-        toastEl.textContent = "Added Morning Focus Ritual Trio (£49.97) to bag";
+      addTrioBtn.addEventListener("click", () => {
+        toastEl.textContent = "Added " + story.bundleTitle + " (" + PB.formatMoney(story.bundlePrice, currency) + ") to bag";
         toastEl.classList.add("show");
         clearTimeout(tick._t);
         tick._t = setTimeout(() => toastEl.classList.remove("show"), 2400);
@@ -651,6 +490,7 @@
 
       render(0);
       requestAnimationFrame(tick);
+      PB.propagateConfigLinks(document);
     })();
   </script>
 </body>
