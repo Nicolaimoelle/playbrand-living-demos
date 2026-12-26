@@ -663,6 +663,143 @@
     ],
     "defaultShortlist": [1, 4, 41]
   },
+  "venueWorlds": {
+    "pageTitle": "Bulk-Venue World Picker Hub",
+    "eyebrow": "Alder & Loom Studio · Bulk-Venue World Picker Hub",
+    "headline": "Six hospitality and trade venue worlds, driven by one JSON config.",
+    "lead": "Explore neutral Alder & Loom Studio EXAMPLE DATA trade worlds mapped across loose-leaf tea, stoneware, table linen, and Zone B home care with zero hard-coded branding.",
+    "defaultSurface": "titanium",
+    "rateReferenceNote": "Indicative conversion using ECB reference rates (24 Dec 2026) · EXAMPLE DATA",
+    "currencyRates": {
+      "GBP": 1.0,
+      "EUR": 1.19,
+      "DKK": 8.88
+    },
+    "heroCutoutIds": [
+      "highland-earl-grey",
+      "pour-over-carafe",
+      "basalt-tea-canister"
+    ],
+    "worlds": [
+      {
+        "id": "WORLD-HOTEL-TEA",
+        "name": "Boutique Hotel Tea & Breakfast Service",
+        "segment": "Hospitality",
+        "summary": "Full loose-leaf tea and wheel-thrown stoneware service configured for daily hotel breakfast rooms and afternoon lounge trays.",
+        "categories": ["Loose-Leaf Tea", "Stoneware"],
+        "includeExternalZoneB": false,
+        "recommendedPlate": "IMG-PLATE-08",
+        "cadence": "Weekly standing replenishment (EXAMPLE DATA)",
+        "targetPackMultiplier": 2.4,
+        "indicativeMarginPct": 68.0,
+        "status": "ready",
+        "previewHref": "storefront.html",
+        "complianceFlags": [
+          "All case prices and margins are EXAMPLE DATA.",
+          "Commercial terms: PROPOSED, requires UK solicitor review."
+        ]
+      },
+      {
+        "id": "WORLD-SPA-LINEN",
+        "name": "Nordic Bathhouse & Guest Suite Care",
+        "segment": "Wellness & Spa",
+        "summary": "Table linen and tea service paired with a separate Zone B external-use bathroom amenity range for guest suites.",
+        "categories": ["Table Linen", "Loose-Leaf Tea"],
+        "includeExternalZoneB": true,
+        "recommendedPlate": "IMG-PLATE-09",
+        "cadence": "Fortnightly suite restock (EXAMPLE DATA)",
+        "targetPackMultiplier": 2.4,
+        "indicativeMarginPct": 71.0,
+        "status": "advisor-review",
+        "previewHref": "storefront.html",
+        "complianceFlags": [
+          "Studio Care and Home Fragrance SKUs stay in Zone B labelled EXTERNAL USE ONLY - NOT A FOOD.",
+          "Cross-border VAT and cosmetic rules flagged for qualified UK/EU advisor review."
+        ]
+      },
+      {
+        "id": "WORLD-DESIGN-STUDIO",
+        "name": "Architecture & Design Studio Pantry",
+        "segment": "Workplace",
+        "summary": "Monthly client-meeting tea tins, pour-over carafes, and matte basalt canisters for creative practices.",
+        "categories": ["Loose-Leaf Tea", "Stoneware"],
+        "includeExternalZoneB": false,
+        "recommendedPlate": "IMG-PLATE-07",
+        "cadence": "Monthly studio standing order (EXAMPLE DATA)",
+        "targetPackMultiplier": 1.65,
+        "indicativeMarginPct": 65.5,
+        "status": "ready",
+        "previewHref": "orbit.html",
+        "complianceFlags": [
+          "All studio pantry figures are EXAMPLE DATA.",
+          "Commercial terms: PROPOSED, requires UK solicitor review."
+        ]
+      },
+      {
+        "id": "WORLD-DINING-ROOM",
+        "name": "Independent Restaurant & Table Linen Programme",
+        "segment": "Hospitality",
+        "summary": "Washed flax runners, napkin sets, stoneware bowls, and after-dinner infusions configured for independent dining rooms.",
+        "categories": ["Table Linen", "Stoneware", "Loose-Leaf Tea"],
+        "includeExternalZoneB": false,
+        "recommendedPlate": "IMG-PLATE-10",
+        "cadence": "Seasonal dining refresh (EXAMPLE DATA)",
+        "targetPackMultiplier": 2.4,
+        "indicativeMarginPct": 67.0,
+        "status": "queued",
+        "previewHref": "stream.html",
+        "complianceFlags": [
+          "All trade pack totals are EXAMPLE DATA.",
+          "Commercial terms: PROPOSED, requires UK solicitor review."
+        ]
+      },
+      {
+        "id": "WORLD-CONCEPT-SHOP",
+        "name": "Concept Homeware & Apothecary Boutique",
+        "segment": "Retail",
+        "summary": "Curated tableware alongside a separate Zone B fragrance and hand-care shelf display.",
+        "categories": ["Stoneware", "Table Linen"],
+        "includeExternalZoneB": true,
+        "recommendedPlate": "IMG-PLATE-11",
+        "cadence": "Monthly wholesale top-up (EXAMPLE DATA)",
+        "targetPackMultiplier": 2.4,
+        "indicativeMarginPct": 70.0,
+        "status": "ready",
+        "previewHref": "storefront.html",
+        "complianceFlags": [
+          "External-use candles, diffusers, and hand care labelled EXTERNAL USE ONLY - NOT A FOOD.",
+          "All wholesale margins are EXAMPLE DATA."
+        ]
+      },
+      {
+        "id": "WORLD-COFFEE-HOUSE",
+        "name": "Specialty Tea & Espresso Bar",
+        "segment": "Beverage Bars",
+        "summary": "High-rotation loose-leaf teas and wheel-thrown espresso cups mapped to per-cup hospitality economics.",
+        "categories": ["Loose-Leaf Tea", "Stoneware"],
+        "includeExternalZoneB": false,
+        "recommendedPlate": "IMG-PLATE-06",
+        "cadence": "Weekly bar replenishment (EXAMPLE DATA)",
+        "targetPackMultiplier": 2.4,
+        "indicativeMarginPct": 72.0,
+        "status": "queued",
+        "previewHref": "alchemist.html",
+        "complianceFlags": [
+          "All per-cup hospitality estimates are EXAMPLE DATA.",
+          "Commercial terms: PROPOSED, requires UK solicitor review."
+        ]
+      }
+    ]
+  },
+  "studioPlates": [
+    { "id": "IMG-PLATE-06", "label": "Obsidian Frosted Glass Plinth", "surface": "obsidian", "aspectRatio": "1:1", "honestScore": 9.0, "recommendedUse": "Square hero plinth and single-SKU stage" },
+    { "id": "IMG-PLATE-07", "label": "Obsidian & Honed Basalt Counter", "surface": "obsidian", "aspectRatio": "16:9", "honestScore": 9.2, "recommendedUse": "Desktop 16:9 dark storefront hero" },
+    { "id": "IMG-PLATE-08", "label": "Limestone & Brushed Titanium", "surface": "titanium", "aspectRatio": "16:9", "honestScore": 9.3, "recommendedUse": "Hospitality and tea-room 16:9 hero" },
+    { "id": "IMG-PLATE-09", "label": "Dark Slate & Satin Bronze Plinth", "surface": "obsidian", "aspectRatio": "1:1", "honestScore": 9.1, "recommendedUse": "Zone B external-use studio care stage (EXTERNAL USE ONLY - NOT A FOOD)" },
+    { "id": "IMG-PLATE-10", "label": "Warm Travertine Wall", "surface": "titanium", "aspectRatio": "16:9", "honestScore": 8.8, "recommendedUse": "Dining room and linen 16:9 stage" },
+    { "id": "IMG-PLATE-11", "label": "Radial Brushed Titanium Turntable", "surface": "obsidian", "aspectRatio": "1:1", "honestScore": 9.5, "recommendedUse": "30-degree circular product wheel stage" },
+    { "id": "IMG-PLATE-12", "label": "Obsidian & Frosted Glass Vertical", "surface": "obsidian", "aspectRatio": "9:16", "honestScore": 9.3, "recommendedUse": "390x844 mobile vertical showcase" }
+  ],
   "commercialOffer": {
     "enabled": true,
     "eyebrow": "Play Brand · Commercial Deployment · EXAMPLE DATA",
