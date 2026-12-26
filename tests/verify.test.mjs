@@ -21,14 +21,17 @@ const REFACTORED_HTML = [
   "gb.html",
   "alchemist.html",
   "studio-3d-stage.html",
-  "100-ideas.html"
+  "100-ideas.html",
+  "sims-world.html"
 ];
 
 const SHARED_CODE_FILES = [
   ...REFACTORED_HTML,
   "assets/js/client-config.js",
   "assets/js/regional-drop.js",
+  "assets/js/sims-world.js",
   "assets/css/pb-industrial.css",
+  "assets/css/sims-world.css",
   "assets/data/100-ideas-templates.json"
 ];
 
@@ -166,3 +169,37 @@ test("(e) Strict UK compliance, zero emoji, zero nut-free, zero exploded, zero p
     assert.equal(txt.match(medicalClaimsRe), null, `Medical/health claim found in ${rel}: ${JSON.stringify(txt.match(medicalClaimsRe))}`);
   }
 });
+
+test("(f) SIMS-01..06 venues cover full catalogue with separated Zone B external-use compliance", () => {
+  for (const rel of CONFIG_FILES) {
+    const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, rel), "utf8"));
+    assert.ok(cfg.simsWorld, `${rel} missing simsWorld section`);
+    assert.equal(cfg.simsWorld.venues.length, 6, `${rel} must define 6 venues (SIMS-01..06)`);
+
+    const catalog = JSON.parse(fs.readFileSync(path.join(ROOT, cfg.catalog.sourceUrl), "utf8"));
+    const catalogCategories = new Set(catalog.map((p) => p.category));
+
+    for (const venue of cfg.simsWorld.venues) {
+      const covered = new Set();
+      for (const st of venue.stations) {
+        for (const c of st.categories) covered.add(c);
+      }
+      for (const cat of catalogCategories) {
+        assert.ok(
+          covered.has(cat),
+          `${rel} ${venue.id} missing category "${cat}" in station mapping (full catalogue required)`
+        );
+      }
+      if (venue.pendingExternalSkus) {
+        const hasZoneB = venue.stations.some((s) => s.zone === "B");
+        assert.equal(hasZoneB, true, `${rel} ${venue.id} with pendingExternalSkus must have a Zone B station`);
+        for (const sku of venue.pendingExternalSkus) {
+          assert.equal(sku.complianceLabel, "EXTERNAL USE ONLY - NOT A FOOD");
+          assert.equal(sku.cutoutPending, true);
+          assert.equal(sku.externalUseOnly, true);
+        }
+      }
+    }
+  }
+});
+
