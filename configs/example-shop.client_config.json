@@ -663,6 +663,380 @@
     ],
     "defaultShortlist": [1, 4, 41]
   },
+  "simsWorld": {
+    "eyebrow": "SIMS-01 TO SIMS-06 · ISOMETRIC 3D BULK-VENUE WORLDS · EXAMPLE DATA",
+    "title": "Isometric 3D Trade Venue Worlds",
+    "subtitle": "Neutral EXAMPLE DATA proof: all 24 studio tea, stoneware, linen, and external-use care SKUs mapped into six architectural venues with zero hard-coded client logic.",
+    "defaultSurface": "obsidian",
+    "vatRatePct": 20,
+    "packTiers": [
+      {
+        "id": "trade-pack",
+        "label": "Trade Starter Pack (6 Units)",
+        "weightLabel": "6-Unit Pack",
+        "caseMultiplier": 5.1,
+        "tradeDiscountPct": 15,
+        "venueMarkupPct": 62,
+        "servingsPerCase": 120
+      },
+      {
+        "id": "bulk-case",
+        "label": "Hospitality Case (18 Units)",
+        "weightLabel": "18-Unit Case",
+        "caseMultiplier": 13.8,
+        "tradeDiscountPct": 24,
+        "venueMarkupPct": 70,
+        "servingsPerCase": 360
+      },
+      {
+        "id": "contract-crate",
+        "label": "Contract Studio Crate (36 Units)",
+        "weightLabel": "36-Unit Crate",
+        "caseMultiplier": 24.5,
+        "tradeDiscountPct": 32,
+        "venueMarkupPct": 76,
+        "servingsPerCase": 720
+      }
+    ],
+    "venues": [
+      {
+        "id": "SIMS-01",
+        "code": "SIMS-01",
+        "shortLabel": "Tea Room & Lounge",
+        "title": "Boutique Tea Room & Espresso Lounge",
+        "kicker": "SIMS-01 · Loose-Leaf Tea Bar, Stoneware Service & Table Linen · EXAMPLE DATA",
+        "summary": "Architectural 2:1 isometric tea lounge staging loose-leaf caddies, fluted stoneware vessels, washed table linen, and separated washroom care products.",
+        "avgMonthlyCovers": 2200,
+        "defaultCadence": "fortnightly",
+        "defaultPackTierId": "bulk-case",
+        "hasZoneB": true,
+        "allergenNotice": "UK 14-allergen disclosure: tea service items are stored separately from washroom and fragrance SKUs.",
+        "euAdvisorNote": "EU hospitality export VAT, customs DDP/DAP, and product safety files require qualified advisor review.",
+        "stations": [
+          {
+            "id": "tea-bar-station",
+            "code": "01",
+            "label": "Loose-Leaf Tea Bar",
+            "subtitle": "Whole-leaf tins, oolong & herbal infusions",
+            "zone": "A",
+            "accent": "#2E8B6B",
+            "categories": ["Loose-Leaf Tea"],
+            "x": 28,
+            "y": 63,
+            "counterType": "hero-bar"
+          },
+          {
+            "id": "stoneware-shelf",
+            "code": "02",
+            "label": "Stoneware Service Wall",
+            "subtitle": "Fluted espresso cups, pour-over & canisters",
+            "zone": "A",
+            "accent": "#B88652",
+            "categories": ["Stoneware"],
+            "x": 44,
+            "y": 33,
+            "counterType": "back-shelf"
+          },
+          {
+            "id": "linen-table-island",
+            "code": "03",
+            "label": "Table Linen Island",
+            "subtitle": "Washed flax runners, napkins & coasters",
+            "zone": "A",
+            "accent": "#4D7BA8",
+            "categories": ["Table Linen"],
+            "x": 55,
+            "y": 54,
+            "counterType": "prep-island"
+          },
+          {
+            "id": "washroom-care-bay",
+            "code": "ZB",
+            "label": "Zone B · Fragrance & Care Bay",
+            "subtitle": "EXTERNAL USE ONLY - NOT A FOOD · Separated bay",
+            "zone": "B",
+            "accent": "#C9896B",
+            "categories": ["Home Fragrance", "Studio Care"],
+            "x": 74,
+            "y": 46,
+            "counterType": "zone-b-bay"
+          }
+        ]
+      },
+      {
+        "id": "SIMS-02",
+        "code": "SIMS-02",
+        "shortLabel": "Design Hotel Suite",
+        "title": "Design Hotel & Washroom Apothecary",
+        "kicker": "SIMS-02 · In-Room Tea Tray (Zone A) + Washroom Care (Zone B) · EXAMPLE DATA",
+        "summary": "Separated hospitality staging pairing bedside stoneware and loose-leaf tea in Zone A with soy candles, reed diffusers, and olive soaps in Zone B.",
+        "avgMonthlyCovers": 1600,
+        "defaultCadence": "monthly",
+        "defaultPackTierId": "bulk-case",
+        "hasZoneB": true,
+        "allergenNotice": "UK hospitality compliance: Zone A beverage items are strictly separated from Zone B external-use amenities.",
+        "euAdvisorNote": "Cosmetic safety documentation, EU VAT, and customs DDP/DAP require qualified advisor review.",
+        "stations": [
+          {
+            "id": "inroom-tea-tray",
+            "code": "01",
+            "label": "In-Room Tea & Stoneware",
+            "subtitle": "Zone A guest beverage tray & canisters",
+            "zone": "A",
+            "accent": "#2E8B6B",
+            "categories": ["Loose-Leaf Tea", "Stoneware"],
+            "x": 29,
+            "y": 60,
+            "counterType": "hero-bar"
+          },
+          {
+            "id": "suite-textiles-shelf",
+            "code": "02",
+            "label": "Suite Linen Credenza",
+            "subtitle": "Zone A dining & bedside linen",
+            "zone": "A",
+            "accent": "#4D7BA8",
+            "categories": ["Table Linen"],
+            "x": 45,
+            "y": 34,
+            "counterType": "back-shelf"
+          },
+          {
+            "id": "hotel-zone-b-bay",
+            "code": "ZB",
+            "label": "Zone B · Washroom & Scent Bay",
+            "subtitle": "EXTERNAL USE ONLY - NOT A FOOD · Separated bay",
+            "zone": "B",
+            "accent": "#C9896B",
+            "categories": ["Home Fragrance", "Studio Care"],
+            "x": 73,
+            "y": 52,
+            "counterType": "zone-b-bay"
+          }
+        ]
+      },
+      {
+        "id": "SIMS-03",
+        "code": "SIMS-03",
+        "shortLabel": "Concept Store",
+        "title": "Independent Concept & Homeware Store",
+        "kicker": "SIMS-03 · Full 24-SKU Trade Planogram · EXAMPLE DATA",
+        "summary": "Retail showroom cutaway grouping ceramic display plinths, tea caddies, folded textiles, and ambient fragrance testers.",
+        "avgMonthlyCovers": 2400,
+        "defaultCadence": "monthly",
+        "defaultPackTierId": "contract-crate",
+        "hasZoneB": true,
+        "allergenNotice": "Retail display keeps packaged tea items clear of external fragrance and studio care testers.",
+        "euAdvisorNote": "Cross-border EU trade VAT and customs terms require qualified advisor review.",
+        "stations": [
+          {
+            "id": "ceramic-plinth",
+            "code": "01",
+            "label": "Ceramic Display Plinth",
+            "subtitle": "Hand-thrown stoneware & vessels",
+            "zone": "A",
+            "accent": "#B88652",
+            "categories": ["Stoneware"],
+            "x": 30,
+            "y": 60,
+            "counterType": "hero-bar"
+          },
+          {
+            "id": "tea-counter-bay",
+            "code": "02",
+            "label": "Tea Tasting Shelf",
+            "subtitle": "Loose-leaf tins & refill pouches",
+            "zone": "A",
+            "accent": "#2E8B6B",
+            "categories": ["Loose-Leaf Tea"],
+            "x": 44,
+            "y": 34,
+            "counterType": "back-shelf"
+          },
+          {
+            "id": "textile-table",
+            "code": "03",
+            "label": "Folded Linen Table",
+            "subtitle": "Table runners & stonewashed napkins",
+            "zone": "A",
+            "accent": "#4D7BA8",
+            "categories": ["Table Linen"],
+            "x": 56,
+            "y": 55,
+            "counterType": "prep-island"
+          },
+          {
+            "id": "concept-zone-b",
+            "code": "ZB",
+            "label": "Zone B · Scent & Care Shelf",
+            "subtitle": "EXTERNAL USE ONLY - NOT A FOOD",
+            "zone": "B",
+            "accent": "#C9896B",
+            "categories": ["Home Fragrance", "Studio Care"],
+            "x": 74,
+            "y": 44,
+            "counterType": "zone-b-bay"
+          }
+        ]
+      },
+      {
+        "id": "SIMS-04",
+        "code": "SIMS-04",
+        "shortLabel": "Studio Client Lounge",
+        "title": "Architecture Studio Client Lounge",
+        "kicker": "SIMS-04 · Hospitality Hosting & Material Table · EXAMPLE DATA",
+        "summary": "Calm studio reception pairing ceramic tea service and linen table settings with washroom botanical hand care.",
+        "avgMonthlyCovers": 1200,
+        "defaultCadence": "monthly",
+        "defaultPackTierId": "trade-pack",
+        "hasZoneB": true,
+        "allergenNotice": "Hospitality service disclosure: beverage prep kept clear of external care items.",
+        "euAdvisorNote": "EU corporate supply VAT and customs terms require qualified advisor review.",
+        "stations": [
+          {
+            "id": "hosting-bar",
+            "code": "01",
+            "label": "Client Tea Hosting Bar",
+            "subtitle": "Whole-leaf infusions & stoneware cups",
+            "zone": "A",
+            "accent": "#2E8B6B",
+            "categories": ["Loose-Leaf Tea", "Stoneware"],
+            "x": 30,
+            "y": 62,
+            "counterType": "hero-bar"
+          },
+          {
+            "id": "linen-board-table",
+            "code": "02",
+            "label": "Material & Linen Table",
+            "subtitle": "Flax runners & tactile coasters",
+            "zone": "A",
+            "accent": "#4D7BA8",
+            "categories": ["Table Linen"],
+            "x": 52,
+            "y": 46,
+            "counterType": "prep-island"
+          },
+          {
+            "id": "studio-zone-b",
+            "code": "ZB",
+            "label": "Zone B · Studio Care",
+            "subtitle": "EXTERNAL USE ONLY - NOT A FOOD",
+            "zone": "B",
+            "accent": "#C9896B",
+            "categories": ["Home Fragrance", "Studio Care"],
+            "x": 74,
+            "y": 46,
+            "counterType": "zone-b-bay"
+          }
+        ]
+      },
+      {
+        "id": "SIMS-05",
+        "code": "SIMS-05",
+        "shortLabel": "Dining Showroom",
+        "title": "Dining Room & Tableware Showroom",
+        "kicker": "SIMS-05 · Tabletop Specifier Suite · EXAMPLE DATA",
+        "summary": "Showroom staging for restaurant specifiers combining stoneware, table linen, loose-leaf tea service, and room scenting.",
+        "avgMonthlyCovers": 1900,
+        "defaultCadence": "monthly",
+        "defaultPackTierId": "contract-crate",
+        "hasZoneB": true,
+        "allergenNotice": "Showroom notice: culinary tea service separated from external fragrance candles and mists.",
+        "euAdvisorNote": "EU trade export VAT and customs rules require qualified advisor review.",
+        "stations": [
+          {
+            "id": "tabletop-island",
+            "code": "01",
+            "label": "Stoneware & Linen Table",
+            "subtitle": "Contract tableware & washed flax",
+            "zone": "A",
+            "accent": "#B88652",
+            "categories": ["Stoneware", "Table Linen"],
+            "x": 32,
+            "y": 60,
+            "counterType": "hero-bar"
+          },
+          {
+            "id": "digestif-tea-wall",
+            "code": "02",
+            "label": "After-Dinner Tea Shelf",
+            "subtitle": "Whole-leaf infusions & caddies",
+            "zone": "A",
+            "accent": "#2E8B6B",
+            "categories": ["Loose-Leaf Tea"],
+            "x": 48,
+            "y": 35,
+            "counterType": "back-shelf"
+          },
+          {
+            "id": "dining-zone-b",
+            "code": "ZB",
+            "label": "Zone B · Ambient Fragrance",
+            "subtitle": "EXTERNAL USE ONLY - NOT A FOOD",
+            "zone": "B",
+            "accent": "#C9896B",
+            "categories": ["Home Fragrance", "Studio Care"],
+            "x": 74,
+            "y": 48,
+            "counterType": "zone-b-bay"
+          }
+        ]
+      },
+      {
+        "id": "SIMS-06",
+        "code": "SIMS-06",
+        "shortLabel": "Executive Suite",
+        "title": "Executive Boardroom Pantry & Care Suite",
+        "kicker": "SIMS-06 · Monthly Standing-Order Supply · EXAMPLE DATA",
+        "summary": "Automated monthly replenishment for tea canisters, espresso stoneware, table linen, and washroom care.",
+        "avgMonthlyCovers": 3000,
+        "defaultCadence": "monthly",
+        "defaultPackTierId": "bulk-case",
+        "hasZoneB": true,
+        "allergenNotice": "Workplace pantry notice: beverage canisters separated from external washroom care supplies.",
+        "euAdvisorNote": "EU corporate VAT and customs DDP/DAP terms require qualified advisor review.",
+        "stations": [
+          {
+            "id": "boardroom-tea-bar",
+            "code": "01",
+            "label": "Boardroom Tea & Cup Bar",
+            "subtitle": "Loose-leaf tins & stoneware pairs",
+            "zone": "A",
+            "accent": "#2E8B6B",
+            "categories": ["Loose-Leaf Tea", "Stoneware"],
+            "x": 30,
+            "y": 61,
+            "counterType": "hero-bar"
+          },
+          {
+            "id": "boardroom-linen-shelf",
+            "code": "02",
+            "label": "Table Linen Credenza",
+            "subtitle": "Hospitality cloth & trays",
+            "zone": "A",
+            "accent": "#4D7BA8",
+            "categories": ["Table Linen"],
+            "x": 48,
+            "y": 35,
+            "counterType": "back-shelf"
+          },
+          {
+            "id": "exec-zone-b",
+            "code": "ZB",
+            "label": "Zone B · Washroom Care",
+            "subtitle": "EXTERNAL USE ONLY - NOT A FOOD",
+            "zone": "B",
+            "accent": "#C9896B",
+            "categories": ["Home Fragrance", "Studio Care"],
+            "x": 74,
+            "y": 48,
+            "counterType": "zone-b-bay"
+          }
+        ]
+      }
+    ]
+  },
   "commercialOffer": {
     "enabled": true,
     "eyebrow": "Play Brand · Commercial Deployment · EXAMPLE DATA",

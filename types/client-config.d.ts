@@ -271,5 +271,70 @@ export interface ClientConfig {
     products: SimpleProductItem[];
     defaultShortlist: number[];
   };
+  simsWorld?: SimsWorldConfig;
   commercialOffer: CommercialOfferConfig;
 }
+
+export interface SimsWorldPackTier {
+  id: string;
+  label: string;
+  weightLabel: string;
+  caseMultiplier: number;
+  tradeDiscountPct: number;
+  venueMarkupPct: number;
+  servingsPerCase: number;
+}
+
+export interface SimsWorldStation {
+  id: string;
+  code: string;
+  label: string;
+  subtitle: string;
+  zone: "A" | "B";
+  accent: string;
+  categories: string[];
+  x: number;
+  y: number;
+  counterType: "hero-bar" | "back-shelf" | "prep-island" | "impulse-wall" | "zone-b-bay";
+}
+
+export interface SimsWorldPendingExternalSku {
+  id: string;
+  name: string;
+  category: string;
+  price: number;
+  packLabel: string;
+  note: string;
+  externalUseOnly: true;
+  cutoutPending: true;
+  complianceLabel: "EXTERNAL USE ONLY - NOT A FOOD";
+  stockStatus: "in-stock" | "out-of-stock";
+}
+
+export interface SimsWorldVenue {
+  id: string;
+  code: string;
+  shortLabel: string;
+  title: string;
+  kicker: string;
+  summary: string;
+  avgMonthlyCovers: number;
+  defaultCadence: "weekly" | "fortnightly" | "monthly";
+  defaultPackTierId: string;
+  hasZoneB: boolean;
+  allergenNotice: string;
+  euAdvisorNote: string;
+  stations: SimsWorldStation[];
+  pendingExternalSkus?: SimsWorldPendingExternalSku[];
+}
+
+export interface SimsWorldConfig {
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  defaultSurface: SurfaceMode;
+  vatRatePct: number;
+  packTiers: SimsWorldPackTier[];
+  venues: SimsWorldVenue[];
+}
+
