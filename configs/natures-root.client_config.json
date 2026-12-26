@@ -676,6 +676,218 @@
     ],
     "defaultShortlist": [1, 4, 41]
   },
+  "venueWorlds": {
+    "pageTitle": "Bulk-Venue World Picker Hub",
+    "eyebrow": "Nature's Root · Bulk-Venue World Picker Hub",
+    "headline": "Ten full-catalogue bulk-venue worlds, driven by one JSON config.",
+    "lead": "Inspect every UK and European bulk-buyer venue world mapped dynamically to the full Nature's Root catalogue with zero product caps, studio plate pairings, Zone B external-use separation, and illustrative pack economics.",
+    "defaultSurface": "obsidian",
+    "rateReferenceNote": "Indicative conversion using ECB reference rates (24 Dec 2026) · EXAMPLE DATA",
+    "currencyRates": {
+      "GBP": 1.0,
+      "EUR": 1.19,
+      "DKK": 8.88
+    },
+    "heroCutoutIds": [
+      "organic-cacao-powder",
+      "organic-matcha-green-tea-powder",
+      "organic-lions-mane-mushroom-powder"
+    ],
+    "worlds": [
+      {
+        "id": "WORLD-HOTEL-FULLCAT",
+        "name": "Five-Star Hotel Breakfast Superfood Bar",
+        "segment": "Hospitality",
+        "summary": "Full-catalogue topping bar mapping for luxury hotel breakfast service, standing weekly replenishment, and portion-controlled bulk pouches.",
+        "categories": ["Superfoods", "Proteins & Pantry", "Matcha & Cacao"],
+        "includeExternalZoneB": false,
+        "recommendedPlate": "IMG-PLATE-08",
+        "cadence": "Weekly standing order (EXAMPLE DATA)",
+        "targetPackMultiplier": 3.4,
+        "indicativeMarginPct": 72.5,
+        "status": "ready",
+        "previewHref": "storefront.html",
+        "complianceFlags": [
+          "All case prices and margins are EXAMPLE DATA.",
+          "Packed in a facility handling allergens; never claim products are allergen-free.",
+          "Commercial terms: PROPOSED, requires UK solicitor review."
+        ]
+      },
+      {
+        "id": "WORLD-SPA-FULLCAT",
+        "name": "Boutique Spa & Wellness Retreat",
+        "segment": "Wellness & Spa",
+        "summary": "Tea lounge botanicals paired with a strictly isolated Zone B external-use spa range for rose petal, aloe vera, salts, and mineral clays.",
+        "categories": ["Adaptogens", "Matcha & Cacao", "Superfoods"],
+        "includeExternalZoneB": true,
+        "recommendedPlate": "IMG-PLATE-09",
+        "cadence": "Fortnightly retreat replenishment (EXAMPLE DATA)",
+        "targetPackMultiplier": 2.8,
+        "indicativeMarginPct": 74.0,
+        "status": "advisor-review",
+        "previewHref": "storefront.html",
+        "complianceFlags": [
+          "External-use salts, clays, rose, and aloe SKUs must stay in Zone B labelled EXTERNAL USE ONLY - NOT A FOOD.",
+          "EU cosmetic notification and Responsible Person duties flagged for qualified UK/EU advisor review.",
+          "Zero medical claims; all modelled figures are EXAMPLE DATA."
+        ]
+      },
+      {
+        "id": "WORLD-PANTRY-FULLCAT",
+        "name": "Corporate Office Pantry",
+        "segment": "Workplace & Education",
+        "summary": "Headcount-scaled monthly culinary pantry boxes covering matcha, cacao, seeds, and protein staples with predictable auto-ship cadence.",
+        "categories": ["Matcha & Cacao", "Proteins & Pantry", "Superfoods"],
+        "includeExternalZoneB": false,
+        "recommendedPlate": "IMG-PLATE-10",
+        "cadence": "Monthly 250-person auto-ship box (EXAMPLE DATA)",
+        "targetPackMultiplier": 3.4,
+        "indicativeMarginPct": 68.5,
+        "status": "queued",
+        "previewHref": "storefront.html",
+        "complianceFlags": [
+          "Cost-per-employee and monthly box totals are EXAMPLE DATA.",
+          "Commercial terms: PROPOSED, requires UK solicitor review."
+        ]
+      },
+      {
+        "id": "WORLD-SPORTS-FULLCAT",
+        "name": "Sports & Athletics Academy",
+        "segment": "Wellness & Spa",
+        "summary": "Full-catalogue culinary proteins, seeds, and superfood powders sized for team kitchens and recovery shake bars with neutral factual copy.",
+        "categories": ["Proteins & Pantry", "Superfoods", "Mushrooms"],
+        "includeExternalZoneB": false,
+        "recommendedPlate": "IMG-PLATE-07",
+        "cadence": "Bi-weekly team-size case schedule (EXAMPLE DATA)",
+        "targetPackMultiplier": 3.4,
+        "indicativeMarginPct": 69.0,
+        "status": "queued",
+        "previewHref": "storefront.html",
+        "complianceFlags": [
+          "Neutral culinary nutrition descriptions only; zero medical or performance claims.",
+          "All team-case figures are EXAMPLE DATA."
+        ]
+      },
+      {
+        "id": "WORLD-REFILL-FULLCAT",
+        "name": "Refill & Zero-Waste Store",
+        "segment": "Retail & Bakery",
+        "summary": "Gravity-dispenser planogram mapping across bulk seeds, flours, nibs, and botanicals with honest stock-out swaps.",
+        "categories": ["Proteins & Pantry", "Superfoods", "Matcha & Cacao", "Adaptogens"],
+        "includeExternalZoneB": false,
+        "recommendedPlate": "IMG-PLATE-10",
+        "cadence": "Pallet-tier refill replenishment (EXAMPLE DATA)",
+        "targetPackMultiplier": 3.4,
+        "indicativeMarginPct": 66.5,
+        "status": "queued",
+        "previewHref": "orbit.html",
+        "complianceFlags": [
+          "EU organic Certificate of Inspection and DDP/DAP rules flagged for qualified customs and VAT advisor review.",
+          "All dispenser margin figures are EXAMPLE DATA."
+        ]
+      },
+      {
+        "id": "WORLD-BAKERY-FULLCAT",
+        "name": "Organic Bakery & Patisserie",
+        "segment": "Retail & Bakery",
+        "summary": "Bulk cacao, matcha, flours, seeds, and freeze-dried berry powders structured for per-batch recipe costing and pallet-tier orders.",
+        "categories": ["Matcha & Cacao", "Proteins & Pantry", "Superfoods"],
+        "includeExternalZoneB": false,
+        "recommendedPlate": "IMG-PLATE-08",
+        "cadence": "Weekly bakery batch delivery (EXAMPLE DATA)",
+        "targetPackMultiplier": 3.4,
+        "indicativeMarginPct": 71.0,
+        "status": "ready",
+        "previewHref": "storefront.html",
+        "complianceFlags": [
+          "Honest allergen handling disclosures only; never claim allergen-absence.",
+          "All per-batch GBP/EUR/DKK margin numbers are EXAMPLE DATA."
+        ]
+      },
+      {
+        "id": "WORLD-UNI-DINING-FULLCAT",
+        "name": "University & School Dining",
+        "segment": "Workplace & Education",
+        "summary": "Full-catalogue catering staples structured by cost per 100 portions and term-time procurement calendars.",
+        "categories": ["Proteins & Pantry", "Superfoods"],
+        "includeExternalZoneB": false,
+        "recommendedPlate": "IMG-PLATE-08",
+        "cadence": "Term-time catering schedule (EXAMPLE DATA)",
+        "targetPackMultiplier": 3.4,
+        "indicativeMarginPct": 64.0,
+        "status": "advisor-review",
+        "previewHref": "storefront.html",
+        "complianceFlags": [
+          "UK School Food Standards and allergen procurement compliance flagged for qualified advisor review.",
+          "Zero medical claims; all portion costs are EXAMPLE DATA."
+        ]
+      },
+      {
+        "id": "WORLD-NORDIC-RETREAT",
+        "name": "Nordic Wellness Retreat",
+        "segment": "Wellness & Spa",
+        "summary": "Retreat kitchen and tea-bar catalogue with DKK, EUR, and GBP display switching and separate Zone B external-use spa botanicals.",
+        "categories": ["Adaptogens", "Matcha & Cacao", "Mushrooms", "Superfoods"],
+        "includeExternalZoneB": true,
+        "recommendedPlate": "IMG-PLATE-11",
+        "cadence": "Seasonal Nordic retreat standing order (EXAMPLE DATA)",
+        "targetPackMultiplier": 2.8,
+        "indicativeMarginPct": 73.5,
+        "status": "advisor-review",
+        "previewHref": "orbit.html",
+        "complianceFlags": [
+          "Denmark 25% food VAT, Sweden 6% food VAT, and Norway separate customs regime flagged for qualified UK/EU advisor review.",
+          "External-use spa SKUs separated in Zone B labelled EXTERNAL USE ONLY - NOT A FOOD.",
+          "DKK/EUR display conversions use ECB 24 Dec 2026 reference rates (EXAMPLE DATA)."
+        ]
+      },
+      {
+        "id": "WORLD-COFFEE-ROASTER",
+        "name": "Specialty Coffee Roaster & Matcha Bar",
+        "segment": "Beverage Bars",
+        "summary": "GoMush mushroom coffee pods, dual-extracted powders, ceremonial matcha, and raw cacao mapped to per-cup margin proofs.",
+        "categories": ["Mushrooms", "Matcha & Cacao", "Adaptogens"],
+        "includeExternalZoneB": false,
+        "recommendedPlate": "IMG-PLATE-07",
+        "cadence": "Weekly cafe bar restock (EXAMPLE DATA)",
+        "targetPackMultiplier": 2.4,
+        "indicativeMarginPct": 76.0,
+        "status": "ready",
+        "previewHref": "alchemist.html",
+        "complianceFlags": [
+          "Cup-cost versus selling-price comparisons are EXAMPLE DATA.",
+          "EU Novel Food and botanical status flagged for qualified UK/EU advisor review."
+        ]
+      },
+      {
+        "id": "WORLD-SMOOTHIE-FULLCAT",
+        "name": "Smoothie & Acai Bar Speed-Rail",
+        "segment": "Beverage Bars",
+        "summary": "High-rotation berry, green, cacao, and protein powders organised for one-click full-rail standing reorders.",
+        "categories": ["Superfoods", "Proteins & Pantry", "Matcha & Cacao"],
+        "includeExternalZoneB": false,
+        "recommendedPlate": "IMG-PLATE-06",
+        "cadence": "Weekly speed-rail auto-reorder (EXAMPLE DATA)",
+        "targetPackMultiplier": 2.8,
+        "indicativeMarginPct": 74.5,
+        "status": "queued",
+        "previewHref": "stream.html",
+        "complianceFlags": [
+          "Per-serving margin sweeps and reorder volumes are EXAMPLE DATA.",
+          "Commercial terms: PROPOSED, requires UK solicitor review."
+        ]
+      }
+    ]
+  },
+  "studioPlates": [
+    { "id": "IMG-PLATE-06", "label": "Obsidian Frosted Glass Plinth", "surface": "obsidian", "aspectRatio": "1:1", "honestScore": 9.0, "recommendedUse": "Square hero plinth and single-SKU turntable stage" },
+    { "id": "IMG-PLATE-07", "label": "Obsidian & Honed Basalt Counter", "surface": "obsidian", "aspectRatio": "16:9", "honestScore": 9.2, "recommendedUse": "Desktop 16:9 dark storefront hero and 16:9 reel backdrop" },
+    { "id": "IMG-PLATE-08", "label": "Limestone & Brushed Titanium", "surface": "titanium", "aspectRatio": "16:9", "honestScore": 9.3, "recommendedUse": "Hotel breakfast bar and bakery Bulk-Venue Worlds" },
+    { "id": "IMG-PLATE-09", "label": "Dark Slate & Satin Bronze Plinth", "surface": "obsidian", "aspectRatio": "1:1", "honestScore": 9.1, "recommendedUse": "Zone B external-use spa composites (EXTERNAL USE ONLY - NOT A FOOD)" },
+    { "id": "IMG-PLATE-10", "label": "Warm Travertine & Botanical Wall", "surface": "titanium", "aspectRatio": "16:9", "honestScore": 8.8, "recommendedUse": "Refill store and corporate pantry 16:9 hero" },
+    { "id": "IMG-PLATE-11", "label": "Radial Brushed Titanium Turntable", "surface": "obsidian", "aspectRatio": "1:1", "honestScore": 9.5, "recommendedUse": "Primary 30-degree circular 3D product wheel backdrop" },
+    { "id": "IMG-PLATE-12", "label": "Obsidian & Frosted Glass Vertical", "surface": "obsidian", "aspectRatio": "9:16", "honestScore": 9.3, "recommendedUse": "390x844 mobile hero and 9:16 vertical reels" }
+  ],
   "commercialOffer": {
     "enabled": true,
     "eyebrow": "Play Brand · Commercial Deployment · EXAMPLE DATA",

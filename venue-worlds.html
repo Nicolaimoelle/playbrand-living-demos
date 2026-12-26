@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Bulk-Venue World Picker Hub · Play Brand</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='6' fill='%230D0E10' stroke='%23C9A96E' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23F4F5F7'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="assets/css/pb-industrial.css" />
+  <link rel="stylesheet" href="assets/css/venue-worlds.css" />
+</head>
+<body data-surface="obsidian" data-reduced-motion="false">
+  <header class="vw-topbar">
+    <a class="vw-brand" href="index.html">
+      <span class="vw-brand-name" id="vwBrandName">Play Brand</span>
+      <span class="vw-brand-sub" id="vwBrandSub">Bulk-Venue World Picker Hub</span>
+    </a>
+    <div class="vw-controls">
+      <div id="pbConfigSwitcher"></div>
+      <div class="vw-segmented" role="group" aria-label="Display currency">
+        <button type="button" class="vw-seg-btn" data-currency-btn="GBP" aria-pressed="true">GBP</button>
+        <button type="button" class="vw-seg-btn" data-currency-btn="EUR" aria-pressed="false">EUR</button>
+        <button type="button" class="vw-seg-btn" data-currency-btn="DKK" aria-pressed="false">DKK</button>
+      </div>
+      <div class="vw-segmented" role="group" aria-label="Surface material">
+        <button type="button" class="vw-seg-btn" data-surface-btn="obsidian" aria-pressed="true">Obsidian</button>
+        <button type="button" class="vw-seg-btn" data-surface-btn="titanium" aria-pressed="false">Titanium</button>
+      </div>
+      <button type="button" class="vw-seg-btn" id="vwMotionBtn" aria-pressed="false" style="border:1px solid var(--pb-hairline-strong);">Motion: Alive</button>
+    </div>
+  </header>
+
+  <main class="vw-main">
+    <section class="vw-hero" id="vwHero" aria-label="Bulk-Venue World scroll-linked layered depth hero">
+      <div>
+        <p class="vw-eyebrow" id="vwEyebrow">Bulk-Venue World Picker Hub · EXAMPLE DATA</p>
+        <h1 class="vw-title" id="vwTitle">Every full-catalogue bulk-venue world, driven by one JSON config.</h1>
+        <p class="vw-lead" id="vwLead">
+          Select any trade, hospitality, wellness, or workplace venue world below to inspect its full mapped catalogue, studio plate pairing, Zone B external-use separation, and illustrative standing-order economics.
+        </p>
+        <div class="vw-hero-stats">
+          <div class="vw-stat">
+            <div class="vw-stat-val pb-num" id="vwStatWorlds">0</div>
+            <div class="vw-stat-label">Venue Worlds</div>
+          </div>
+          <div class="vw-stat">
+            <div class="vw-stat-val pb-num" id="vwStatSkus">0</div>
+            <div class="vw-stat-label">Catalogue SKUs</div>
+          </div>
+          <div class="vw-stat">
+            <div class="vw-stat-val pb-num" id="vwStatZoneB">0</div>
+            <div class="vw-stat-label">Zone B Worlds</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="vw-depth-stage" aria-label="Layered scroll-depth cutout preview">
+        <div class="vw-depth-hud">
+          <span id="vwDepthStatus">SCROLL-LINKED LAYERED DEPTH</span>
+          <span class="pb-num" id="vwDepthPct">SCROLL DEPTH · 0%</span>
+        </div>
+        <div class="vw-depth-planes">
+          <div class="vw-plane vw-plane--back" id="vwPlaneBack" data-depth="0.24"></div>
+          <div class="vw-plane vw-plane--mid" id="vwPlaneMid" data-depth="0.52"></div>
+          <div class="vw-plane vw-plane--front" id="vwPlaneFront" data-depth="0.86"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="vw-toolbar" aria-label="Filter venue segments">
+      <div class="vw-filters" id="vwFilters" role="group" aria-label="Venue segments"></div>
+      <span class="vw-rate-note" id="vwRateNote">Indicative conversion · EXAMPLE DATA</span>
+    </section>
+
+    <section class="vw-layout" aria-label="Venue world cards and full-catalogue inspector">
+      <div class="vw-grid" id="vwGrid"></div>
+
+      <aside class="vw-inspector" aria-label="Selected venue world inspector">
+        <div class="vw-card-top">
+          <span class="vw-world-id" id="vwInspId">WORLD</span>
+          <span class="vw-pill" id="vwInspStatus">Queued</span>
+        </div>
+        <h2 class="vw-insp-title" id="vwInspTitle">Select a venue world</h2>
+        <p class="vw-card-desc" id="vwInspSummary"></p>
+
+        <div class="vw-zoneb-box" id="vwZoneBBox" role="note"></div>
+
+        <div class="vw-insp-kpis">
+          <div class="vw-kpi">
+            <p class="vw-kpi-label">Catalogue Coverage</p>
+            <p class="vw-kpi-val pb-num" id="vwInspSkus">0 SKUs</p>
+          </div>
+          <div class="vw-kpi">
+            <p class="vw-kpi-label">Illustrative 6-SKU Case (EXAMPLE DATA)</p>
+            <p class="vw-kpi-val pb-num" id="vwInspBasket">GBP 0.00</p>
+          </div>
+          <div class="vw-kpi">
+            <p class="vw-kpi-label">Indicative Gross Margin</p>
+            <p class="vw-kpi-val pb-num" id="vwInspMargin">0.0% · EXAMPLE DATA</p>
+          </div>
+          <div class="vw-kpi">
+            <p class="vw-kpi-label">Studio Plate &amp; Cadence</p>
+            <p class="vw-kpi-val" id="vwInspPlate" style="font-size:12.5px;font-weight:500;">Studio Plate</p>
+          </div>
+        </div>
+
+        <div class="vw-sku-list-head">
+          <span>Full-Catalogue Mapped Roster</span>
+          <span class="pb-num" id="vwSkuListCount">0 mapped SKUs</span>
+        </div>
+        <div class="vw-sku-list" id="vwSkuList"></div>
+
+        <div>
+          <p class="vw-kpi-label">Compliance &amp; Advisor Review Notes</p>
+          <ul class="vw-flags" id="vwFlags"></ul>
+        </div>
+
+        <div class="vw-insp-actions">
+          <a class="pb-btn-cta" id="vwPreviewBtn" href="storefront.html">Open Interactive Storefront</a>
+          <a class="pb-btn-ghost" id="vwOrbitBtn" href="orbit.html">Launch 30-Degree Product Orbit</a>
+        </div>
+      </aside>
+    </section>
+
+    <section class="vw-legend" aria-label="Visual, status, and compliance legend">
+      <h2 class="vw-legend-head">Explicit Visual, Status &amp; Compliance Legend</h2>
+      <div class="vw-legend-grid">
+        <div class="vw-legend-item">
+          <span class="vw-swatch vw-swatch--accent"></span>
+          <span><strong>Shop Accent (<code>--shop-accent</code>):</strong> Single config-driven brand accent for active venue selection and segment markers.</span>
+        </div>
+        <div class="vw-legend-item">
+          <span class="vw-swatch vw-swatch--cta"></span>
+          <span><strong>Champagne Gold CTA (<code>#C9A96E</code>):</strong> Strictly reserved for the single primary self-serve storefront preview action.</span>
+        </div>
+        <div class="vw-legend-item">
+          <span class="vw-swatch vw-swatch--ready"></span>
+          <span><strong>Ready:</strong> Live interactive preview linked directly from this hub; passes automated config and compliance checks.</span>
+        </div>
+        <div class="vw-legend-item">
+          <span class="vw-swatch vw-swatch--queued"></span>
+          <span><strong>Queued:</strong> Full-catalogue venue world mapped in the Play Brand refill queue and ready for dedicated world page generation.</span>
+        </div>
+        <div class="vw-legend-item">
+          <span class="vw-swatch vw-swatch--zoneb"></span>
+          <span><strong>Zone B / Advisor Review:</strong> External-use SKUs isolated as <strong>EXTERNAL USE ONLY - NOT A FOOD</strong>; cross-border VAT, customs, or regulatory notes flagged for qualified UK/EU advisor review.</span>
+        </div>
+        <div class="vw-legend-item">
+          <span class="vw-swatch"></span>
+          <span><strong>Data &amp; Legal Provenance:</strong> All basket totals, margins, and exchange conversions are <strong>EXAMPLE DATA</strong>; all commercial terms are <strong>PROPOSED, requires UK solicitor review</strong>.</span>
+        </div>
+      </div>
+    </section>
+
+    <div id="pbCommercialFooter"></div>
+  </main>
+
+  <script src="assets/js/client-config.js"></script>
+  <script src="assets/js/venue-worlds.js"></script>
+</body>
+</html>
