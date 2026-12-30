@@ -1,0 +1,35 @@
+{
+ "rule_files": [
+  "quality/RULEBOOK.md",
+  "AGENTS.md",
+  "CLAUDE.md"
+ ],
+ "exempt_paths": [
+  "research/",
+  "docs/",
+  "quality/lessons/"
+ ],
+ "protected": [
+  "quality/",
+  ".github/"
+ ],
+ "small_fix": "Small fix",
+ "small_fix_max_lines": 40,
+ "sections": {
+  "What changed": 60,
+  "Goal": 40,
+  "Plan": 80,
+  "Best example": 30
+ },
+ "finish": [
+  "Everything in the plan is finished",
+  "Every main screen was opened and looked at",
+  "It works and looks right on a phone",
+  "It works and looks right on a computer",
+  "Every button and link was tried, with no errors",
+  "It is at least as good as the best example",
+  "No invented facts, reviews, numbers or claims",
+  "No paid service was used",
+  "A fresh chat that did not build it reviewed it"
+ ]
+}
