@@ -1,0 +1,40 @@
+name: Quality gate
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened, labeled, unlabeled, ready_for_review]
+permissions:
+  contents: read
+concurrency:
+  group: quality-gate-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  quality-gate:
+    name: quality-gate
+    if: ${{ !github.event.pull_request.draft }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Check rulebook and checklist
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          # The rules come from the main branch, so a pull request cannot loosen its own check.
+          mkdir -p /tmp/rules
+          if ! git cat-file -e "$BASE:quality/check_pr.py" 2>/dev/null; then
+            echo "## First install: testing the gate itself" | tee -a "$GITHUB_STEP_SUMMARY"
+            python3 quality/test_gate.py | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git archive "$BASE" | tar -x -C /tmp/rules
+          jq -r '.pull_request.body // ""' "$GITHUB_EVENT_PATH" > /tmp/body.md
+          LABELS=$(jq -r '[.pull_request.labels[].name] | join(",")' "$GITHUB_EVENT_PATH")
+          git -c core.quotepath=off diff --numstat --no-renames "$BASE...HEAD" > /tmp/files.tsv
+          set +e
+          python3 /tmp/rules/quality/check_pr.py --body /tmp/body.md --labels "$LABELS" --files /tmp/files.tsv --rules /tmp/rules --repo . | tee -a "$GITHUB_STEP_SUMMARY"
+          exit "${PIPESTATUS[0]}"
