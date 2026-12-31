@@ -17,12 +17,14 @@ const REFACTORED_HTML = [
   "gb.html",
   "alchemist.html",
   "studio-3d-stage.html",
-  "100-ideas.html"
+  "100-ideas.html",
+  "wheel-30.html"
 ];
 
 const JS_FILES = [
   "assets/js/client-config.js",
   "assets/js/regional-drop.js",
+  "assets/js/wheel-30.js",
   "scripts/typecheck.mjs",
   "scripts/build.mjs",
   "tests/verify.test.mjs"

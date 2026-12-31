@@ -16,7 +16,8 @@ const REFACTORED_HTML = [
   "gb.html",
   "alchemist.html",
   "studio-3d-stage.html",
-  "100-ideas.html"
+  "100-ideas.html",
+  "wheel-30.html"
 ];
 
 const CONFIG_FILES = [

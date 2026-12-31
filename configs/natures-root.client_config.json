@@ -676,6 +676,78 @@
     ],
     "defaultShortlist": [1, 4, 41]
   },
+  "wheel30": {
+    "pageTitle": "Layered 30-Degree Circular 3D Product Wheel",
+    "eyebrow": "Nature's Root · Layered 30-Degree Circular 3D Product Wheel",
+    "headline": "Twelve real cutouts on a 30-degree layered turntable.",
+    "lead": "Drag, click, or use the arrow keys to rotate across 12 real Nature's Root cutouts spaced at 30 degrees with continuous front-to-back layered depth sorting. Switch between Matte Anodised Obsidian and Brushed Light Titanium surfaces, or inspect Zone B external-use botanicals separately.",
+    "stageHint": "Drag horizontally, click any cutout, or press Left / Right arrows to step 30 degrees.",
+    "defaultSurface": "obsidian",
+    "stepDegrees": 30,
+    "baseMarginPct": 66.0,
+    "featuredLabel": "Featured 12",
+    "featuredIds": [
+      "organic-cacao-powder",
+      "organic-matcha-green-tea-powder",
+      "organic-lions-mane-mushroom-powder",
+      "organic-maca-powder",
+      "organic-cacao-nibs",
+      "organic-chia-seeds",
+      "organic-hibiscus-powder",
+      "organic-tulsi-powder",
+      "organic-ashwagandha-powder",
+      "organic-beetroot-powder",
+      "gomush-cinnamon-matcha-latte-mix",
+      "gomush-reishi-mushroom-extract-powder"
+    ],
+    "zoneBLabel": "Zone B · External Use Only",
+    "zoneBItems": [
+      {
+        "id": "rose-petal-powder",
+        "name": "Premium Rose Petal Powder",
+        "category": "Zone B · Botanical Skincare",
+        "price": 12.99,
+        "img": "assets/nr/rose-petal-powder.webp",
+        "note": "Finely milled botanical rose petal powder prepared strictly for external spa masks and cosmetic formulations. EXTERNAL USE ONLY - NOT A FOOD.",
+        "origin": "EXTERNAL USE ONLY - NOT A FOOD · UK Packed · EXAMPLE DATA",
+        "url": "https://naturesroot.co.uk/products/rose-petal-powder",
+        "externalUseOnly": true
+      },
+      {
+        "id": "rhassoul-clay-powder",
+        "name": "Premium Rhassoul Clay Powder",
+        "category": "Zone B · Mineral Clay",
+        "price": 11.49,
+        "img": "assets/nr/rhassoul-clay-powder.webp",
+        "note": "Moroccan mineral clay milled for external cosmetic masks and spa treatments. EXTERNAL USE ONLY - NOT A FOOD.",
+        "origin": "EXTERNAL USE ONLY - NOT A FOOD · UK Packed · EXAMPLE DATA",
+        "url": "https://naturesroot.co.uk/products/rhassoul-clay-powder",
+        "externalUseOnly": true
+      },
+      {
+        "id": "organic-aloe-vera-powder",
+        "name": "Organic Aloe Vera Leaf Powder",
+        "category": "Zone B · Botanical Skincare",
+        "price": 13.99,
+        "img": "assets/nr/organic-aloe-vera-powder.webp",
+        "note": "Botanical aloe vera leaf powder supplied strictly for external cosmetic and spa applications. EXTERNAL USE ONLY - NOT A FOOD.",
+        "origin": "EXTERNAL USE ONLY - NOT A FOOD · UK Packed · EXAMPLE DATA",
+        "url": "https://naturesroot.co.uk/products/organic-aloe-vera-powder",
+        "externalUseOnly": true
+      },
+      {
+        "id": "himalayan-pink-crystal-salts",
+        "name": "Himalayan Pink Crystal Bath Salts",
+        "category": "Zone B · Bath Minerals",
+        "price": 9.99,
+        "img": "assets/nr/himalayan-pink-crystal-salts.webp",
+        "note": "Coarse mineral bath salts presented for external spa soaking rituals. EXTERNAL USE ONLY - NOT A FOOD.",
+        "origin": "EXTERNAL USE ONLY - NOT A FOOD · UK Packed · EXAMPLE DATA",
+        "url": "https://naturesroot.co.uk/products/himalayan-pink-crystal-salts",
+        "externalUseOnly": true
+      }
+    ]
+  },
   "commercialOffer": {
     "enabled": true,
     "eyebrow": "Play Brand · Commercial Deployment · EXAMPLE DATA",
