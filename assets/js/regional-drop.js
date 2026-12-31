@@ -6,6 +6,7 @@
   "use strict";
 
   const PB = window.PBClientConfig;
+  const Motion = window.PBMotion;
   const config = await PB.loadClientConfig();
   const currency = (config.locale && config.locale.currency) || "GBP";
   const dropCfg = config.regionalDrop;
@@ -217,9 +218,18 @@
       const d = falling[i];
       if (d.catchable && Math.hypot(mx - d.curX, my - d.curY) < Math.max(26, d.curSz * 0.7)) {
         const p = PRODUCTS[d.pi];
+        const prevVal = caughtValue;
         caughtCount += 1; caughtValue += p.price;
-        document.getElementById("caughtLabel").textContent =
-          caughtCount + " items (" + PB.formatMoney(caughtValue, currency) + ")";
+        const caughtEl = document.getElementById("caughtLabel");
+        if (Motion) {
+          Motion.animateMoney(caughtEl, caughtValue, currency, {
+            from: prevVal,
+            prefix: caughtCount + " items (",
+            suffix: ")"
+          });
+        } else {
+          caughtEl.textContent = caughtCount + " items (" + PB.formatMoney(caughtValue, currency) + ")";
+        }
         showToast("Caught " + p.name + " (" + PB.formatMoney(p.price, currency) + ")");
         ripples.push({ x: d.curX, y: d.curY, r: 5, maxR: 34, a: 1, col: "201,169,110" });
         falling.splice(i, 1);
@@ -261,12 +271,16 @@
   });
 
   document.getElementById("modeSeg").onclick = (e) => {
-    const b = e.target.closest("button"); if (!b) return;
-    mode = b.dataset.mode;
-    syncModeUI();
-    const pt = mapPt(REGIONS[regionIdx].nx, REGIONS[regionIdx].ny);
-    if (mode === "val") fireCupidArrow(pt[0], pt[1]);
-    else if (mode === "ny") launchNyRocket(pt[0], pt[1]);
+    const b = e.target.closest("button"); if (!b || b.dataset.mode === mode) return;
+    const switchMode = () => {
+      mode = b.dataset.mode;
+      syncModeUI();
+      const pt = mapPt(REGIONS[regionIdx].nx, REGIONS[regionIdx].ny);
+      if (mode === "val") fireCupidArrow(pt[0], pt[1]);
+      else if (mode === "ny") launchNyRocket(pt[0], pt[1]);
+    };
+    if (Motion) Motion.transitionView(switchMode, { target: stage });
+    else switchMode();
   };
 
   let frame = 0;
@@ -474,10 +488,14 @@
 
   document.getElementById("devSeg").onclick = (e) => {
     const b = e.target.closest("button"); if (!b) return;
-    document.querySelectorAll("#devSeg button").forEach((x) => x.classList.remove("on"));
-    b.classList.add("on");
-    document.getElementById("shell").className = "shell " + (b.dataset.dev === "mobile" ? "" : b.dataset.dev);
-    setTimeout(resize, 300);
+    const switchDev = () => {
+      document.querySelectorAll("#devSeg button").forEach((x) => x.classList.remove("on"));
+      b.classList.add("on");
+      document.getElementById("shell").className = "shell " + (b.dataset.dev === "mobile" ? "" : b.dataset.dev);
+      setTimeout(resize, 300);
+    };
+    if (Motion) Motion.transitionView(switchDev, { target: document.getElementById("shell") });
+    else switchDev();
   };
 
   PB.propagateConfigLinks(document);

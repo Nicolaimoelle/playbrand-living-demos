@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/pb-industrial.css" />
+  <link rel="stylesheet" href="assets/motion/pb-motion.css" />
   <style>
     .top-strip {
       background: var(--pb-graphite);
@@ -114,7 +115,7 @@
 
     <div class="tabs" id="tabs"></div>
 
-    <div class="stage" id="stage">
+    <div class="stage" id="stage" data-pb-depth="0.10">
       <div class="badge">
         <div class="kicker" id="sMonth"></div>
         <div id="sTitle" style="font-size:15px;font-weight:600;margin-top:2px;color:#F4F5F7"></div>
@@ -132,9 +133,11 @@
   <div id="toast" class="toast"></div>
 
   <script src="assets/js/client-config.js"></script>
+  <script src="assets/motion/pb-motion.js"></script>
   <script>
     (async function () {
       const PB = window.PBClientConfig;
+      const Motion = window.PBMotion;
       const config = await PB.loadClientConfig();
       const currency = (config.locale && config.locale.currency) || "GBP";
       const sCfg = config.seasons;
@@ -278,15 +281,26 @@
           '<button type="button" class="tab ' + (s.id === active ? "on" : "") + '" data-id="' + PB.escapeHtml(s.id) + '">' +
           '<span class="m">' + PB.escapeHtml(s.month) + '</span><span class="l">' + PB.escapeHtml(s.short) + "</span></button>"
         ).join("");
-        el.querySelectorAll("button").forEach((b) => { b.onclick = () => resetSeason(b.dataset.id); });
+        el.querySelectorAll("button").forEach((b) => {
+          b.onclick = () => {
+            if (b.dataset.id === active) return;
+            const switchSeason = () => resetSeason(b.dataset.id);
+            if (Motion) Motion.transitionView(switchSeason, { target: document.getElementById("stage") });
+            else switchSeason();
+          };
+        });
       }
 
       document.getElementById("devSeg").onclick = (e) => {
         const b = e.target.closest("button"); if (!b) return;
-        document.querySelectorAll("#devSeg button").forEach((x) => x.classList.remove("on"));
-        b.classList.add("on");
-        document.getElementById("wrap").className = "wrap " + (b.dataset.dev === "mobile" ? "" : b.dataset.dev);
-        setTimeout(resize, 280);
+        const switchDev = () => {
+          document.querySelectorAll("#devSeg button").forEach((x) => x.classList.remove("on"));
+          b.classList.add("on");
+          document.getElementById("wrap").className = "wrap " + (b.dataset.dev === "mobile" ? "" : b.dataset.dev);
+          setTimeout(resize, 280);
+        };
+        if (Motion) Motion.transitionView(switchDev, { target: document.getElementById("wrap") });
+        else switchDev();
       };
 
       function drawFloorShadow(x, y, rx, ry, a) {

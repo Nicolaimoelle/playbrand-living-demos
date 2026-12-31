@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/pb-industrial.css" />
+  <link rel="stylesheet" href="assets/motion/pb-motion.css" />
   <style>
     .top-strip {
       background: var(--pb-graphite);
@@ -236,7 +237,7 @@
       <button id="resetBtn" class="reset-btn" type="button">Empty vessel</button>
     </header>
 
-    <section class="stage">
+    <section class="stage" data-pb-depth="0.10" data-pb-tilt="stage">
       <div class="recipe-pill">
         <span id="recipeName" class="recipe-name">Select ingredients below to pour</span>
         <span id="cupCost" class="cup-cost">GBP 0.00 / cup</span>
@@ -250,7 +251,7 @@
     </div>
     <div class="grid6" id="shelf"></div>
 
-    <section class="card">
+    <section class="card" data-pb-depth="0.05">
       <div class="meter">
         <span style="color:var(--pb-ink-muted)" id="lblM0">Richness</span>
         <div class="track"><div id="m0" class="fill" style="width:0%"></div></div>
@@ -282,9 +283,11 @@
   <div id="toast" class="toast"></div>
 
   <script src="assets/js/client-config.js"></script>
+  <script src="assets/motion/pb-motion.js"></script>
   <script>
     (async function () {
       const PB = window.PBClientConfig;
+      const Motion = window.PBMotion;
       const config = await PB.loadClientConfig();
       const currency = (config.locale && config.locale.currency) || "GBP";
       const lab = config.alchemist;
@@ -339,13 +342,24 @@
         if (picks.length === 0) {
           targetLevel = 0.06; targetRGB = [140, 152, 162];
           document.getElementById("recipeName").textContent = lab.emptyLabel;
-          document.getElementById("cupCost").textContent = PB.formatMoney(0, currency) + " / " + lab.unitLabel;
+          const cupEl = document.getElementById("cupCost");
+          if (Motion) {
+            Motion.animateMoney(cupEl, 0, currency, { suffix: " / " + lab.unitLabel });
+          } else {
+            cupEl.textContent = PB.formatMoney(0, currency) + " / " + lab.unitLabel;
+          }
           document.getElementById("saveLine").textContent = "Pour ingredients to calculate comparison";
           document.getElementById("saveYear").textContent = "";
           document.getElementById("addBtn").textContent = "Pour at least 1 product to build your blend";
           [0, 1, 2].forEach((k) => {
-            document.getElementById("m" + k).style.width = "0%";
-            document.getElementById("v" + k).textContent = "0%";
+            const mEl = document.getElementById("m" + k);
+            const vEl = document.getElementById("v" + k);
+            if (Motion) {
+              Motion.animateGauge(mEl, 0, { labelEl: vEl });
+            } else {
+              mEl.style.width = "0%";
+              vEl.textContent = "0%";
+            }
           });
           return;
         }
@@ -358,8 +372,14 @@
 
         const totals = [0, 1, 2].map((idx) => Math.min(100, picks.reduce((s, p) => s + p.scores[idx], 0)));
         totals.forEach((val, idx) => {
-          document.getElementById("m" + idx).style.width = val + "%";
-          document.getElementById("v" + idx).textContent = val + "%";
+          const mEl = document.getElementById("m" + idx);
+          const vEl = document.getElementById("v" + idx);
+          if (Motion) {
+            Motion.animateGauge(mEl, val, { labelEl: vEl });
+          } else {
+            mEl.style.width = val + "%";
+            vEl.textContent = val + "%";
+          }
         });
 
         const perCup = picks.reduce((s, p) => s + p.perCup, 0);
@@ -378,12 +398,26 @@
         }
 
         document.getElementById("recipeName").textContent = title;
-        document.getElementById("cupCost").textContent = PB.formatMoney(perCup, currency) + " / " + lab.unitLabel;
+        const cupEl = document.getElementById("cupCost");
+        const saveYearEl = document.getElementById("saveYear");
+        const addBtnEl = document.getElementById("addBtn");
+        if (Motion) {
+          Motion.animateMoney(cupEl, perCup, currency, { suffix: " / " + lab.unitLabel });
+          Motion.animateNumber(saveYearEl, annualSave, {
+            decimals: 0,
+            prefix: "Diff " + currency + " ",
+            suffix: "/yr"
+          });
+          Motion.animateMoney(addBtnEl, bundlePrice, currency, {
+            prefix: "Add " + picks.length + "-Item Blend — "
+          });
+        } else {
+          cupEl.textContent = PB.formatMoney(perCup, currency) + " / " + lab.unitLabel;
+          saveYearEl.textContent = "Diff " + currency + " " + annualSave.toLocaleString("en-GB") + "/yr";
+          addBtnEl.textContent = "Add " + picks.length + "-Item Blend — " + PB.formatMoney(bundlePrice, currency);
+        }
         document.getElementById("saveLine").textContent =
           PB.formatMoney(perCup, currency) + " at home vs " + PB.formatMoney(lab.benchmarkPrice, currency) + " benchmark";
-        document.getElementById("saveYear").textContent = "Diff " + currency + " " + annualSave.toLocaleString("en-GB") + "/yr";
-        document.getElementById("addBtn").textContent =
-          "Add " + picks.length + "-Item Blend — " + PB.formatMoney(bundlePrice, currency);
       }
 
       function triggerPour(item) {
@@ -423,7 +457,11 @@
         });
       }
 
-      document.getElementById("resetBtn").onclick = () => { selected = []; renderShelf(); computeBlend(); };
+      document.getElementById("resetBtn").onclick = () => {
+        const doReset = () => { selected = []; renderShelf(); computeBlend(); };
+        if (Motion) Motion.transitionView(doReset);
+        else doReset();
+      };
       document.getElementById("addBtn").onclick = () => {
         if (!selected.length) return;
         const picks = ITEMS.filter((i) => selected.includes(i.id));

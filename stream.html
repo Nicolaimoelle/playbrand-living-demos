@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/pb-industrial.css" />
+  <link rel="stylesheet" href="assets/motion/pb-motion.css" />
   <style>
     :root {
       --rail-bg: rgba(255, 255, 255, 0.72);
@@ -453,14 +454,14 @@
   </header>
 
   <main class="page-wrap">
-    <section class="editorial-hero">
+    <section class="editorial-hero" data-pb-depth="0.10">
       <div class="eyebrow" id="streamEyebrow">Loading...</div>
       <h1 id="streamHeadline">Loading collection...</h1>
       <p id="streamLead"></p>
       <div class="filter-strip" id="filterStrip" role="group" aria-label="Filter collection"></div>
     </section>
 
-    <div class="section-head">
+    <div class="section-head" data-pb-depth="0.05">
       <h2 id="gridHeading">Featured Collection</h2>
       <span id="gridCount">0 products drifting in stream</span>
     </div>
@@ -527,9 +528,11 @@
   <div class="toast" id="toast" role="status"></div>
 
   <script src="assets/js/client-config.js"></script>
+  <script src="assets/motion/pb-motion.js"></script>
   <script>
     (async function () {
       const PB = window.PBClientConfig;
+      const Motion = window.PBMotion;
       const config = await PB.loadClientConfig();
       const currency = (config.locale && config.locale.currency) || "GBP";
       const allItems = await PB.loadCatalog(config);
@@ -715,7 +718,11 @@
           row.querySelector(".bag-rm").addEventListener("click", () => { bag.splice(idx, 1); renderBag(); });
           bagList.appendChild(row);
         });
-        bagTotal.textContent = PB.formatMoney(sum, currency);
+        if (Motion) {
+          Motion.animateMoney(bagTotal, sum, currency);
+        } else {
+          bagTotal.textContent = PB.formatMoney(sum, currency);
+        }
       }
 
       function openBag() {
@@ -744,11 +751,19 @@
 
       dSizes.querySelectorAll(".size-btn").forEach((b) => {
         b.addEventListener("click", () => {
+          const prevMult = sizeMult;
           dSizes.querySelectorAll(".size-btn").forEach((x) => x.setAttribute("aria-pressed", "false"));
           b.setAttribute("aria-pressed", "true");
           sizeMult = Number(b.dataset.mult) || 1;
           sizeLabel = b.dataset.label || "Standard";
-          if (drawerItem) document.getElementById("dPrice").textContent = PB.formatMoney(drawerItem.price * sizeMult, currency);
+          if (drawerItem) {
+            const dPriceEl = document.getElementById("dPrice");
+            if (Motion) {
+              Motion.animateMoney(dPriceEl, drawerItem.price * sizeMult, currency, { from: drawerItem.price * prevMult });
+            } else {
+              dPriceEl.textContent = PB.formatMoney(drawerItem.price * sizeMult, currency);
+            }
+          }
         });
       });
 
@@ -762,8 +777,12 @@
 
       document.querySelectorAll(".t-dot").forEach((d) => {
         d.addEventListener("click", () => {
-          document.body.dataset.surface = d.dataset.setSurface;
-          document.querySelectorAll(".t-dot").forEach((x) => x.setAttribute("aria-pressed", x === d ? "true" : "false"));
+          const applySurface = () => {
+            document.body.dataset.surface = d.dataset.setSurface;
+            document.querySelectorAll(".t-dot").forEach((x) => x.setAttribute("aria-pressed", x === d ? "true" : "false"));
+          };
+          if (Motion) Motion.transitionView(applySurface);
+          else applySurface();
         });
       });
 
@@ -780,12 +799,23 @@
         const isLeft = document.body.classList.contains("side-left");
         railCollapse.innerHTML = streamEnabled ? (isLeft ? "&#8249;" : "&#8250;") : (isLeft ? "&#8250;" : "&#8249;");
       }
-      document.getElementById("toggleStream").addEventListener("click", () => setStreamVisible(!streamEnabled));
-      railCollapse.addEventListener("click", () => setStreamVisible(!streamEnabled));
+      document.getElementById("toggleStream").addEventListener("click", () => {
+        if (Motion) Motion.transitionView(() => setStreamVisible(!streamEnabled));
+        else setStreamVisible(!streamEnabled);
+      });
+      railCollapse.addEventListener("click", () => {
+        if (Motion) Motion.transitionView(() => setStreamVisible(!streamEnabled));
+        else setStreamVisible(!streamEnabled);
+      });
       document.getElementById("toggleSide").addEventListener("click", (e) => {
-        const isLeft = document.body.classList.toggle("side-left");
-        e.currentTarget.textContent = isLeft ? "Edge: Left" : "Edge: Right";
-        setStreamVisible(streamEnabled);
+        const btn = e.currentTarget;
+        const flipSide = () => {
+          const isLeft = document.body.classList.toggle("side-left");
+          btn.textContent = isLeft ? "Edge: Left" : "Edge: Right";
+          setStreamVisible(streamEnabled);
+        };
+        if (Motion) Motion.transitionView(flipSide);
+        else flipSide();
       });
 
       function renderGrid() {
@@ -818,16 +848,22 @@
           b.textContent = cat === "All" ? "All (" + allItems.length + ")" : cat;
           b.setAttribute("aria-pressed", cat === activeCat ? "true" : "false");
           b.addEventListener("click", () => {
+            if (cat === activeCat) return;
             activeCat = cat;
             viewport.classList.add("fading");
-            setTimeout(() => {
+            const applyCat = () => {
               items = cat === "All" ? allItems.slice() : allItems.filter((x) => x.category === cat);
               scrollY = 0;
               railHead.textContent = cat === "All" ? "All " + items.length : cat.split(" ")[0];
               buildFilters();
               renderGrid();
               viewport.classList.remove("fading");
-            }, 140);
+            };
+            if (Motion) {
+              Motion.transitionView(applyCat, { target: shopGrid });
+            } else {
+              setTimeout(applyCat, 140);
+            }
           });
           filterStrip.appendChild(b);
         });

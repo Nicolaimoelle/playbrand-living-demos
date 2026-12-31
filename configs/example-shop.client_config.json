@@ -674,5 +674,20 @@
     "selfServeCtaLabel": "Start Self-Serve Setup",
     "selfServeCtaHref": "storefront.html",
     "complianceNote": "Self-serve configuration only. All UK product copy uses neutral culinary or lifestyle descriptions with no medical claims and no allergen-absence guarantees."
+  },
+  "motion": {
+    "enabled": true,
+    "levitationAmplitudePx": 4.0,
+    "levitationDurationSec": 6.8,
+    "tiltMaxDeg": 4.2,
+    "parallaxStrength": 0.9,
+    "counterDurationMs": 400,
+    "wheel": {
+      "stepAngleDeg": 30,
+      "slots": 12,
+      "tiltXDeg": -11,
+      "autoOrbit": true,
+      "autoOrbitSecondsPerStep": 3.0
+    }
   }
 }

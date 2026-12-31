@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/pb-industrial.css" />
+  <link rel="stylesheet" href="assets/motion/pb-motion.css" />
   <style>
     :root {
       --stage-bg: radial-gradient(ellipse 68% 58% at 50% 48%, #FFFFFF 0%, #F4F5F7 60%, #E8EBF0 100%);
@@ -583,7 +584,7 @@
   </div>
 
   <main class="hero-shell">
-    <section class="stage-wrap" id="stage" aria-label="30-degree product orbit stage">
+    <section class="stage-wrap" id="stage" data-pb-depth="0.12" aria-label="30-degree product orbit stage">
       <div class="stage-floor"><div class="detent-tick"></div></div>
       <div class="stage-hub">
         <div class="hub-eyebrow" id="hubEyebrow">30-Degree Spatial Stage</div>
@@ -603,7 +604,7 @@
       </div>
     </section>
 
-    <aside class="plinth" aria-live="polite">
+    <aside class="plinth" data-pb-depth="0.06" aria-live="polite">
       <div class="plinth-meta">
         <span class="plinth-cat" id="pCat">Category</span>
         <span class="plinth-origin" id="pOrigin">EXAMPLE DATA</span>
@@ -684,9 +685,11 @@
   <div class="toast" id="toast" role="status"></div>
 
   <script src="assets/js/client-config.js"></script>
+  <script src="assets/motion/pb-motion.js"></script>
   <script>
     (async function () {
       const PB = window.PBClientConfig;
+      const Motion = window.PBMotion;
       const config = await PB.loadClientConfig();
       const currency = (config.locale && config.locale.currency) || "GBP";
       const allItems = await PB.loadCatalog(config);
@@ -794,7 +797,11 @@
         pTitle.textContent = item.name;
         pExtBadge.innerHTML = PB.externalUseBadgeHtml(item);
         pNote.textContent = item.note;
-        pPrice.textContent = PB.formatMoney(item.price * sizeMult, currency);
+        if (Motion) {
+          Motion.animateMoney(pPrice, item.price * sizeMult, currency);
+        } else {
+          pPrice.textContent = PB.formatMoney(item.price * sizeMult, currency);
+        }
         pSub.textContent = sizeLabel + " · " + config.catalog.defaultPackLabel;
       }
 
@@ -848,9 +855,14 @@
           b.setAttribute("aria-pressed", cat === activeCat ? "true" : "false");
           b.innerHTML = PB.escapeHtml(cat) + '<span class="cat-count">' + counts[cat] + "</span>";
           b.addEventListener("click", () => {
-            activeCat = cat;
-            buildCategories();
-            applyFilter();
+            if (cat === activeCat) return;
+            const switchCat = () => {
+              activeCat = cat;
+              buildCategories();
+              applyFilter();
+            };
+            if (Motion) Motion.transitionView(switchCat, { target: stage });
+            else switchCat();
           });
           catBar.appendChild(b);
         });
@@ -1000,8 +1012,12 @@
 
       document.querySelectorAll(".t-dot").forEach((d) => {
         d.addEventListener("click", () => {
-          document.body.dataset.surface = d.dataset.setSurface;
-          document.querySelectorAll(".t-dot").forEach((x) => x.setAttribute("aria-pressed", x === d ? "true" : "false"));
+          const applySurface = () => {
+            document.body.dataset.surface = d.dataset.setSurface;
+            document.querySelectorAll(".t-dot").forEach((x) => x.setAttribute("aria-pressed", x === d ? "true" : "false"));
+          };
+          if (Motion) Motion.transitionView(applySurface);
+          else applySurface();
         });
       });
 
@@ -1023,16 +1039,24 @@
       const btnShop = document.getElementById("btnShopMode");
       const btnEdit = document.getElementById("btnEditMode");
       btnShop.addEventListener("click", () => {
-        document.body.classList.remove("editorial-mode");
-        btnShop.setAttribute("aria-pressed", "true");
-        btnEdit.setAttribute("aria-pressed", "false");
-        hubEyebrow.textContent = config.orbit.eyebrow;
+        const setShop = () => {
+          document.body.classList.remove("editorial-mode");
+          btnShop.setAttribute("aria-pressed", "true");
+          btnEdit.setAttribute("aria-pressed", "false");
+          hubEyebrow.textContent = config.orbit.eyebrow;
+        };
+        if (Motion) Motion.transitionView(setShop);
+        else setShop();
       });
       btnEdit.addEventListener("click", () => {
-        document.body.classList.add("editorial-mode");
-        btnShop.setAttribute("aria-pressed", "false");
-        btnEdit.setAttribute("aria-pressed", "true");
-        hubEyebrow.textContent = "Editorial Showcase";
+        const setEdit = () => {
+          document.body.classList.add("editorial-mode");
+          btnShop.setAttribute("aria-pressed", "false");
+          btnEdit.setAttribute("aria-pressed", "true");
+          hubEyebrow.textContent = "Editorial Showcase";
+        };
+        if (Motion) Motion.transitionView(setEdit);
+        else setEdit();
       });
 
       const loupeModal = document.getElementById("loupeModal");
@@ -1084,7 +1108,11 @@
           row.querySelector(".bag-rm").addEventListener("click", () => { bag.splice(idx, 1); renderBag(); });
           bagList.appendChild(row);
         });
-        bagTotal.textContent = PB.formatMoney(sum, currency);
+        if (Motion) {
+          Motion.animateMoney(bagTotal, sum, currency);
+        } else {
+          bagTotal.textContent = PB.formatMoney(sum, currency);
+        }
       }
       function openBag() { renderBag(); bagBackdrop.classList.add("open"); bagDrawer.classList.add("open"); }
       function closeBag() { bagBackdrop.classList.remove("open"); bagDrawer.classList.remove("open"); }
