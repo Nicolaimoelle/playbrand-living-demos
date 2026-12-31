@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Isometric 3D Bulk-Venue Worlds · Play Brand</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/pb-industrial.css" />
+  <link rel="stylesheet" href="assets/css/sims-world.css" />
+</head>
+<body data-surface="obsidian">
+  <header class="sw-topbar">
+    <div class="sw-topbar-inner">
+      <div class="sw-brand-group">
+        <a class="sw-back-link" href="index.html">Directory Hub</a>
+        <div class="sw-brand-mark">
+          <span class="sw-pb-badge">Play Brand</span>
+          <span class="sw-brand-title" id="swBrandTitle">Isometric 3D Bulk-Venue Worlds</span>
+        </div>
+        <span class="sw-data-pill" id="swDataPill">EXAMPLE DATA</span>
+      </div>
+      <div class="sw-topbar-controls">
+        <div id="pbConfigSwitcher"></div>
+        <div class="sw-surface-toggle" role="group" aria-label="Studio surface finish">
+          <button type="button" class="sw-surface-btn active" data-surface-choice="obsidian">Obsidian</button>
+          <button type="button" class="sw-surface-btn" data-surface-choice="titanium">Titanium</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="sw-shell">
+    <section class="sw-header-row">
+      <div>
+        <div class="sw-eyebrow" id="swVenueKicker">SIMS-01 · ISOMETRIC 3D BULK-VENUE WORLD · EXAMPLE DATA</div>
+        <h1 class="sw-h1" id="swVenueTitle">Loading Bulk-Venue World</h1>
+        <p class="sw-sub" id="swVenueSummary">
+          Hydrating full-catalogue trade assortment, 2:1 isometric architecture, and live margin telemetry from client_config.json.
+        </p>
+      </div>
+      <div class="sw-sku-coverage-pill">
+        <span class="sw-coverage-dot"></span>
+        <span id="swCoverageLabel">Full Catalogue Mapped</span>
+      </div>
+    </section>
+
+    <nav class="sw-venue-rail" id="swVenueRail" aria-label="Commercial bulk venues"></nav>
+
+    <section class="sw-cockpit">
+      <!-- Left: Interactive Isometric 3D Stage + Layered Z + 30-Degree Product Wheel -->
+      <div class="sw-stage-card">
+        <div class="sw-stage-toolbar">
+          <div class="sw-mode-group" role="tablist" aria-label="3D inspection modes">
+            <button type="button" class="sw-mode-btn active" data-view-mode="iso">Isometric Cutaway</button>
+            <button type="button" class="sw-mode-btn" data-view-mode="layered">Layered Z-Depth</button>
+            <button type="button" class="sw-mode-btn" data-view-mode="wheel">30-Degree Wheel</button>
+          </div>
+          <div class="sw-stage-actions">
+            <button type="button" class="sw-mini-btn" id="swMotionToggle">Pause Motion</button>
+            <button type="button" class="sw-mini-btn" id="swResetCamera">Reset Camera</button>
+          </div>
+        </div>
+
+        <div class="sw-viewport" id="swViewport" data-mode="iso">
+          <div class="sw-hud-top">
+            <span class="sw-hud-chip" id="swHudLeft">SIMS-01 · 2:1 Isometric Cutaway</span>
+            <span class="sw-hud-chip" id="swHudRight">Full Assortment</span>
+          </div>
+
+          <div class="sw-z-rail" aria-hidden="true">
+            <span class="sw-z-callout">Z4 · Skylight</span>
+            <span class="sw-z-callout">Z3 · Cutouts</span>
+            <span class="sw-z-callout">Z2 · Counters</span>
+            <span class="sw-z-callout">Z1 · Cutaway Walls</span>
+            <span class="sw-z-callout">Z0 · Floor Plate</span>
+          </div>
+
+          <!-- Isometric 3D Multi-Plane Rig -->
+          <div class="sw-iso-rig" id="swIsoRig">
+            <div class="sw-iso-layer" id="swLayerFloor"></div>
+            <div class="sw-iso-layer" id="swLayerWalls"></div>
+            <div class="sw-iso-layer" id="swLayerCounters"></div>
+            <div class="sw-iso-layer sw-iso-products-layer" id="swLayerProducts"></div>
+            <div class="sw-iso-layer" id="swLayerSkylight"></div>
+          </div>
+
+          <!-- Layered Z-Depth Slider -->
+          <div class="sw-z-controls">
+            <span>Layered Z Separation</span>
+            <input class="sw-z-slider" id="swZSlider" type="range" min="0" max="100" value="72" aria-label="Layered Z-Depth separation" />
+            <span class="pb-num" id="swZReadout">72%</span>
+          </div>
+
+          <!-- 12-Stop 30-Degree Circular 3D Product Wheel -->
+          <div class="sw-wheel-stage" id="swWheelStage">
+            <div class="sw-wheel-plinth"></div>
+            <div class="sw-wheel-ring" id="swWheelRing"></div>
+          </div>
+
+          <div class="sw-wheel-controls">
+            <button type="button" class="sw-wheel-btn" id="swWheelPrev">Prev 30 deg</button>
+            <span class="sw-wheel-readout" id="swWheelReadout">Stop 01 / 12 · 0 deg</span>
+            <button type="button" class="sw-wheel-btn" id="swWheelNext">Next 30 deg</button>
+          </div>
+        </div>
+
+        <!-- Explicit Colour, Station & Compliance Legend -->
+        <div class="sw-legend-bar">
+          <div class="sw-legend-items" id="swLegendItems"></div>
+          <div class="sw-compliance-strip">
+            <span id="swAllergenNotice">UK 14-allergen disclosure: verify individual pack specifications.</span>
+            <span id="swEuAdvisorNotice">EU VAT, customs DDP/DAP, and labelling rules require qualified advisor review.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: B2B Wholesale Economics, Chrono Dial & Quick Buy Bulk Basket -->
+      <aside class="sw-econ-panel" aria-label="Wholesale economics and Quick Buy">
+        <div class="sw-econ-head">
+          <div>
+            <div class="sw-econ-kicker">Wholesale Economics · EXAMPLE DATA</div>
+            <h2 class="sw-econ-title">Chrono Margin &amp; Standing Order</h2>
+          </div>
+          <span class="sw-badge-sm">Self-Serve</span>
+        </div>
+
+        <div class="sw-chrono-box">
+          <svg class="sw-chrono-svg" id="swChronoSvg" viewBox="0 0 142 142" role="img" aria-label="Venue wholesale gross margin dial"></svg>
+          <div class="sw-chrono-metrics">
+            <div class="sw-kpi-row">
+              <span class="sw-kpi-label">Order ex VAT</span>
+              <span class="sw-kpi-val" id="swKpiOrderExVat">GBP 0.00</span>
+            </div>
+            <div class="sw-kpi-row">
+              <span class="sw-kpi-label">Est. Venue Profit</span>
+              <span class="sw-kpi-val" id="swKpiVenueProfit">GBP 0.00</span>
+            </div>
+            <div class="sw-kpi-row">
+              <span class="sw-kpi-label">Annualised Trade</span>
+              <span class="sw-kpi-val" id="swKpiAnnualSpend">GBP 0.00</span>
+            </div>
+            <div class="sw-kpi-row">
+              <span class="sw-kpi-label">Cost / Serving</span>
+              <span class="sw-kpi-val" id="swKpiPerServing">GBP 0.00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="sw-control-block">
+          <span class="sw-control-label">Bulk Case Tier (EXAMPLE DATA)</span>
+          <div class="sw-pill-row" id="swPackTierRow"></div>
+        </div>
+
+        <div class="sw-control-block">
+          <span class="sw-control-label">Standing-Order Cadence</span>
+          <div class="sw-pill-row" id="swCadenceRow"></div>
+        </div>
+
+        <div class="sw-sku-card" id="swSkuInspector"></div>
+
+        <div class="sw-basket-box">
+          <div class="sw-basket-head">
+            <span>Quick Buy Bulk Basket</span>
+            <span class="pb-num" id="swBasketCount">0 cases</span>
+          </div>
+          <div class="sw-basket-lines" id="swBasketLines"></div>
+          <div class="sw-basket-totals">
+            <div class="sw-total-row">
+              <span>Subtotal ex VAT (EXAMPLE DATA)</span>
+              <span class="pb-num" id="swTotalExVat">GBP 0.00</span>
+            </div>
+            <div class="sw-total-row">
+              <span>UK VAT 20% (advisor review)</span>
+              <span class="pb-num" id="swTotalVat">GBP 0.00</span>
+            </div>
+            <div class="sw-total-row strong">
+              <span>Total inc VAT</span>
+              <span class="pb-num" id="swTotalIncVat">GBP 0.00</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Strictly ONE primary Champagne Gold CTA -->
+        <button type="button" class="pb-btn-cta sw-primary-cta" id="swOpenDecisionBtn">
+          Open Venue Decision Pack
+        </button>
+      </aside>
+    </section>
+
+    <!-- Full-Catalogue Station Assortment Matrix (Zero Small Product Cap) -->
+    <section class="sw-matrix-section" aria-label="Full venue product mapping">
+      <div class="sw-matrix-head">
+        <div>
+          <h2 class="sw-matrix-title">Full-Catalogue Station Assortment</h2>
+          <p class="sw-matrix-sub" id="swMatrixCount">Loading all mapped venue SKUs...</p>
+        </div>
+        <div class="sw-matrix-controls">
+          <input type="search" class="sw-search-input" id="swMatrixSearch" placeholder="Filter mapped SKUs or category..." aria-label="Filter mapped SKUs" />
+        </div>
+      </div>
+      <div class="sw-station-filters" id="swStationFilters"></div>
+      <div class="sw-matrix-grid" id="swMatrixGrid"></div>
+    </section>
+  </main>
+
+  <div id="pbCommercialFooter"></div>
+
+  <!-- Shareable Venue Decision Room Modal (Self-Serve Only) -->
+  <div class="sw-modal-backdrop" id="swDecisionModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="swModalTitle">
+    <div class="sw-modal">
+      <div class="sw-modal-head">
+        <div>
+          <div class="sw-econ-kicker">Play Brand · Shareable B2B Decision Room · EXAMPLE DATA</div>
+          <h2 class="sw-econ-title" id="swModalTitle">Venue Decision Pack</h2>
+          <p class="sw-matrix-sub" id="swModalSub"></p>
+        </div>
+        <button type="button" class="sw-modal-close" id="swModalCloseBtn">Close</button>
+      </div>
+
+      <div class="sw-decision-grid">
+        <div class="sw-decision-stat">
+          <div class="sw-control-label">Order ex VAT</div>
+          <div class="sw-decision-stat-val" id="swDecExVat">GBP 0.00</div>
+        </div>
+        <div class="sw-decision-stat">
+          <div class="sw-control-label">Order inc 20% VAT</div>
+          <div class="sw-decision-stat-val" id="swDecIncVat">GBP 0.00</div>
+        </div>
+        <div class="sw-decision-stat">
+          <div class="sw-control-label">Annualised Trade</div>
+          <div class="sw-decision-stat-val" id="swDecAnnual">GBP 0.00</div>
+        </div>
+      </div>
+
+      <table class="sw-decision-table">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Station</th>
+            <th>Cases</th>
+            <th>Case Rate</th>
+            <th>Line Total</th>
+          </tr>
+        </thead>
+        <tbody id="swDecisionTbody"></tbody>
+      </table>
+
+      <div class="sw-legal-box" id="swModalLegal"></div>
+
+      <div class="sw-modal-actions">
+        <button type="button" class="sw-mini-btn" id="swCopyDecisionBtn">Copy Decision Summary</button>
+        <a class="pb-btn-cta" href="storefront.html">Continue Self-Serve Setup</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/client-config.js"></script>
+  <script src="assets/js/sims-world.js"></script>
+</body>
+</html>

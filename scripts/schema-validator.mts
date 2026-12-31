@@ -239,6 +239,81 @@ export function validateClientConfig(raw: unknown, label: string, rootDir: strin
     }
   }
 
+  // simsWorld (optional)
+  if (cfg.simsWorld !== undefined) {
+    if (!isRecord(cfg.simsWorld)) {
+      errors.push(`${label}.simsWorld must be an object`);
+    } else {
+      const sw = cfg.simsWorld as unknown as Record<string, unknown>;
+      assertString(errors, sw, "eyebrow", `${label}.simsWorld`);
+      assertString(errors, sw, "title", `${label}.simsWorld`);
+      assertString(errors, sw, "subtitle", `${label}.simsWorld`);
+      assertNumber(errors, sw, "vatRatePct", `${label}.simsWorld`);
+      if (!Array.isArray(sw.packTiers) || sw.packTiers.length < 2) {
+        errors.push(`${label}.simsWorld.packTiers must contain at least 2 tiers`);
+      }
+      if (!Array.isArray(sw.venues) || sw.venues.length === 0) {
+        errors.push(`${label}.simsWorld.venues must be a non-empty array`);
+      } else {
+        sw.venues.forEach((v, vi) => {
+          const vCtx = `${label}.simsWorld.venues[${vi}]`;
+          if (!isRecord(v)) {
+            errors.push(`${vCtx} must be an object`);
+            return;
+          }
+          assertString(errors, v, "id", vCtx);
+          assertString(errors, v, "code", vCtx);
+          assertString(errors, v, "title", vCtx);
+          assertString(errors, v, "allergenNotice", vCtx);
+          assertString(errors, v, "euAdvisorNote", vCtx);
+          assertBoolean(errors, v, "hasZoneB", vCtx);
+          if (!Array.isArray(v.stations) || v.stations.length === 0) {
+            errors.push(`${vCtx}.stations must be a non-empty array`);
+          } else {
+            v.stations.forEach((st, si) => {
+              const sCtx = `${vCtx}.stations[${si}]`;
+              if (!isRecord(st)) {
+                errors.push(`${sCtx} must be an object`);
+                return;
+              }
+              assertString(errors, st, "id", sCtx);
+              assertString(errors, st, "code", sCtx);
+              assertString(errors, st, "label", sCtx);
+              if (st.zone !== "A" && st.zone !== "B") {
+                errors.push(`${sCtx}.zone must be "A" or "B"`);
+              }
+              if (typeof st.accent !== "string" || !HEX_COLOR_RE.test(st.accent)) {
+                errors.push(`${sCtx}.accent must be a 6-digit hex colour`);
+              }
+            });
+          }
+          if (v.pendingExternalSkus !== undefined) {
+            if (!Array.isArray(v.pendingExternalSkus)) {
+              errors.push(`${vCtx}.pendingExternalSkus must be an array`);
+            } else {
+              v.pendingExternalSkus.forEach((sku, ki) => {
+                const kCtx = `${vCtx}.pendingExternalSkus[${ki}]`;
+                if (!isRecord(sku)) {
+                  errors.push(`${kCtx} must be an object`);
+                  return;
+                }
+                if (sku.externalUseOnly !== true) {
+                  errors.push(`${kCtx}.externalUseOnly must be true`);
+                }
+                if (sku.cutoutPending !== true) {
+                  errors.push(`${kCtx}.cutoutPending must be true`);
+                }
+                if (sku.complianceLabel !== "EXTERNAL USE ONLY - NOT A FOOD") {
+                  errors.push(`${kCtx}.complianceLabel must equal "EXTERNAL USE ONLY - NOT A FOOD"`);
+                }
+              });
+            }
+          }
+        });
+      }
+    }
+  }
+
   // Also validate the referenced catalog file if it exists
   if (isRecord(cfg.catalog) && typeof cfg.catalog.sourceUrl === "string") {
     const catPath = path.resolve(rootDir, cfg.catalog.sourceUrl);

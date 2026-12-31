@@ -676,6 +676,478 @@
     ],
     "defaultShortlist": [1, 4, 41]
   },
+  "simsWorld": {
+    "eyebrow": "SIMS-01 TO SIMS-06 · ISOMETRIC 3D BULK-VENUE WORLDS · EXAMPLE DATA",
+    "title": "Isometric 3D Bulk-Venue Worlds",
+    "subtitle": "Full-catalogue wholesale staging across six commercial venue cutaways. Real transparent cutouts, live Porsche Chrono margin telemetry, and self-serve trade packs.",
+    "defaultSurface": "obsidian",
+    "vatRatePct": 20,
+    "packTiers": [
+      {
+        "id": "trade-1kg",
+        "label": "1kg Trade Case (4x 250g)",
+        "weightLabel": "1kg Case",
+        "caseMultiplier": 3.4,
+        "tradeDiscountPct": 18,
+        "venueMarkupPct": 68,
+        "servingsPerCase": 160
+      },
+      {
+        "id": "bulk-5kg",
+        "label": "5kg Venue Bulk Case",
+        "weightLabel": "5kg Bulk",
+        "caseMultiplier": 14.5,
+        "tradeDiscountPct": 28,
+        "venueMarkupPct": 74,
+        "servingsPerCase": 800
+      },
+      {
+        "id": "drum-10kg",
+        "label": "10kg Wholesale Drum",
+        "weightLabel": "10kg Drum",
+        "caseMultiplier": 26.0,
+        "tradeDiscountPct": 35,
+        "venueMarkupPct": 79,
+        "servingsPerCase": 1600
+      }
+    ],
+    "venues": [
+      {
+        "id": "SIMS-01",
+        "code": "SIMS-01",
+        "shortLabel": "Cafe & Matcha Bar",
+        "title": "Organic Cafe & Matcha Bar",
+        "kicker": "SIMS-01 · Specialty Coffee, Matcha & Culinary Latte Station · EXAMPLE DATA",
+        "summary": "Architectural 2:1 isometric cutaway staging ceremonial matcha, cacao, dual-extracted mushroom coffees, culinary adaptogens, and superfood pantry SKUs across four working service stations.",
+        "avgMonthlyCovers": 3400,
+        "defaultCadence": "fortnightly",
+        "defaultPackTierId": "bulk-5kg",
+        "hasZoneB": false,
+        "allergenNotice": "UK 14-allergen disclosure: packaged in a facility handling allergens; verify individual pack labels before service.",
+        "euAdvisorNote": "EU/EEA export VAT, customs DDP/DAP terms, organic certificates, and Novel Food status require qualified UK/EU advisor review.",
+        "stations": [
+          {
+            "id": "matcha-hero-bar",
+            "code": "01",
+            "label": "Matcha & Cacao Bar",
+            "subtitle": "Ceremonial whisking, cacao hot drinks & signature lattes",
+            "zone": "A",
+            "accent": "#2E8B6B",
+            "categories": ["Matcha & Cacao"],
+            "x": 28,
+            "y": 64,
+            "counterType": "hero-bar"
+          },
+          {
+            "id": "mushroom-espresso-rail",
+            "code": "02",
+            "label": "Mushroom Coffee Rail",
+            "subtitle": "Fruiting-body extract powders & barista pods",
+            "zone": "A",
+            "accent": "#B88652",
+            "categories": ["Mushrooms"],
+            "x": 54,
+            "y": 54,
+            "counterType": "prep-island"
+          },
+          {
+            "id": "botanical-back-shelf",
+            "code": "03",
+            "label": "Botanical & Spice Shelf",
+            "subtitle": "Culinary roots, golden lattes & infusion powders",
+            "zone": "A",
+            "accent": "#4C9CA8",
+            "categories": ["Adaptogens"],
+            "x": 38,
+            "y": 33,
+            "counterType": "back-shelf"
+          },
+          {
+            "id": "superfood-pantry-wall",
+            "code": "04",
+            "label": "Cold Bar & Pantry Wall",
+            "subtitle": "Smoothie bowls, baking bases & grab-and-go pantry",
+            "zone": "A",
+            "accent": "#4D7BA8",
+            "categories": ["Superfoods", "Proteins & Pantry"],
+            "x": 72,
+            "y": 39,
+            "counterType": "impulse-wall"
+          }
+        ]
+      },
+      {
+        "id": "SIMS-02",
+        "code": "SIMS-02",
+        "shortLabel": "Hotel & Spa Apothecary",
+        "title": "Boutique Hotel & Spa Apothecary",
+        "kicker": "SIMS-02 · Lounge Tea Service (Zone A) + Separated External-Use Bay (Zone B) · EXAMPLE DATA",
+        "summary": "Dual-zone architectural cutaway keeping culinary herbal infusions in Zone A strictly separated from external-use bath salts, clays, and botanical powders in Zone B.",
+        "avgMonthlyCovers": 1850,
+        "defaultCadence": "monthly",
+        "defaultPackTierId": "trade-1kg",
+        "hasZoneB": true,
+        "allergenNotice": "UK 14-allergen disclosure for Zone A culinary SKUs; Zone B items are strictly external use only and stored separately.",
+        "euAdvisorNote": "Cosmetic CPNP / UK SCPN notification, EU VAT, customs DDP/DAP, and organic labelling require qualified advisor review.",
+        "stations": [
+          {
+            "id": "lounge-infusion-bar",
+            "code": "01",
+            "label": "Lounge Tea & Matcha Bar",
+            "subtitle": "Zone A culinary infusions & cacao welcome drinks",
+            "zone": "A",
+            "accent": "#2E8B6B",
+            "categories": ["Matcha & Cacao", "Adaptogens"],
+            "x": 27,
+            "y": 60,
+            "counterType": "hero-bar"
+          },
+          {
+            "id": "breakfast-superfood-credenza",
+            "code": "02",
+            "label": "Breakfast Topping Credenza",
+            "subtitle": "Zone A organic seeds, berries & botanicals",
+            "zone": "A",
+            "accent": "#4D7BA8",
+            "categories": ["Superfoods", "Proteins & Pantry", "Mushrooms"],
+            "x": 45,
+            "y": 35,
+            "counterType": "back-shelf"
+          },
+          {
+            "id": "spa-apothecary-zone-b",
+            "code": "ZB",
+            "label": "Zone B · Spa Apothecary Bay",
+            "subtitle": "EXTERNAL USE ONLY - NOT A FOOD · Separated bay",
+            "zone": "B",
+            "accent": "#C9896B",
+            "categories": ["External-Use Apothecary"],
+            "x": 74,
+            "y": 54,
+            "counterType": "zone-b-bay"
+          }
+        ],
+        "pendingExternalSkus": [
+          {
+            "id": "himalayan-pink-crystal-salts",
+            "name": "Himalayan Pink Crystal Bath Salts",
+            "category": "External-Use Apothecary",
+            "price": 12.99,
+            "packLabel": "2.5kg Spa Refill Tub (EXAMPLE DATA)",
+            "note": "Coarse mineral bath crystals for soaking rooms and hotel suite jars. Everyday external bathing use only.",
+            "externalUseOnly": true,
+            "cutoutPending": true,
+            "complianceLabel": "EXTERNAL USE ONLY - NOT A FOOD",
+            "stockStatus": "in-stock"
+          },
+          {
+            "id": "rhassoul-clay-powder",
+            "name": "Moroccan Rhassoul Clay Powder",
+            "category": "External-Use Apothecary",
+            "price": 14.49,
+            "packLabel": "1kg Treatment Back-Bar Pouch (EXAMPLE DATA)",
+            "note": "Finely milled mineral clay powder for spa masks and external salon treatments.",
+            "externalUseOnly": true,
+            "cutoutPending": true,
+            "complianceLabel": "EXTERNAL USE ONLY - NOT A FOOD",
+            "stockStatus": "in-stock"
+          },
+          {
+            "id": "rose-petal-powder",
+            "name": "Botanical Rose Petal Powder",
+            "category": "External-Use Apothecary",
+            "price": 13.49,
+            "packLabel": "500g Apothecary Pack (EXAMPLE DATA)",
+            "note": "Dried fragrant botanical petal powder formulated for external face masks and bath blends.",
+            "externalUseOnly": true,
+            "cutoutPending": true,
+            "complianceLabel": "EXTERNAL USE ONLY - NOT A FOOD",
+            "stockStatus": "in-stock"
+          },
+          {
+            "id": "organic-aloe-vera-powder",
+            "name": "Organic Aloe Vera Botanical Powder",
+            "category": "External-Use Apothecary",
+            "price": 15.99,
+            "packLabel": "500g Salon Pack (EXAMPLE DATA)",
+            "note": "Botanical powder supplied for external cosmetic mixing and spa body wraps.",
+            "externalUseOnly": true,
+            "cutoutPending": true,
+            "complianceLabel": "EXTERNAL USE ONLY - NOT A FOOD",
+            "stockStatus": "in-stock"
+          },
+          {
+            "id": "henna-powder",
+            "name": "Pure Botanical Henna Powder",
+            "category": "External-Use Apothecary",
+            "price": 11.49,
+            "packLabel": "1kg Salon Trade Pack (EXAMPLE DATA)",
+            "note": "Triple-sifted botanical hair-colouring leaf powder for external salon use only.",
+            "externalUseOnly": true,
+            "cutoutPending": true,
+            "complianceLabel": "EXTERNAL USE ONLY - NOT A FOOD",
+            "stockStatus": "out-of-stock"
+          }
+        ]
+      },
+      {
+        "id": "SIMS-03",
+        "code": "SIMS-03",
+        "shortLabel": "Health & Refill Shop",
+        "title": "Independent Health-Food & Refill Shop",
+        "kicker": "SIMS-03 · Gravity Dispenser Wall & Whole-Catalogue Planogram · EXAMPLE DATA",
+        "summary": "Zero-waste architectural shelving organising all 60 culinary SKUs into clear dispenser bays with weighed-fill trade economics.",
+        "avgMonthlyCovers": 2600,
+        "defaultCadence": "fortnightly",
+        "defaultPackTierId": "drum-10kg",
+        "hasZoneB": false,
+        "allergenNotice": "UK 14-allergen disclosure: bulk refill bays must display facility allergen notices at every scoop and dispenser.",
+        "euAdvisorNote": "EU cross-border organic lot traceability, VAT, and customs DDP/DAP require qualified advisor review.",
+        "stations": [
+          {
+            "id": "refill-pantry-dispensers",
+            "code": "01",
+            "label": "Gravity Pantry Dispensers",
+            "subtitle": "Seeds, proteins, sugars & daily dry refills",
+            "zone": "A",
+            "accent": "#4D7BA8",
+            "categories": ["Proteins & Pantry"],
+            "x": 30,
+            "y": 58,
+            "counterType": "hero-bar"
+          },
+          {
+            "id": "superfood-scoop-wall",
+            "code": "02",
+            "label": "Superfood Scoop Wall",
+            "subtitle": "Green powders, berries & smoothie toppers",
+            "zone": "A",
+            "accent": "#2E8B6B",
+            "categories": ["Superfoods"],
+            "x": 44,
+            "y": 33,
+            "counterType": "back-shelf"
+          },
+          {
+            "id": "functional-cabinet",
+            "code": "03",
+            "label": "Mushroom & Root Cabinet",
+            "subtitle": "High-value pouches behind the weigh counter",
+            "zone": "A",
+            "accent": "#B88652",
+            "categories": ["Mushrooms", "Adaptogens"],
+            "x": 58,
+            "y": 56,
+            "counterType": "prep-island"
+          },
+          {
+            "id": "matcha-checkout-display",
+            "code": "04",
+            "label": "Matcha & Cacao Till Rail",
+            "subtitle": "High-margin impulse tins & pouches",
+            "zone": "A",
+            "accent": "#4C9CA8",
+            "categories": ["Matcha & Cacao"],
+            "x": 74,
+            "y": 40,
+            "counterType": "impulse-wall"
+          }
+        ]
+      },
+      {
+        "id": "SIMS-04",
+        "code": "SIMS-04",
+        "shortLabel": "Gym & Smoothie Bar",
+        "title": "Gym & Recovery Smoothie Bar",
+        "kicker": "SIMS-04 · High-Turnover Blender Line & Shake Counter · EXAMPLE DATA",
+        "summary": "Speed-staged studio blender line engineered for rapid scoop dispensing of plant proteins, superfood greens, cacao, and culinary mushroom add-ons.",
+        "avgMonthlyCovers": 4200,
+        "defaultCadence": "weekly",
+        "defaultPackTierId": "bulk-5kg",
+        "hasZoneB": false,
+        "allergenNotice": "UK 14-allergen disclosure: blended beverages are prepared in shared equipment; verify pack allergens.",
+        "euAdvisorNote": "EU/UK sports-nutrition food labelling, VAT, and customs DDP/DAP terms require qualified advisor review.",
+        "stations": [
+          {
+            "id": "protein-blender-deck",
+            "code": "01",
+            "label": "Plant Protein Blender Deck",
+            "subtitle": "Hemp, pea, chia & pantry shake bases",
+            "zone": "A",
+            "accent": "#4D7BA8",
+            "categories": ["Proteins & Pantry"],
+            "x": 29,
+            "y": 63,
+            "counterType": "hero-bar"
+          },
+          {
+            "id": "greens-superfood-hoppers",
+            "code": "02",
+            "label": "Greens & Berry Hoppers",
+            "subtitle": "Spirulina, chlorella, acai & berry scoops",
+            "zone": "A",
+            "accent": "#2E8B6B",
+            "categories": ["Superfoods"],
+            "x": 42,
+            "y": 34,
+            "counterType": "back-shelf"
+          },
+          {
+            "id": "mushroom-booster-rack",
+            "code": "03",
+            "label": "Culinary Add-On Rack",
+            "subtitle": "Cordyceps, maca & root powder boosters",
+            "zone": "A",
+            "accent": "#B88652",
+            "categories": ["Mushrooms", "Adaptogens"],
+            "x": 57,
+            "y": 54,
+            "counterType": "prep-island"
+          },
+          {
+            "id": "iced-matcha-cacao-tap",
+            "code": "04",
+            "label": "Iced Matcha & Cacao Bar",
+            "subtitle": "Chilled matcha shakes & cold cacao drinks",
+            "zone": "A",
+            "accent": "#4C9CA8",
+            "categories": ["Matcha & Cacao"],
+            "x": 73,
+            "y": 40,
+            "counterType": "impulse-wall"
+          }
+        ]
+      },
+      {
+        "id": "SIMS-05",
+        "code": "SIMS-05",
+        "shortLabel": "Artisan Bakery Kitchen",
+        "title": "Artisan Bakery & Granola Kitchen",
+        "kicker": "SIMS-05 · Commercial Mixing Bench & Pastry Dry Store · EXAMPLE DATA",
+        "summary": "Commercial bakery bench mapping bulk organic cacao, coconut palm sugar, cinnamon, seeds, matcha glaze powders, and natural fruit colourings.",
+        "avgMonthlyCovers": 3100,
+        "defaultCadence": "weekly",
+        "defaultPackTierId": "drum-10kg",
+        "hasZoneB": false,
+        "allergenNotice": "UK 14-allergen disclosure: bakery dry store handles gluten, sesame, and allergens per facility matrix.",
+        "euAdvisorNote": "EU wholesale bakery ingredient import VAT, organic certificates, and customs require qualified advisor review.",
+        "stations": [
+          {
+            "id": "pastry-cacao-bench",
+            "code": "01",
+            "label": "Cacao & Matcha Glaze Bench",
+            "subtitle": "Peruvian cacao, nibs & ceremonial pastry matcha",
+            "zone": "A",
+            "accent": "#B88652",
+            "categories": ["Matcha & Cacao"],
+            "x": 28,
+            "y": 62,
+            "counterType": "hero-bar"
+          },
+          {
+            "id": "granola-dry-store",
+            "code": "02",
+            "label": "Granola & Flour Dry Store",
+            "subtitle": "Coconut sugar, psyllium, chia & pantry staples",
+            "zone": "A",
+            "accent": "#4D7BA8",
+            "categories": ["Proteins & Pantry"],
+            "x": 45,
+            "y": 33,
+            "counterType": "back-shelf"
+          },
+          {
+            "id": "fruit-colour-station",
+            "code": "03",
+            "label": "Botanical Colour & Spice Shelf",
+            "subtitle": "Beetroot, hibiscus, turmeric & cinnamon",
+            "zone": "A",
+            "accent": "#2E8B6B",
+            "categories": ["Superfoods", "Adaptogens"],
+            "x": 57,
+            "y": 54,
+            "counterType": "prep-island"
+          },
+          {
+            "id": "counter-coffee-shelf",
+            "code": "04",
+            "label": "Bakery Coffee Bar Rail",
+            "subtitle": "Mushroom coffee pods & takeaway pairings",
+            "zone": "A",
+            "accent": "#4C9CA8",
+            "categories": ["Mushrooms"],
+            "x": 73,
+            "y": 40,
+            "counterType": "impulse-wall"
+          }
+        ]
+      },
+      {
+        "id": "SIMS-06",
+        "code": "SIMS-06",
+        "shortLabel": "Office Wellness Pantry",
+        "title": "Corporate Office Wellness Pantry",
+        "kicker": "SIMS-06 · 250-Person Monthly Standing-Order Kitchen · EXAMPLE DATA",
+        "summary": "Self-serve architectural workplace kitchen stocked on an automated monthly replenishment cadence across coffee pods, matcha, cacao, and kitchen canisters.",
+        "avgMonthlyCovers": 5000,
+        "defaultCadence": "monthly",
+        "defaultPackTierId": "bulk-5kg",
+        "hasZoneB": false,
+        "allergenNotice": "UK 14-allergen disclosure: shared office pantry stations display full pack allergen labels.",
+        "euAdvisorNote": "Multi-office EU VAT, customs DDP/DAP, and standing-order billing terms require qualified advisor review.",
+        "stations": [
+          {
+            "id": "office-pod-bar",
+            "code": "01",
+            "label": "Espresso & Mushroom Pod Bar",
+            "subtitle": "Compostable pods & instant extract blends",
+            "zone": "A",
+            "accent": "#B88652",
+            "categories": ["Mushrooms"],
+            "x": 28,
+            "y": 62,
+            "counterType": "hero-bar"
+          },
+          {
+            "id": "matcha-cacao-drawer",
+            "code": "02",
+            "label": "Afternoon Matcha & Cacao Bar",
+            "subtitle": "Hot cacao, latte mixes & ceremonial whisks",
+            "zone": "A",
+            "accent": "#2E8B6B",
+            "categories": ["Matcha & Cacao"],
+            "x": 55,
+            "y": 54,
+            "counterType": "prep-island"
+          },
+          {
+            "id": "breakfast-oat-shelf",
+            "code": "03",
+            "label": "Morning Pantry & Oats Wall",
+            "subtitle": "Chia, hemp, cinnamon & superfood toppings",
+            "zone": "A",
+            "accent": "#4D7BA8",
+            "categories": ["Proteins & Pantry", "Superfoods"],
+            "x": 42,
+            "y": 33,
+            "counterType": "back-shelf"
+          },
+          {
+            "id": "botanical-tea-credenza",
+            "code": "04",
+            "label": "Herbal Tea & Botanical Bay",
+            "subtitle": "Evening caffeine-free roots & infusions",
+            "zone": "A",
+            "accent": "#4C9CA8",
+            "categories": ["Adaptogens"],
+            "x": 73,
+            "y": 40,
+            "counterType": "impulse-wall"
+          }
+        ]
+      }
+    ]
+  },
   "commercialOffer": {
     "enabled": true,
     "eyebrow": "Play Brand · Commercial Deployment · EXAMPLE DATA",
