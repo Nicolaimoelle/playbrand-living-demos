@@ -1,4 +1,4 @@
-export type CurrencyCode = "GBP" | "DKK" | "USD";
+export type CurrencyCode = "GBP" | "EUR" | "DKK" | "USD";
 export type SurfaceMode = "titanium" | "obsidian";
 
 export interface NavLinkItem {
@@ -271,5 +271,38 @@ export interface ClientConfig {
     products: SimpleProductItem[];
     defaultShortlist: number[];
   };
+  venueWorlds?: {
+    pageTitle: string;
+    eyebrow: string;
+    headline: string;
+    lead: string;
+    defaultSurface: SurfaceMode;
+    rateReferenceNote: string;
+    currencyRates: Record<string, number>;
+    heroCutoutIds: string[];
+    worlds: Array<{
+      id: string;
+      name: string;
+      segment: string;
+      summary: string;
+      categories: string[];
+      includeExternalZoneB: boolean;
+      recommendedPlate: string;
+      cadence: string;
+      targetPackMultiplier: number;
+      indicativeMarginPct: number;
+      status: "ready" | "queued" | "advisor-review";
+      previewHref: string;
+      complianceFlags: string[];
+    }>;
+  };
+  studioPlates?: Array<{
+    id: string;
+    label: string;
+    surface: SurfaceMode;
+    aspectRatio: string;
+    honestScore: number;
+    recommendedUse: string;
+  }>;
   commercialOffer: CommercialOfferConfig;
 }

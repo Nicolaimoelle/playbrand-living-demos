@@ -1,0 +1,728 @@
+/* Play Brand — Bulk-Venue World Picker Hub
+ * Matte Anodised Obsidian (#0D0E10 / #14161A) & Brushed Light Titanium (#F4F5F7 / #FFFFFF)
+ * 1px hairlines, scroll-linked layered depth, explicit legend, prefers-reduced-motion support.
+ * Zero hard-coded client branding or product strings.
+ */
+
+:root {
+  --vw-hero-bg: radial-gradient(ellipse 72% 62% at 68% 48%, #FFFFFF 0%, #F4F5F7 56%, #E8EBF0 100%);
+  --vw-plane-shadow: rgba(13, 14, 16, 0.20);
+  --vw-zoneb-border: rgba(164, 108, 42, 0.48);
+  --vw-zoneb-bg: rgba(164, 108, 42, 0.08);
+  --vw-zoneb-ink: #7A4B14;
+  --vw-ready-border: rgba(42, 122, 84, 0.42);
+  --vw-ready-bg: rgba(42, 122, 84, 0.08);
+  --vw-ready-ink: #1F6B48;
+  --vw-queued-border: rgba(13, 14, 16, 0.18);
+  --vw-queued-bg: rgba(13, 14, 16, 0.04);
+  --vw-queued-ink: #525866;
+  --vw-advisor-border: rgba(164, 108, 42, 0.48);
+  --vw-advisor-bg: rgba(164, 108, 42, 0.08);
+  --vw-advisor-ink: #7A4B14;
+}
+
+body[data-surface="obsidian"] {
+  --vw-hero-bg: radial-gradient(ellipse 70% 60% at 68% 48%, #1C2027 0%, #13151A 56%, #0D0E10 100%);
+  --vw-plane-shadow: rgba(0, 0, 0, 0.65);
+  --vw-zoneb-border: rgba(201, 169, 110, 0.48);
+  --vw-zoneb-bg: rgba(201, 169, 110, 0.11);
+  --vw-zoneb-ink: #E5CFA2;
+  --vw-ready-border: rgba(94, 184, 138, 0.40);
+  --vw-ready-bg: rgba(94, 184, 138, 0.10);
+  --vw-ready-ink: #8BD5AE;
+  --vw-queued-border: rgba(244, 245, 247, 0.16);
+  --vw-queued-bg: rgba(244, 245, 247, 0.05);
+  --vw-queued-ink: #A4AAB5;
+  --vw-advisor-border: rgba(201, 169, 110, 0.48);
+  --vw-advisor-bg: rgba(201, 169, 110, 0.11);
+  --vw-advisor-ink: #E5CFA2;
+}
+
+html, body {
+  min-height: 100%;
+  overflow-x: hidden;
+  transition: background 240ms ease, color 240ms ease;
+}
+
+/* Sticky architectural topbar */
+.vw-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px clamp(14px, 3.6vw, 40px);
+  background: var(--pb-topbar-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--pb-hairline);
+}
+
+.vw-brand {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  min-width: 0;
+  text-decoration: none;
+  color: var(--pb-ink);
+}
+
+.vw-brand-name {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.vw-brand-sub {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--pb-ink-soft);
+  display: none;
+}
+
+@media (min-width: 960px) {
+  .vw-brand-sub { display: inline; }
+}
+
+.vw-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.vw-segmented {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--pb-surface-alt);
+  border: 1px solid var(--pb-hairline);
+}
+
+.vw-seg-btn {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--pb-ink-muted);
+  font-family: var(--pb-font);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.vw-seg-btn:hover { color: var(--pb-ink); }
+
+.vw-seg-btn[aria-pressed="true"] {
+  background: var(--pb-surface);
+  color: var(--pb-ink);
+  border-color: var(--pb-hairline-strong);
+}
+
+/* Main layout */
+.vw-main {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 24px clamp(14px, 3.6vw, 40px) 72px;
+}
+
+/* Scroll-linked layered depth hero */
+.vw-hero {
+  position: relative;
+  border-radius: var(--pb-radius-lg);
+  border: 1px solid var(--pb-hairline);
+  background: var(--vw-hero-bg);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  padding: clamp(22px, 3.5vw, 40px);
+  margin-bottom: 28px;
+}
+
+@media (min-width: 960px) {
+  .vw-hero {
+    grid-template-columns: 1.15fr 0.95fr;
+    align-items: center;
+    min-height: 360px;
+  }
+}
+
+.vw-eyebrow {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--shop-accent);
+  margin: 0 0 8px;
+}
+
+.vw-title {
+  font-size: clamp(24px, 3.2vw, 38px);
+  font-weight: 600;
+  letter-spacing: -0.028em;
+  line-height: 1.1;
+  margin: 0 0 12px;
+  color: var(--pb-ink);
+}
+
+.vw-lead {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--pb-ink-muted);
+  margin: 0 0 18px;
+  max-width: 60ch;
+}
+
+.vw-hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  max-width: 480px;
+}
+
+.vw-stat {
+  padding: 12px 14px;
+  border-radius: var(--pb-radius-sm);
+  border: 1px solid var(--pb-hairline);
+  background: var(--pb-surface);
+}
+
+.vw-stat-val {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--pb-ink);
+}
+
+.vw-stat-label {
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--pb-ink-soft);
+  margin-top: 4px;
+}
+
+/* Layered scroll-depth stage */
+.vw-depth-stage {
+  position: relative;
+  min-height: 260px;
+  border-radius: var(--pb-radius-md);
+  border: 1px solid var(--pb-hairline);
+  background: var(--pb-surface-alt);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vw-depth-hud {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--pb-ink-soft);
+  z-index: 15;
+  pointer-events: none;
+}
+
+.vw-depth-planes {
+  position: relative;
+  width: 100%;
+  height: 260px;
+}
+
+.vw-plane {
+  position: absolute;
+  bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.vw-plane--back {
+  left: 8%;
+  z-index: 2;
+  opacity: 0.78;
+}
+
+.vw-plane--mid {
+  right: 8%;
+  z-index: 5;
+  opacity: 0.90;
+}
+
+.vw-plane--front {
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  opacity: 1;
+}
+
+.vw-plane img {
+  width: auto;
+  max-width: 118px;
+  max-height: 170px;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 16px 20px var(--vw-plane-shadow));
+}
+
+.vw-plane--back img { max-height: 132px; }
+.vw-plane--mid img { max-height: 148px; }
+.vw-plane--front img { max-height: 178px; }
+
+.vw-plane-tag {
+  margin-top: 6px;
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pb-ink-soft);
+  background: var(--pb-surface);
+  border: 1px solid var(--pb-hairline);
+  padding: 2px 6px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+  .vw-depth-planes { height: 224px; }
+  .vw-plane { bottom: 14px; }
+  .vw-plane--back { left: 3%; }
+  .vw-plane--mid { right: 3%; }
+  .vw-plane img { max-width: 82px; }
+  .vw-plane--back img { max-height: 106px; }
+  .vw-plane--mid img { max-height: 118px; }
+  .vw-plane--front img { max-height: 140px; }
+  .vw-plane-tag { font-size: 8px; padding: 2px 5px; }
+}
+
+/* Filter bar */
+.vw-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--pb-hairline);
+  margin-bottom: 20px;
+}
+
+.vw-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.vw-filter-btn {
+  border: 1px solid var(--pb-hairline);
+  background: var(--pb-surface);
+  color: var(--pb-ink-muted);
+  font-family: var(--pb-font);
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 7px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: border-color 160ms ease, color 160ms ease, background 160ms ease;
+}
+
+.vw-filter-btn:hover {
+  border-color: var(--pb-hairline-strong);
+  color: var(--pb-ink);
+}
+
+.vw-filter-btn[aria-pressed="true"] {
+  border-color: var(--shop-accent);
+  color: var(--pb-ink);
+  background: var(--pb-surface-alt);
+}
+
+.vw-rate-note {
+  font-size: 11px;
+  color: var(--pb-ink-soft);
+}
+
+/* Venue Picker Grid + Inspector */
+.vw-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 22px;
+  align-items: start;
+}
+
+@media (min-width: 1060px) {
+  .vw-layout {
+    grid-template-columns: minmax(0, 1.45fr) minmax(350px, 0.95fr);
+  }
+}
+
+.vw-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 640px) {
+  .vw-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.vw-card {
+  position: relative;
+  text-align: left;
+  width: 100%;
+  border-radius: var(--pb-radius-md);
+  border: 1px solid var(--pb-hairline);
+  background: var(--pb-surface);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  cursor: pointer;
+  color: var(--pb-ink);
+  font-family: var(--pb-font);
+  transition: border-color 180ms ease, transform 180ms ease;
+}
+
+.vw-card:hover {
+  border-color: var(--pb-hairline-strong);
+  transform: translateY(-2px);
+}
+
+.vw-card[aria-pressed="true"] {
+  border-color: var(--shop-accent);
+  box-shadow: inset 0 0 0 1px var(--shop-accent);
+}
+
+.vw-card:focus-visible {
+  outline: 2px solid var(--shop-accent);
+  outline-offset: 2px;
+}
+
+.vw-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.vw-world-id {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--shop-accent);
+}
+
+.vw-pill {
+  display: inline-block;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--vw-queued-border);
+  background: var(--vw-queued-bg);
+  color: var(--vw-queued-ink);
+}
+
+.vw-pill--ready {
+  border-color: var(--vw-ready-border);
+  background: var(--vw-ready-bg);
+  color: var(--vw-ready-ink);
+}
+
+.vw-pill--advisor {
+  border-color: var(--vw-advisor-border);
+  background: var(--vw-advisor-bg);
+  color: var(--vw-advisor-ink);
+}
+
+.vw-pill--zoneb {
+  border-color: var(--vw-zoneb-border);
+  background: var(--vw-zoneb-bg);
+  color: var(--vw-zoneb-ink);
+}
+
+.vw-card-cutouts {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 10px;
+  height: 92px;
+  padding: 8px 12px;
+  border-radius: var(--pb-radius-sm);
+  border: 1px solid var(--pb-hairline);
+  background: var(--pb-surface-alt);
+}
+
+.vw-card-cutouts img {
+  max-height: 74px;
+  max-width: 62px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.vw-card-cutouts img:nth-child(2) {
+  max-height: 82px;
+  transform: translateY(-2px);
+}
+
+.vw-card-title {
+  font-size: 16.5px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  margin: 0;
+  color: var(--pb-ink);
+}
+
+.vw-card-desc {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--pb-ink-muted);
+  margin: 0;
+}
+
+.vw-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-top: 10px;
+  border-top: 1px solid var(--pb-hairline);
+  font-size: 11px;
+  color: var(--pb-ink-soft);
+}
+
+/* Sticky Full-Catalogue Inspector Panel */
+.vw-inspector {
+  border-radius: var(--pb-radius-lg);
+  border: 1px solid var(--pb-hairline);
+  background: var(--pb-surface);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+@media (min-width: 1060px) {
+  .vw-inspector {
+    position: sticky;
+    top: 72px;
+  }
+}
+
+.vw-insp-title {
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.vw-insp-kpis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.vw-kpi {
+  padding: 12px;
+  border-radius: var(--pb-radius-sm);
+  border: 1px solid var(--pb-hairline);
+  background: var(--pb-surface-alt);
+}
+
+.vw-kpi-label {
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--pb-ink-soft);
+  margin: 0 0 4px;
+}
+
+.vw-kpi-val {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--pb-ink);
+  margin: 0;
+}
+
+.vw-zoneb-box {
+  display: none;
+  padding: 10px 12px;
+  border-radius: var(--pb-radius-sm);
+  border: 1px solid var(--vw-zoneb-border);
+  background: var(--vw-zoneb-bg);
+  color: var(--vw-zoneb-ink);
+  font-size: 11px;
+  line-height: 1.45;
+  font-weight: 600;
+}
+
+.vw-zoneb-box.visible { display: block; }
+
+.vw-sku-list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--pb-ink-soft);
+}
+
+.vw-sku-list {
+  max-height: 260px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-right: 4px;
+}
+
+.vw-sku-row {
+  display: grid;
+  grid-template-columns: 34px 1fr auto;
+  gap: 10px;
+  align-items: center;
+  padding: 7px 9px;
+  border-radius: var(--pb-radius-sm);
+  border: 1px solid var(--pb-hairline);
+  background: var(--pb-surface-alt);
+  font-size: 12px;
+}
+
+.vw-sku-row img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+
+.vw-sku-row-name {
+  font-weight: 500;
+  color: var(--pb-ink);
+  line-height: 1.25;
+}
+
+.vw-sku-row-cat {
+  font-size: 10px;
+  color: var(--pb-ink-soft);
+}
+
+.vw-flags {
+  margin: 0;
+  padding-left: 16px;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--pb-ink-muted);
+}
+
+.vw-insp-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.vw-insp-actions .pb-btn-cta,
+.vw-insp-actions .pb-btn-ghost {
+  width: 100%;
+}
+
+/* Explicit Colour, Depth & Compliance Legend */
+.vw-legend {
+  margin-top: 28px;
+  padding: 18px 20px;
+  border-radius: var(--pb-radius-md);
+  border: 1px solid var(--pb-hairline);
+  background: var(--pb-surface);
+}
+
+.vw-legend-head {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--pb-ink);
+  margin: 0 0 12px;
+}
+
+.vw-legend-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px 18px;
+  font-size: 12px;
+  color: var(--pb-ink-muted);
+}
+
+.vw-legend-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  line-height: 1.45;
+}
+
+.vw-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-top: 4px;
+  flex-shrink: 0;
+  border: 1px solid var(--pb-hairline-strong);
+}
+
+.vw-swatch--accent { background: var(--shop-accent); border-color: var(--shop-accent); }
+.vw-swatch--cta { background: var(--pb-cta-gold); border-color: var(--pb-cta-gold); }
+.vw-swatch--ready { background: var(--vw-ready-ink); border-color: var(--vw-ready-border); }
+.vw-swatch--zoneb { background: var(--vw-zoneb-ink); border-color: var(--vw-zoneb-border); }
+.vw-swatch--queued { background: var(--vw-queued-ink); border-color: var(--vw-queued-border); }
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  html, body, .vw-card, .vw-seg-btn, .vw-filter-btn {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+body[data-reduced-motion="true"] *,
+body[data-reduced-motion="true"] *::before,
+body[data-reduced-motion="true"] *::after {
+  transition: none !important;
+  animation: none !important;
+}

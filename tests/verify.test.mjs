@@ -21,15 +21,19 @@ const REFACTORED_HTML = [
   "gb.html",
   "alchemist.html",
   "studio-3d-stage.html",
-  "100-ideas.html"
+  "100-ideas.html",
+  "venue-worlds.html"
 ];
 
 const SHARED_CODE_FILES = [
   ...REFACTORED_HTML,
   "assets/js/client-config.js",
   "assets/js/regional-drop.js",
+  "assets/js/venue-worlds.js",
   "assets/css/pb-industrial.css",
-  "assets/data/100-ideas-templates.json"
+  "assets/css/venue-worlds.css",
+  "assets/data/100-ideas-templates.json",
+  "docs/CLIENT_CONFIG_SCHEMA.md"
 ];
 
 const CONFIG_FILES = [
@@ -166,3 +170,44 @@ test("(e) Strict UK compliance, zero emoji, zero nut-free, zero exploded, zero p
     assert.equal(txt.match(medicalClaimsRe), null, `Medical/health claim found in ${rel}: ${JSON.stringify(txt.match(medicalClaimsRe))}`);
   }
 });
+
+test("(f) Bulk-Venue World picker hub scroll depth, full-catalogue mapping, currency conversion, and Zone B compliance", () => {
+  const VW = require(path.join(ROOT, "assets/js/venue-worlds.js"));
+  assert.equal(VW.EXTERNAL_USE_LABEL, "EXTERNAL USE ONLY - NOT A FOOD");
+
+  // Scroll-linked layered depth math & reduced-motion clamp
+  assert.equal(VW.computeScrollOffset(0.5, 0.86, false), 0);
+  assert.ok(VW.computeScrollOffset(1.0, 0.86, false) < VW.computeScrollOffset(0.0, 0.86, false));
+  assert.equal(VW.computeScrollOffset(1.0, 0.86, true), 0);
+  assert.equal(VW.computeScrollOffset(0.0, 0.52, true), 0);
+
+  // Full-catalogue mapping with zero arbitrary cap on both default and example-shop configs
+  const nrCfg = JSON.parse(fs.readFileSync(path.join(ROOT, "configs/natures-root.client_config.json"), "utf8"));
+  const nrCat = JSON.parse(fs.readFileSync(path.join(ROOT, nrCfg.catalog.sourceUrl), "utf8"));
+  assert.equal(nrCfg.venueWorlds.worlds.length, 10, "Default config must expose all 10 Bulk-Venue Worlds");
+  const hotelMap = VW.mapWorldCatalog(nrCfg.venueWorlds.worlds[0], nrCat);
+  assert.ok(hotelMap.foodItems.length >= 25, `Expected full-catalogue mapping (>=25 SKUs), got ${hotelMap.foodItems.length}`);
+  assert.equal(hotelMap.zoneBItems.length, 0);
+
+  const exCfg = JSON.parse(fs.readFileSync(path.join(ROOT, "configs/example-shop.client_config.json"), "utf8"));
+  const exCat = JSON.parse(fs.readFileSync(path.join(ROOT, exCfg.catalog.sourceUrl), "utf8"));
+  const spaWorld = exCfg.venueWorlds.worlds.find((w) => w.includeExternalZoneB === true);
+  assert.ok(spaWorld, "example-shop must include a Zone B external-use venue world");
+  const spaMap = VW.mapWorldCatalog(spaWorld, exCat);
+  assert.ok(spaMap.zoneBItems.length > 0, "Zone B venue world must map externalUseOnly items");
+
+  // Currency letter formatting without symbols
+  assert.equal(VW.formatConvertedMoney(100, "GBP", { GBP: 1, EUR: 1.19, DKK: 8.88 }), "GBP 100.00");
+  assert.equal(VW.formatConvertedMoney(100, "EUR", { GBP: 1, EUR: 1.19, DKK: 8.88 }), "EUR 119.00");
+  assert.equal(VW.formatConvertedMoney(100, "DKK", { GBP: 1, EUR: 1.19, DKK: 8.88 }), "DKK 888");
+
+  // HTML & CSS compliance hooks
+  const vwHtml = fs.readFileSync(path.join(ROOT, "venue-worlds.html"), "utf8");
+  const vwCss = fs.readFileSync(path.join(ROOT, "assets/css/venue-worlds.css"), "utf8");
+  assert.ok(vwCss.includes("prefers-reduced-motion: reduce"), "venue-worlds.css must honour prefers-reduced-motion: reduce");
+  assert.ok(vwHtml.includes("EXTERNAL USE ONLY - NOT A FOOD"), "venue-worlds.html must display Zone B legend label");
+  assert.ok(vwHtml.includes("EXAMPLE DATA"), "venue-worlds.html must display EXAMPLE DATA marker");
+  assert.ok(vwHtml.includes("PROPOSED, requires UK solicitor review"), "venue-worlds.html must display UK solicitor review marker");
+  assert.ok(vwHtml.includes("Explicit Visual, Status &amp; Compliance Legend"), "venue-worlds.html must include explicit legend");
+});
+

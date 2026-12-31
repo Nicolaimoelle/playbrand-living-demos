@@ -217,6 +217,75 @@ export function validateClientConfig(raw: unknown, label: string, rootDir: strin
     cfg.ideas100.products.forEach((p, i) => checkLocalAsset(errors, rootDir, p.img, `${label}.ideas100.products[${i}]`));
   }
 
+  // venueWorlds (optional, strictly validated when present)
+  if (cfg.venueWorlds !== undefined) {
+    if (!isRecord(cfg.venueWorlds)) {
+      errors.push(`${label}.venueWorlds must be an object`);
+    } else {
+      const vw = cfg.venueWorlds as unknown as Record<string, unknown>;
+      for (const k of ["pageTitle", "eyebrow", "headline", "lead", "rateReferenceNote"]) {
+        assertString(errors, vw, k, `${label}.venueWorlds`);
+      }
+      if (vw.defaultSurface !== "obsidian" && vw.defaultSurface !== "titanium") {
+        errors.push(`${label}.venueWorlds.defaultSurface must be "obsidian" or "titanium"`);
+      }
+      if (!Array.isArray(vw.heroCutoutIds) || vw.heroCutoutIds.length < 3) {
+        errors.push(`${label}.venueWorlds.heroCutoutIds must contain at least 3 SKU IDs`);
+      }
+      if (!Array.isArray(vw.worlds) || vw.worlds.length === 0) {
+        errors.push(`${label}.venueWorlds.worlds must be a non-empty array`);
+      } else {
+        const validStatuses = new Set(["ready", "queued", "advisor-review"]);
+        vw.worlds.forEach((w, i) => {
+          const ctx = `${label}.venueWorlds.worlds[${i}]`;
+          if (!isRecord(w)) {
+            errors.push(`${ctx} must be an object`);
+            return;
+          }
+          const rec = w as Record<string, unknown>;
+          for (const k of ["id", "name", "segment", "summary", "recommendedPlate", "cadence", "previewHref"]) {
+            assertString(errors, rec, k, ctx);
+          }
+          assertBoolean(errors, rec, "includeExternalZoneB", ctx);
+          assertNumber(errors, rec, "targetPackMultiplier", ctx);
+          assertNumber(errors, rec, "indicativeMarginPct", ctx);
+          if (typeof rec.status !== "string" || !validStatuses.has(rec.status)) {
+            errors.push(`${ctx}.status must be "ready", "queued", or "advisor-review"`);
+          }
+          if (!Array.isArray(rec.categories) || rec.categories.length === 0) {
+            errors.push(`${ctx}.categories must be a non-empty array`);
+          }
+          if (!Array.isArray(rec.complianceFlags) || rec.complianceFlags.length === 0) {
+            errors.push(`${ctx}.complianceFlags must be a non-empty array`);
+          }
+        });
+      }
+    }
+  }
+
+  // studioPlates (optional, strictly validated when present)
+  if (cfg.studioPlates !== undefined) {
+    if (!Array.isArray(cfg.studioPlates) || cfg.studioPlates.length === 0) {
+      errors.push(`${label}.studioPlates must be a non-empty array`);
+    } else {
+      cfg.studioPlates.forEach((sp, i) => {
+        const ctx = `${label}.studioPlates[${i}]`;
+        if (!isRecord(sp)) {
+          errors.push(`${ctx} must be an object`);
+          return;
+        }
+        const rec = sp as Record<string, unknown>;
+        for (const k of ["id", "label", "aspectRatio", "recommendedUse"]) {
+          assertString(errors, rec, k, ctx);
+        }
+        if (rec.surface !== "obsidian" && rec.surface !== "titanium") {
+          errors.push(`${ctx}.surface must be "obsidian" or "titanium"`);
+        }
+        assertNumber(errors, rec, "honestScore", ctx);
+      });
+    }
+  }
+
   // commercialOffer
   if (!isRecord(cfg.commercialOffer)) {
     errors.push(`${label}.commercialOffer must be an object`);
